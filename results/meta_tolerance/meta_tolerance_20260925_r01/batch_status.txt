@@ -1,0 +1,1 @@
+COMPUTATION_COMPLETE: 24 solved conditions; review geometry exclusions, performance and finite-edge applicability before conclusions

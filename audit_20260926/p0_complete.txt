@@ -1,0 +1,5 @@
+P0_COMPLETE_REVIEWED_STOPPED
+Checked: 2026-09-27T19:06:42.3207005+08:00
+16/16 completion gates and current SHA256 hashes passed.
+Report: p0_decision_report.md
+Next: author review. No further models launched.

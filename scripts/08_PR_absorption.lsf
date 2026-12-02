@@ -1,0 +1,85 @@
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/02_local_mesh_functions.lsf");
+feval("scripts/06_effective_exposure_depth.lsf"); feval("scripts/08_absorption_helpers.lsf");
+# Postprocess solved Case C controls. No electromagnetic solver is launched.
+# Positive loss for exp(-i*omega*t), positive imaginary refractive index.
+function pr_cd(x,v,threshold) {
+ out=matrix(2); out(1)=-1; out(2)=2;
+ # status 0 bounded central interval; 1 no exposure; 2 off-target;
+ # 3 central interval reaches periodic boundary (not a resolved feature).
+ if(max(v)<threshold){out(1)=0; out(2)=1; return out;}
+ center=find(x,0); nn=length(x);
+ if(v(center)<threshold){return out;}
+ il=center; ir=center;
+ for(0;(il>1)&(v(il)>=threshold);0){il=il-1;}
+ for(0;(ir<nn)&(v(ir)>=threshold);0){ir=ir+1;}
+ if((v(il)>=threshold)|(v(ir)>=threshold)){out(2)=3; return out;}
+ xl=x(il)+(threshold-v(il))*(x(il+1)-x(il))/(v(il+1)-v(il));
+ xr=x(ir-1)+(threshold-v(ir-1))*(x(ir)-x(ir-1))/(v(ir)-v(ir-1));
+ out(1)=(xr-xl)*1e9; out(2)=0; return out;
+}
+function pr_slice(m,depth) {
+ if((depth<m.z(1))|(depth>m.z(length(m.z)))){error("Requested depth is outside recorded PR interior.");}
+ vv=matrix(length(m.x));
+ for(ixp=1:length(m.x)){vv(ixp)=duv_sample(m.z,pinch(m.I(ixp,1:length(m.z))),depth);}
+ return vv;
+}
+base=duv_p2(duv_case("case_C_realistic_optimized"));
+stage=base.project_root+"/results/"+base.PR_run_id;
+moddir=base.project_root+"/models/"+base.PR_run_id;
+tags=cell(3); tags{1}="TM_Al"; tags{2}="TM_noAl"; tags{3}="TE_Al";
+write(stage+"/progress.txt","STARTED","overwrite");
+sf=stage+"/PR_summary.csv";
+write(sf,"control,Q_reference_W_m3,dose_threshold,n_fit,k_fit,Q_mean_top_W_m3,Q_mean_bottom_W_m3,CD_resist_top_nm,CD_resist_mid_nm,CD_resist_bottom_nm,CD_resist_variation_nm,all_depth_bounded,A_PR_volume_interior,A_PR_volume_extended,A_PR_flux,abs_volume_flux_delta,first_depth_nm,last_depth_nm","overwrite");
+for(control_index=1:3){
+ p=base; p.include_Al=1; p.polarization="TM";
+ if(control_index==2){p.include_Al=0;} if(control_index==3){p.polarization="TE";}
+ load(moddir+"/"+tags{control_index}+".fsp");
+ met=duv_metrics(p); bud=duv_budget_vector(p);
+ freq=c/p.lambda0; nkfit=getfdtdindex("DUV_PR",freq,freq,freq);
+ loss=imag(nkfit^2);
+ if(loss<=0){error("Expected strictly positive PR loss with n+ik convention.");}
+ factor=0.5*2*pi*freq*eps0*loss*p.incident_amplitude^2;
+ topI=pr_slice(met,p.PR_top_depth_nm);
+ if(control_index==1){qref=factor*max(topI); if(qref<=0){error("Invalid common reference.");}}
+ nxp=length(met.x); nzp=length(met.z); qmap=met.I*factor; dmap=qmap/qref;
+ qmean=matrix(nzp); cdres=matrix(nzp)-1; cdstatus=matrix(nzp);
+ ff=stage+"/"+tags{control_index}+"_depth.csv";
+ write(ff,"depth_nm,Q_mean_W_m3,Q_center_W_m3,D_center,CD_resist_nm,resist_status,CD_optical_nm,optical_valid","overwrite");
+ mapfile=stage+"/"+tags{control_index}+"_Q_abs.csv";
+ mapheader="depth_nm"; for(ixp=1:nxp){mapheader=mapheader+","+num2str(met.x(ixp)/p.nm);}
+ write(mapfile,mapheader,"overwrite");
+ for(jzp=1:nzp){
+  vals=pinch(qmap(1:nxp,jzp)); totalx=0;
+  for(ixp=1:nxp-1){totalx=totalx+0.5*(vals(ixp)+vals(ixp+1))*(met.x(ixp+1)-met.x(ixp));}
+  qmean(jzp)=totalx/p.pitch;
+  cds=pr_cd(met.x,pinch(dmap(1:nxp,jzp)),p.dose_threshold);
+  cdres(jzp)=cds(1); cdstatus(jzp)=cds(2);
+  qcenter=duv_sample(met.x,vals,0);
+  write(ff,num2str(met.z(jzp))+","+num2str(qmean(jzp))+","+num2str(qcenter)+","+num2str(qcenter/qref)+","+duv_value(cds(1),cds(1)>=0)+","+num2str(cds(2))+","+duv_value(met.CD(jzp),met.CD(jzp)>=0)+","+num2str(met.CD(jzp)>=0));
+  rowp=num2str(met.z(jzp)); for(ixp=1:nxp){rowp=rowp+","+num2str(vals(ixp));} write(mapfile,rowp);
+ }
+ probes=[p.PR_top_depth_nm,p.PR_mid_depth_nm,p.PR_bottom_depth_nm]; cdsamples=matrix(3)-1;
+ pf=stage+"/"+tags{control_index}+"_probe_CD.csv";
+ write(pf,"depth_nm,CD_resist_nm,resist_status,CD_optical_nm,optical_status","overwrite");
+ for(jzp=1:3){
+  iv=pr_slice(met,probes(jzp)); cdr=pr_cd(met.x,iv*factor/qref,p.dose_threshold);
+  cdo=pr_cd(met.x,iv,p.cd_threshold_fraction*max(iv)); cdsamples(jzp)=cdr(1);
+  write(pf,num2str(probes(jzp))+","+duv_value(cdr(1),cdr(1)>=0)+","+num2str(cdr(2))+","+duv_value(cdo(1),cdo(1)>=0)+","+num2str(cdo(2)));
+ }
+ interior=0; for(jzp=1:nzp-1){interior=interior+0.5*(qmean(jzp)+qmean(jzp+1))*(met.z(jzp+1)-met.z(jzp))*p.nm*p.pitch;}
+ extended=interior+(qmean(1)*met.z(1)+qmean(nzp)*(p.t_PR/p.nm-met.z(nzp)))*p.nm*p.pitch;
+ powerin=sourcepower(freq); avol=extended/powerin; aint=interior/powerin;
+ allbounded=(max(cdstatus)==0); variation=0;
+ if(allbounded){variation=max(cdres)-min(cdres);}
+ write(sf,tags{control_index}+","+num2str(qref)+","+num2str(p.dose_threshold)+","+num2str(real(nkfit))+","+num2str(imag(nkfit))+","+num2str(duv_sample(met.z,qmean,p.PR_top_depth_nm))+","+num2str(duv_sample(met.z,qmean,p.PR_bottom_depth_nm))+","+duv_value(cdsamples(1),cdsamples(1)>=0)+","+duv_value(cdsamples(2),cdsamples(2)>=0)+","+duv_value(cdsamples(3),cdsamples(3)>=0)+","+duv_value(variation,allbounded)+","+num2str(allbounded)+","+num2str(aint)+","+num2str(avol)+","+num2str(bud(5))+","+num2str(abs(avol-bud(5)))+","+num2str(met.z(1))+","+num2str(met.z(nzp)));
+ image(met.x/p.nm,met.z,dmap,"x (nm)","PR depth (nm)",tags{control_index}+" Q/Qref");
+ setplot("colorbar min",0); setplot("colorbar max",p.PR_dose_color_max);
+ exportfigure(stage+"/"+tags{control_index}+"_dose.jpg",1200,800);
+ plot(met.z,qmean,"PR depth (nm)","Mean absorbed power density (W/m^3)",tags{control_index}+": CW source amplitude 1 V/m");
+ exportfigure(stage+"/"+tags{control_index}+"_Q_depth.jpg",1200,800);
+ write(stage+"/progress.txt",tags{control_index}+" COMPLETE","overwrite");
+}
+write(stage+"/progress.txt","COMPUTATION_COMPLETE","overwrite");
+
+

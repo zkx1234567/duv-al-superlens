@@ -1,0 +1,1 @@
+h0_gate=1; source/material unchanged. Matched homogeneous reference includes same relief mesh box. Qref=2234.733322405644 from original Case C. Metric EED_ratio uses matched homogeneous; extra EED_ratio_original_Case_C uses original. FOM weights and thresholds unchanged.

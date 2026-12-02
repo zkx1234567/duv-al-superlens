@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites testcount="1" failures="0" errors="2">
+    <testsuite name="08_case_C_TM25" tests="1">
+        <testcase name="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/08_case_C_TM25.lsf" failures="0" errors="2">
+            <error result="error" message="Error: E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/08_case_C_single_run.lsf line 33: syntax error, variables cannot be assigned to built-in script functions. 'cd' is a built-in script function.&#10;" buffer="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/08_case_C_single_run.lsf" file="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/08_case_C_single_run.lsf" line="2"/>
+            <error result="error" message="Error: E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/08_case_C_single_run.lsf line 33: syntax error, variables cannot be assigned to built-in script functions. 'cd' is a built-in script function.&#10;" buffer="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/08_case_C_TM25.lsf" file="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/08_case_C_TM25.lsf" line="0"/>
+        </testcase>
+    </testsuite>
+</testsuites>

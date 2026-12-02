@@ -1,0 +1,66 @@
+[
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\193nm_Al_superlens_研究报告_P0修订版_v2.docx",
+    "sha256": "4cec847c9f57b6acbf52737ea5364d644a29d17070242fc1a6c5ed95c200e8cb",
+    "paragraphs": 591,
+    "tables": 14
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\193nm_Al_superlens_论文图表初稿_P0修订版_v2.docx",
+    "sha256": "6fb2bed2c43fc72c429f8689f275e79bf65f56c6f68f6248b05146b396e65015",
+    "paragraphs": 74,
+    "tables": 0
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\audit_20260926\\audit_report.md",
+    "sha256": "a12304a78c46e0826597f5123d1cda3f13c771d6736c62404a17116b849ca5ee"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\audit_20260926\\revision_plan.md",
+    "sha256": "fe1e49c42f1a08f767e3e2886391ff6ed072ffab98f75377bab970d7cac48a46"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\audit_20260926\\patched_text_suggestions.md",
+    "sha256": "cd54fd358ed19f16a5e651b0de6b93f640a756ea590e8903067aa5104f3049d6"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\audit_20260926\\p0_decision_report.md",
+    "sha256": "bede82057128467cabf3654f7c255c6d80830e876b9b3041c0bd227704b48d7f"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\audit_20260926\\p0_completion_audit.csv",
+    "sha256": "8a4c0ecd2317df4771a43be9f706c25272f7b4b010c700b44d98d9932d5e75c2"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\audit_20260926\\p0_exact_numerical_table.csv",
+    "sha256": "974c005ce44a4cbe4cbb0afa022ba83f6858ed7973fa5edf0ca1b6ea30dea10b"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\audit_20260926\\p0_uniform_n\\uniform_n_results.csv",
+    "sha256": "4e428402c0157b865c5199fa6dbed21e72b8568d9aceef254408070097a45752"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\audit_20260926\\p0_uniform_n\\multimetric_comparison.csv",
+    "sha256": "d299819967729e723a93682fdde524279872f699948e673ed6d3cd65b26ffede"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\audit_20260926\\p0_termination\\termination_results.csv",
+    "sha256": "136c750458cfbf2cefaf8d2c83b442dd135725768247076795403168f119d061"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\results\\meta_finite\\meta_finite9_mesh1over14_20260925_r01\\finite_summary.csv",
+    "sha256": "1890dae2c8afc955df30508e0c847d57ea7a2c3fdb85985f7e8422a469347bb3"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\results\\meta_finite\\meta_finite9_Al7_9_20260926_r02\\finite_summary.csv",
+    "sha256": "4cdbc14d38942cafd10cbc11d504f3a2300f447cf860e8ecd2c233abd8df3e56"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\results\\meta_tolerance\\meta_tolerance_20260925_r01\\tolerance_metrics.csv",
+    "sha256": "1d92efd8403be6b91907a82387910761eb9d5d883febf251346c1479739ca910"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\results\\meta_stage2_fine\\meta_stage2_fine_20260923_r01\\meta_stage2_all.csv",
+    "sha256": "ad51c179b737dce2f84a5e3759cf5d329ca106fd127f0cdc59de6b0a091bc7e9"
+  }
+]

@@ -1,0 +1,18 @@
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf");feval("scripts/06_effective_exposure_depth.lsf");p=duv_case("case_C_realistic_optimized");stage=p.project_root+"/results/meta_mechanism";
+report=stage+"/mechanism_control_report.md";
+write(report,"# Al and polarization controls"+endl+endl+"Homogeneous SiO2 and fill 0.65 / h16 / offset0 are compared at the same finest grid. TM+Al results are reused from final validation; four additional solves supply TM without Al and TE with Al. Source amplitude and original Case C Q_reference are shared. NoAl replaces the 8 nm metal slot with lossless SiO2 at fixed layer positions."+endl+endl+"|Control|Geometry|Ctop|Contrast EED nm|Cavg20|H1 magnitude|T|Energy error|"+endl+"|---|---|---:|---:|---:|---:|---:|---:|","overwrite");
+write(stage+"/control_differences.csv","control,delta_Ctop_meta_minus_baseline,delta_EED_nm,delta_Cavg20,delta_T","overwrite");
+for(ci=1:3){
+ tag="TM_Al";if(ci==2){tag="TM_noAl";}if(ci==3){tag="TE_Al";}
+ for(gi=1:2){
+  directory=stage+"/"+p.meta_mechanism_run_id+"_g"+num2str(gi);
+  if(replacestring(read(directory+"/progress.txt"),endl,"")!="COMPLETE"){write(stage+"/compare_failure.txt","Missing complete geometry","overwrite");break;}
+  vv=pinch(readdata(directory+"/"+tag+"_numeric.txt"));
+  if(gi==1){hom=vv;}else{patterned=vv;}
+  write(report,"|"+tag+"|g"+num2str(gi)+"|"+num2str(vv(1))+"|"+num2str(vv(2))+"|"+num2str(vv(3))+"|"+num2str(vv(6))+"|"+num2str(vv(9))+"|"+num2str(vv(10))+"|");
+ }
+ write(stage+"/control_differences.csv",tag+","+num2str(patterned(1)-hom(1))+","+num2str(patterned(2)-hom(2))+","+num2str(patterned(3)-hom(3))+","+num2str(patterned(9)-hom(9)));
+}
+write(report,endl+"## Interpretation limits"+endl+"Use the signed changes across all three controls to assess whether the structured-spacer benefit depends on Al and TM polarization. These controls cannot uniquely establish an SPP mechanism. TM harmonics use Ex; TE uses Ez. NoAl A_Al is exactly zero; the lossless replacement-slot flux residual is exported separately, and energy error does not disguise it as Al absorption. A failed imaging constraint in a negative control is a physical result, not a solver failure. The h17 near-tie is not excluded by this working-candidate choice. No full H(kx), finite-pattern or roughness simulations were run here.");
+write(stage+"/comparison_complete.txt","COMPLETE","overwrite");

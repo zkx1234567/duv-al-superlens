@@ -1,0 +1,38 @@
+READ ONLY: no run, save, or switchtolayout commands
+E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/models/p0_uniform_n_20260927_r01/F3.fsp
+dimension=2D
+source=DUV_plane_wave; injection=y-axis; direction=Backward; polarization=0
+Ex max_abs=0.7153097045923691
+Ey max_abs=0.369555840764242
+Ez NOT_SAVED
+Hx NOT_SAVED
+Hy NOT_SAVED
+Hz max_abs=0.001714957455872963
+E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/models/meta_stage2/meta_final_mesh_20260924_r01_m3/g3.fsp
+dimension=2D
+source=DUV_plane_wave; injection=y-axis; direction=Backward; polarization=0
+Ex max_abs=0.8237662801687288
+Ey max_abs=0.5483365587304275
+Ez NOT_SAVED
+Hx NOT_SAVED
+Hy NOT_SAVED
+Hz max_abs=0.001591807245385378
+E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/models/meta_finite/meta_finite9_mesh1over14_20260925_r01/patterned_h16.fsp
+dimension=2D
+source=finite_TFSF; injection=y-axis; direction=Backward; polarization=0
+Ex max_abs=0.8268325297417661
+Ey max_abs=0.5563391649545594
+Ez NOT_SAVED
+Hx NOT_SAVED
+Hy NOT_SAVED
+Hz max_abs=0.001625803294534041
+E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/models/v4_evidence_20260927_r01/finite_F3.fsp
+dimension=2D
+source=finite_TFSF; injection=y-axis; direction=Backward; polarization=0
+Ex max_abs=0.7261587616580483
+Ey max_abs=0.3878347675415563
+Ez NOT_SAVED
+Hx NOT_SAVED
+Hy NOT_SAVED
+Hz max_abs=0.001832175786677553
+COMPLETE_READ_ONLY

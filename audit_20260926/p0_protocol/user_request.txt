@@ -1,0 +1,445 @@
+继续 DUV_MetaSuperlens 项目。
+
+上一轮独立审计已经完成，结论见：
+- audit_20260926/audit_report.md
+- audit_20260926/revision_plan.md
+- audit_20260926/code_review/minimal_changes.diff
+
+当前已确认：
+1. baseline C0.3 contrast-decay depth =
+   9.676763605962702 nm
+2. h16 =
+   13.78564790255947 nm
+3. ratio =
+   1.424613482762452
+4. h17 =
+   13.80144762119225 nm
+5. 没有发现推翻核心名义二维 TM 中心改善的代码错误。
+6. 148 项报告数值为 MATCH 或 ROUNDING_ONLY，无 MISMATCH。
+7. 当前最关键的两个未解决科学问题是：
+   A. matching-layer termination effect 与 finite-mask edge effect 尚未解耦；
+   B. 尚无 optimized homogeneous-index control，因此不能证明 spatial patterning 是改善的必要条件。
+
+本轮任务只处理这两个 P0 问题。
+
+不要启动 proposed_simulations.md 中全部 18 个条件。
+不要先做 3D、粗糙度、氧化层、组合误差或大范围扫描。
+先用最少模型回答两个会改变论文结论的问题。
+
+================================
+P0-A termination control
+================================
+
+科学问题：
+
+当前 finite-nine-line 模型中：
+
+mask opening centers:
+-160, -120, -80, -40, 0, 40, 80, 120, 160 nm
+
+opening width:
+20 nm
+
+因此外开口边缘约：
+±170 nm
+
+structured matching layer 当前终止：
+±180 nm
+
+即最外开口边缘距离 matching-layer termination 仅约 10 nm。
+
+当前观察：
+- center shared-threshold CD at shallow depth ≈21.441 nm
+- edge shared-threshold CD ≈10.007 nm
+- edge local-half-peak width ≈22.158 nm
+- edge peak/center ≈0.574
+
+但不能判断这主要来自：
+A. finite mask edge
+还是
+B. structured-layer termination
+
+任务：
+
+保持下列内容完全不变：
+- 9-line Cr mask
+- opening positions
+- opening width
+- Al thickness = 8 nm
+- PR
+- source
+- TFSF
+- FDTD domain
+- material constants
+- h16 ridge geometry
+- ridge width/fill
+- ridge phase/alignment relative to mask
+- shared threshold definition
+- mesh resolution strategy
+
+只增加 structured matching layer 横向覆盖范围。
+
+至少建立：
+
+T0:
+当前原模型，termination = ±180 nm
+只引用已有结果，不重跑，除非实验框架必须验证。
+
+T2:
+matching layer 扩展至约 ±260 nm
+
+T4:
+约 ±340 nm
+
+T6:
+约 ±420 nm
+
+如果按照完整40 nm周期实现，请确保：
+- mask仍然只有9条
+- 只增加matching-layer ridge数
+- residual layer同步正确延伸
+- matching mesh box覆盖新增ridge
+- 外侧 homogeneous SiO2 从新的 termination 开始
+- TFSF sidewall处仍然是左右一致的平面背景
+- 不得把ridge延伸穿过TFSF sidewall
+- geometry不能因周期计数发生半周期错位
+
+修改必须在独立实验脚本/新run_id中进行，
+不得覆盖：
+18_meta_finite_run.lsf
+原results目录
+已有FSP
+
+如果 minimal_changes.diff 中已有 matching-period decoupling patch：
+先检查diff内容，
+仅复制到实验脚本，
+不要应用到生产原件。
+
+在真正启动FDTD之前先生成：
+
+audit_20260926/p0_termination/preflight.md
+
+其中列出每个模型：
+- mask centers
+- mask outer edge
+- ridge count
+- first/last ridge bounds
+- residual-layer bounds
+- termination coordinate
+- distance from outer mask edge to termination
+- matching mesh bounds
+- TFSF x bounds
+- FDTD x bounds
+- expected output directory
+
+确认几何正确后才运行。
+
+每个模型保存：
+- FSP
+- log
+- actual geometry CSV
+- source/material check
+- hash
+- field/depth output
+
+统一提取：
+
+depth:
+0.5
+5
+10
+15
+20
+30 nm
+
+以及如保存场允许的连续深度后处理。
+
+每个深度至少输出：
+- center contrast
+- left-edge contrast
+- right-edge contrast
+- center shared-threshold CD
+- left/right shared-threshold CD
+- local peak intensity / center peak
+- peak position
+- mask-center intensity / common threshold
+- NaN reason code
+
+不要把NaN转0。
+
+特别比较：
+0.5、5、10 nm。
+
+生成：
+
+audit_20260926/p0_termination/termination_results.csv
+audit_20260926/p0_termination/termination_analysis.md
+
+必须回答：
+
+1. edge CD 是否随matching layer延伸明显恢复？
+2. edge peak/center是否恢复？
+3. peak position是否向mask center回归？
+4. center结果是否基本不变？
+5. 从±180→±260→±340→±420是否趋于稳定？
+6. 当前edge degradation可以归因于：
+   - termination-dominated
+   - finite-mask-dominated
+   - mixed
+   - unresolved
+
+不要预设答案。
+
+建议给出相对于T0：
+
+ΔC_edge
+ΔCD_edge
+Δpeak_position
+Δpeak_ratio
+
+如果T4和T6差异已经远小于T0→T2，
+可认为termination扩展开始趋于饱和；
+但不要自行定义统计显著性。
+
+================================
+P0-B optimized homogeneous-index control
+================================
+
+科学问题：
+
+当前 baseline：
+17 nm homogeneous SiO2
+n = 1.5607
+
+当前 candidate：
+17 nm structured SiO2 h16
+fill=0.65
+16 nm etch
+1 nm residual
+period=40 nm
+
+目前只能证明：
+patterned h16 > original homogeneous SiO2
+
+不能证明：
+patterned h16 > best homogeneous matching layer
+
+因此需要建立严格均匀折射率对照。
+
+要求：
+
+保持：
+- mask
+- 17 nm upper-layer physical thickness
+- Al 8 nm
+- PR
+- lower spacer
+- source
+- polarization
+- mesh policy
+- material absorption convention
+- monitors
+- contrast/EED/CD definitions
+
+完全一致。
+
+将17 nm structured layer替换成：
+uniform lossless dielectric
+n = candidate value
+k = 0
+
+先用小规模n扫描。
+
+上一轮粗略effective-medium估计只用于选点：
+约1.27–1.40，
+不能视为严格EMT结果。
+
+第一批建议：
+
+n =
+1.20
+1.30
+1.40
+1.50
+1.60
+1.70
+1.80
+
+如果已有物理理由或前置结果允许缩小范围，
+可以调整，但必须在preflight写原因。
+
+不要以“超过h16”为目标动态挑点。
+第一轮网格必须预先固定。
+
+统一计算：
+- C_top
+- C0.3 depth
+- C1/3 depth
+- C0.4 depth
+- C0.5 depth
+- optical CD_top
+- C_avg20
+- transmission
+- 如已有成熟脚本则同时导出harmonics
+
+找到第一轮最好区域后，
+只允许进行一次局部细化，例如：
+best n ±0.10，
+step 0.025或0.05。
+
+细化规则必须在看到结果前写入protocol，
+避免结果导向优化。
+
+输出：
+
+audit_20260926/p0_uniform_n/uniform_n_results.csv
+audit_20260926/p0_uniform_n/uniform_n_analysis.md
+
+最终和以下三类比较：
+
+A. original homogeneous SiO2 n=1.5607
+B. optimized uniform-index layer
+C. patterned h16
+
+重点不是只看最高C0.3 EED。
+
+至少比较：
+- C0.3
+- C0.4
+- C0.5
+- top CD
+- C_avg20
+- transmission
+
+如果 uniform best 与 patterned h16：
+
+情形1：
+性能基本相同
+→ 论文不能把patterning写成必要机制；
+主线应转为“structured implementation of index matching / parameterized matching comparison”。
+
+情形2：
+uniform明显优于patterned
+→ 原创新叙事必须重写；
+patterned结构不再能以性能优势作为主要创新点。
+
+情形3：
+patterned在多个预定义指标上保持明显优势
+→ 才能进一步支持“spatial structuring provides benefit beyond simple homogeneous-index matching”。
+
+禁止只挑某一个有利指标宣称patterned胜出。
+
+================================
+运行顺序
+================================
+
+严格按：
+
+Step 1
+检查 audit_report.md、revision_plan.md、minimal_changes.diff。
+
+Step 2
+只做preflight，不运行。
+
+Step 3
+确认所有新output目录不覆盖旧结果。
+
+Step 4
+运行termination control。
+
+Step 5
+分析termination结果。
+
+Step 6
+运行uniform-n coarse sweep。
+
+Step 7
+按预注册规则决定是否进行一次fine sweep。
+
+Step 8
+输出综合判决。
+
+================================
+最终综合文件
+================================
+
+生成：
+
+audit_20260926/p0_decision_report.md
+
+必须包含：
+
+# A. Termination verdict
+
+回答：
+“原九线edge degradation有多少证据表明与matching-layer termination有关？”
+
+只能使用：
+SUPPORTED
+PARTIALLY SUPPORTED
+NOT SUPPORTED
+UNRESOLVED
+
+并说明原因。
+
+# B. Uniform-index verdict
+
+回答：
+“patterned h16是否有证据优于optimized homogeneous matching layer？”
+
+同样给：
+SUPPORTED
+PARTIALLY SUPPORTED
+NOT SUPPORTED
+UNRESOLVED
+
+# C. Impact on manuscript
+
+分别给四种可能结果对应的论文主线：
+
+1. termination影响很小 + patterned胜uniform
+2. termination影响很大 + patterned胜uniform
+3. termination影响很小 + uniform≈patterned
+4. termination影响很大 + uniform≈或胜patterned
+
+给每种情况下：
+- 可以保留的创新
+- 必须删除/降调的创新
+- finite-edge章节如何重写
+- 标题/摘要是否需要变化
+
+# D. Exact numerical table
+
+列出所有新模型：
+- run id
+- geometry
+- C0.3
+- C0.4
+- C0.5
+- CD
+- finite edge metrics
+- solver complete
+- FSP hash
+
+# E. Negative results
+
+所有不利于原假设的结果必须保留并报告。
+不得删除failed-performance结果。
+solver真正失败与scientific-performance fail要严格区分。
+
+================================
+停止条件
+================================
+
+完成这两个P0后停止。
+
+不要继续自动做：
+- 3D
+- oxidation
+- roughness
+- PML sweep
+- combined tolerance
+- mask-pitch generalization
+- chemical resist model
+
+先把 p0_decision_report.md 给我审核。

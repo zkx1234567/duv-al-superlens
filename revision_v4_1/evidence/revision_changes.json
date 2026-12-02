@@ -1,0 +1,86 @@
+[
+  {
+    "location": "Abstract",
+    "before": "using two-dimensional finite-difference time-domain simulations.",
+    "after": "using two-dimensional finite-difference time-domain simulations under normal-incidence TM illumination.",
+    "reason": "REPRODUCIBILITY",
+    "category": "REPRODUCIBILITY"
+  },
+  {
+    "location": "Abstract",
+    "before": "the best point among 13 sampled lossless homogeneous-index controls",
+    "after": "the best point among 13 sampled lossless homogeneous-index controls ($n=1.675$, $d_{0.3}=11.392$ nm)",
+    "reason": "SCIENTIFIC_CLARITY",
+    "category": "SCIENTIFIC_CLARITY"
+  },
+  {
+    "location": "Methods 2.1",
+    "before": "The two-dimensional solver plane is $x/y$;",
+    "after": "Here TM denotes the two-dimensional polarization for which the magnetic field is normal to the $x$--$y$ simulation plane ($H_z$), while the electric field contains in-plane $E_x$ and $E_y$ components. The Cartesian field-component subscript $z$ is distinct from the resist-depth coordinate $z$ used below. The two-dimensional solver plane is $x/y$;",
+    "reason": "REPRODUCIBILITY",
+    "category": "REPRODUCIBILITY"
+  },
+  {
+    "location": "Methods 2.1",
+    "before": "The Al and Cr optical constants, $0.115+2.24i$ and $0.842+1.647i$, respectively, are treated as fixed material assumptions. Identical values appear in publicly available 193 nm lithography design data\\cite{ref11}, but their original thin-film measurement provenance was not independently established here. These single-wavelength inputs are not a dispersion dataset for broadband calculations.",
+    "after": "The Al and Cr optical constants in Table~\\ref{tab:materials} are treated as fixed single-wavelength material assumptions. Identical values have appeared in publicly available 193 nm lithography design data\\cite{ref11}, but the original thin-film measurement provenance was not independently established here. These fixed values do not model deposition-dependent roughness, oxidation, thickness-dependent optical response, or broadband dispersion.",
+    "reason": "STYLE",
+    "category": "STYLE"
+  },
+  {
+    "location": "Methods 2.2",
+    "before": "Results at 50 and 100 fs are 11.392215012 and 11.392215570 nm.",
+    "after": "The 50 and 100 fs results are unchanged at the reported precision of 11.392 nm (the higher-precision values are retained in Supplement 1, Table S4).",
+    "reason": "PRECISION",
+    "category": "PRECISION"
+  },
+  {
+    "location": "Results 3.1",
+    "before": "At the pre-Al monitor, changing",
+    "after": "The pre-Al field has already interacted with the mask and upper matching layer. For the in-plane $E_x$ component of the TM field, changing",
+    "reason": "SCIENTIFIC_CLARITY",
+    "category": "SCIENTIFIC_CLARITY"
+  },
+  {
+    "location": "Supplement 1",
+    "before": "The historical CSV field \\texttt{EED\\_nm} denotes the optical $C\\geq0.3$ contrast-decay depth, not a developed-resist depth.",
+    "after": "\\texttt{EED\\_nm} is a historical field name and denotes $d_{0.3}$, not chemically developed depth.",
+    "reason": "NOTATION",
+    "category": "NOTATION"
+  },
+  {
+    "location": "Supplement numerical settings",
+    "before": "The P0 stage added 16 solved models (13 homogeneous controls and three termination extensions); the v4 evidence stage added six (five periodic stability checks and finite F3). Saved model identifiers and completion audits distinguish these stages. ",
+    "after": "",
+    "reason": "SUPPLEMENT",
+    "category": "SUPPLEMENT"
+  },
+  {
+    "location": "Supplement numerical settings",
+    "before": "The T2/T4 observation coordinates equal T0; T6 differs laterally by at most approximately $3.10\\times10^{-12}$ nm and has identical vertical coordinates.",
+    "after": "The observation coordinates for matching-layer half-spans of 260 and 340 nm equal those at 180 nm; the 420 nm case differs laterally by at most approximately $3.10\\times10^{-12}$ nm and has identical vertical coordinates.",
+    "reason": "STYLE",
+    "category": "STYLE"
+  },
+  {
+    "location": "Supplement sensitivity",
+    "before": "all 24 feasible conditions accompany the manuscript.",
+    "after": "the underlying records for all 24 feasible conditions are available upon reasonable request.",
+    "reason": "DATA_AVAILABILITY",
+    "category": "DATA_AVAILABILITY"
+  },
+  {
+    "location": "Supplement mesh settings",
+    "before": "Full saved settings accompany the data.",
+    "after": "Full saved settings are retained with the numerical records.",
+    "reason": "DATA_AVAILABILITY",
+    "category": "DATA_AVAILABILITY"
+  },
+  {
+    "location": "Supplement data organization",
+    "before": "The accompanying \\texttt{source\\_data} directory retains homogeneous controls (\\texttt{uniform\\_n\\_results.csv}), 216 termination records (\\texttt{termination\\_results.csv}), 24 feasible sensitivity conditions (\\texttt{tolerance\\_metrics.csv}), 649 fine-scan records (\\texttt{meta\\_stage2\\_all.csv}), and finite three-structure records (\\texttt{finite\\_results.csv}). Model settings and the P0/v4 audits preserve provenance. Scan size is not used as evidence of novelty. No new FDTD calculations were performed during preparation of this English manuscript.",
+    "after": "The underlying numerical records are retained by the authors and are available upon reasonable request. These records include the homogeneous-index controls, finite-pattern and termination results, sensitivity conditions, model settings, and invalid-interval reasons.",
+    "reason": "DATA_AVAILABILITY",
+    "category": "DATA_AVAILABILITY"
+  }
+]

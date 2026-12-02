@@ -1,0 +1,6 @@
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/14_meta_fine_helpers.lsf");
+p=duv_case("case_C_realistic_optimized");plan=meta_fine_plan(p);stage=p.project_root+"/results/meta_stage2_fine/"+p.meta2_fine_run_id;
+write(stage+"/fine_plan.csv","offset_id,fill_index,depth_index,fill_factor,etch_nm,offset_nm","overwrite");
+for(ii=1:size(plan,1)){line=num2str(plan(ii,1));for(jj=2:6){line=line+","+num2str(plan(ii,jj));}write(stage+"/fine_plan.csv",line);}
+write(stage+"/plan_summary.txt","unique_points="+num2str(size(plan,1))+"; offset_batches="+num2str(max(plan(1:size(plan,1),1)))+"; fill_step="+num2str(p.meta2_fill_step)+"; etch_step_nm="+num2str(p.meta2_etch_step_nm)+"; offset_step_nm="+num2str(p.meta2_offset_step_nm)+"; h<=17; all ranking and deduplication in LSF","overwrite");

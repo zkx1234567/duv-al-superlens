@@ -1,0 +1,3 @@
+p0_kind="termination";p0_tag="T6";driver_error="";
+try {feval("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/audit_20260926/p0_protocol/scripts/03_solve_case.lsf");}catch(driver_error);
+write("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/audit_20260926/p0_termination/T6_error.txt",driver_error,"overwrite");

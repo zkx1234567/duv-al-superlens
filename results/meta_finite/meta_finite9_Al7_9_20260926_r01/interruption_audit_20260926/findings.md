@@ -1,0 +1,8 @@
+# Interruption investigation — 2026-09-26
+Confirmed: incomplete runs; last Al7 log 12:21:15 at67.362%, Al9 12:20:05 at66.3613%. User Task Manager search and process queries showed no FDTD. FSP files remain pre-solve-sized and timestamped09:14:51. No checkpoint file is present in model directory.
+License client heartbeat for GUI12532 and solvers23536/25812 continued until12:20:48. No final license rejection, check-in or client-exit was found in the relevant log tail.
+Application/System logs for12:10–12:32 contain no FDTD crash, restart or resource-exhaustion event. This absence does not conclusively exclude these causes. CrashDumps directory access denied. No matching FDTD WER archive directory found.
+Batch RUNNING is stale. No driver_error or orchestration FAILED was written. Original tool execution session is no longer retrievable.
+Inference, not established cause: simultaneous loss of solver, GUI and orchestration without normal cleanup is consistent with external process-tree termination, including host/job cleanup or another process manager. No evidence identifies the terminating component. Do not blame antivirus, user action, memory exhaustion or license failure without further evidence.
+No reproduction loop exists for the hours-later termination. No fix or restart was performed in this investigation.
+For future recovery, preserve this evidence; record launcher/solver PIDs, exit codes and periodic progress independently, and configure supported FDTD checkpoints before a fresh run. Such instrumentation would improve attribution, not prove this cause fixed.

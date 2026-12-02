@@ -1,0 +1,3 @@
+meta2_mesh_id=1; meta2_error="";
+try {feval("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/14_meta_stage2_mesh_check.lsf");} catch(meta2_error);
+write("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/results/meta_stage2_fine/meta_stage2_mesh_20260923_r01_m1/driver_error.txt",meta2_error,"overwrite");

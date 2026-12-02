@@ -1,0 +1,33 @@
+function p0_interp(ax,v,pos){
+ if(pos<=ax(1)){return v(1);}if(pos>=ax(length(ax))){return v(length(ax));}
+ for(j=2:length(ax)){if(ax(j)>=pos){return v(j-1)+(v(j)-v(j-1))*(pos-ax(j-1))/(ax(j)-ax(j-1));}}
+ return 0;
+}
+function p0_cross(zaxis,cv,threshold,maxdepth_nm){
+ if(cv(1)<threshold){return 0;}
+ for(j=2:length(zaxis)){if(cv(j)<threshold){return zaxis(j-1)+(threshold-cv(j-1))*(zaxis(j)-zaxis(j-1))/(cv(j)-cv(j-1));}}
+ return maxdepth_nm; # Retain original depth-cap convention; mark as right-censored in interpretation.
+}
+function p0_value(value){if(value<0){return "NaN";}return num2str(value);}
+function p0_line(xx,v,xc,pitch,threshold,seed){
+ a=struct;a.width=-1;a.reason="CENTER_BELOW_THRESHOLD";
+ il=find(xx,seed);ir=il;
+ if(v(il)<threshold){return a;}
+ for(0;(il>1)&(xx(il)>xc-pitch/2)&(v(il)>=threshold);0){il=il-1;}
+ for(0;(ir<length(xx))&(xx(ir)<xc+pitch/2)&(v(ir)>=threshold);0){ir=ir+1;}
+ a.reason="NO_BOUNDED_CROSSING_IN_WINDOW";
+ if((v(il)>=threshold)|(v(ir)>=threshold)){return a;}
+ xl=xx(il)+(threshold-v(il))*(xx(il+1)-xx(il))/(v(il+1)-v(il));
+ xr=xx(ir-1)+(threshold-v(ir-1))*(xx(ir)-xx(ir-1))/(v(ir)-v(ir-1));
+ if((xl<xc-pitch/2)|(xr>xc+pitch/2)){return a;}
+ a.width=(xr-xl)/1e-9;a.reason="VALID";return a;
+}
+function p0_cd_sample(zaxis,values,pos){
+ if(pos<=zaxis(1)){return values(1);}if(pos>=zaxis(length(zaxis))){return values(length(zaxis));}
+ for(j=2:length(zaxis)){
+  if(pos==zaxis(j)){return values(j);}
+  if(pos<zaxis(j)){if((values(j-1)<0)|(values(j)<0)){return -1;}return values(j-1)+(values(j)-values(j-1))*(pos-zaxis(j-1))/(zaxis(j)-zaxis(j-1));}
+ }
+ return -1;
+}
+

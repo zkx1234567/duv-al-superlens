@@ -1,0 +1,5 @@
+FINALIZED 2026-09-19
+Priority 2 final grid-locked batch.
+Twenty solved FSP files retained. Scientific extraction and plots generated in FDTD/LSF.
+Case A spatial mesh/conformal convergence failed. Case B C/R/T partially converged; CD is undefined. Both fixed-window time checks passed.
+Preserve this stage and use a new run_id for later priorities.

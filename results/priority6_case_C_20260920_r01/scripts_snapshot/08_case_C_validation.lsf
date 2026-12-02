@@ -1,0 +1,4 @@
+# Priority 6 validation entry. The six solver wrappers are independently
+# restartable; this entry reloads their solved FSP files and rebuilds all tables.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/08_case_C_finalize.lsf");

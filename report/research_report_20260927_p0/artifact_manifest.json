@@ -1,0 +1,98 @@
+[
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260926\\193nm_Al_superlens_研究报告_zkx-v1版本.docx",
+    "sha256": "79793629c6509c7983c318767505760c923cced00351f271378ec94484578b30"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\193nm_Al_superlens_研究报告_P0修订版_v2.docx",
+    "sha256": "4cec847c9f57b6acbf52737ea5364d644a29d17070242fc1a6c5ed95c200e8cb"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\193nm_Al_superlens_论文图表初稿_P0修订版_v2.docx",
+    "sha256": "6fb2bed2c43fc72c429f8689f275e79bf65f56c6f68f6248b05146b396e65015"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\source_data\\Fig02_finite_contrast.txt",
+    "sha256": "86747f63f8e7d1e424dd74462381215d7802d106c44fb52d6bfa4156564d5077"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\source_data\\Fig04_center_edge_CD.txt",
+    "sha256": "6ede2a25d8d563e70e4329b3ceb469e2c898875e2d21e5eb7f351ca892b95b61"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\source_data\\Fig05_offset_contrast.txt",
+    "sha256": "1f95cc1535a8eebbc1f0c3be1f7a05d76238a115ec8aa8a9f28e183b325af520"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\source_data\\Fig06_Al_contrast.txt",
+    "sha256": "8695483af714ca938ea20e70aca635c9315aa3d5267ebf8361b5798ef5c25484"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\source_data\\Fig07_Al_tolerance.txt",
+    "sha256": "d31beace031f1aabe31486f40619afe1859bf17f96ed0362f054e572bb1be979"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\source_data\\Fig07_offset_tolerance.txt",
+    "sha256": "6c4c21c7d250b1e1bb9def164da0c1323675fec0f751077c2764f3622a19daeb"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\source_data\\Fig07_width_tolerance.txt",
+    "sha256": "67f59fa9397a4c0f1dac46d12b81218bb1ad221900bded3556ac21f6b1331fef"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\source_data\\meta_finite9_Al7_9_20260926_r02_finite_summary.csv",
+    "sha256": "4cdbc14d38942cafd10cbc11d504f3a2300f447cf860e8ecd2c233abd8df3e56"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\source_data\\meta_finite9_mesh1over14_20260925_r01_finite_summary.csv",
+    "sha256": "1890dae2c8afc955df30508e0c847d57ea7a2c3fdb85985f7e8422a469347bb3"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\source_data\\meta_finite9_offset2_20260925_r01_finite_summary.csv",
+    "sha256": "484ad8fe1680b58b62ecb69afa123ad13d0b2fd338fad9e017b16e125cedefb0"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\source_data\\meta_tolerance_20260925_r01_tolerance_metrics.csv",
+    "sha256": "1d92efd8403be6b91907a82387910761eb9d5d883febf251346c1479739ca910"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\source_data\\multimetric_comparison.csv",
+    "sha256": "d299819967729e723a93682fdde524279872f699948e673ed6d3cd65b26ffede"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\source_data\\P01_uniform_depth.txt",
+    "sha256": "75fcd21affff2f16b0b03ee5b53f3e9b191dd8dc95cdad56775facc57bf66e84"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\source_data\\P02_transmission.txt",
+    "sha256": "ddc1ac43f9fccd0fd58d1116ec69c3225c2b2aa81f8ce2aa8fbeaaf78d8ac89d"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\source_data\\P03_edge_width.txt",
+    "sha256": "76f4fa7ec5d850fb11d05b077531fa11a9a49f2c80f9ac0fc7d62adf53228b55"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\source_data\\P04_edge_peak.txt",
+    "sha256": "0e152c3000ea233ae259a8605b59d19a66c229ac8aff7fa7ff2715812def4ec4"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\source_data\\p0_completion_audit.csv",
+    "sha256": "8a4c0ecd2317df4771a43be9f706c25272f7b4b010c700b44d98d9932d5e75c2"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\source_data\\p0_decision_report.md",
+    "sha256": "bede82057128467cabf3654f7c255c6d80830e876b9b3041c0bd227704b48d7f"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\source_data\\p0_exact_numerical_table.csv",
+    "sha256": "974c005ce44a4cbe4cbb0afa022ba83f6858ed7973fa5edf0ca1b6ea30dea10b"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\source_data\\termination_results.csv",
+    "sha256": "136c750458cfbf2cefaf8d2c83b442dd135725768247076795403168f119d061"
+  },
+  {
+    "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\source_data\\uniform_n_results.csv",
+    "sha256": "4e428402c0157b865c5199fa6dbed21e72b8568d9aceef254408070097a45752"
+  }
+]

@@ -1,0 +1,43 @@
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/00_case_builder.lsf");
+p=duv_case("case_C_realistic_optimized");
+stage=p.project_root+"/results/"+p.finite_check_run_id;
+modeldir=p.project_root+"/models/"+p.finite_check_run_id;
+sourcefsp=p.project_root+"/models/"+p.finite_run_id+"/9_line_TM_Al.fsp";
+tags9=cell(3); tags9{1}="background_Cr"; tags9{2}="9_line_time100"; tags9{3}="9_line_domain1600";
+write(stage+"/progress.txt","STARTED","overwrite");
+for(jcheck9=1:3){
+ fsp=modeldir+"/"+tags9{jcheck9}+".fsp";
+ ready9=0; if(fileexists(fsp)){load(fsp); ready9=havedata("PR_field");}
+ if(ready9==0){
+  load(sourcefsp); switchtolayout;
+  if(jcheck9==1){
+   select("mask_left"); delete; select("mask_right"); delete;
+   for(jbar9=1:8){select("mask_bar_"+num2str(jbar9)); delete;}
+   mb9=p.t_spacer2+p.t_Al+p.t_spacer1;
+   duv_rect("uniform_Cr_reference",-p.finite_x_span_nm*p.nm/2,p.finite_x_span_nm*p.nm/2,mb9,mb9+p.t_mask,p.mask_material);
+  }
+  if(jcheck9==2){setnamed("FDTD","simulation time",p.finite_check_time_fs*1e-15);}
+  if(jcheck9==3){
+   half9=p.finite_check_x_span_nm*p.nm/2;
+   setnamed("FDTD","x span",2*half9);
+   setnamed("finite_TFSF","x span",p.finite_check_source_span_nm*p.nm);
+   setnamed("common_buffer_mesh","x span",2*half9);
+   setnamed("PR_bulk","x min",-half9); setnamed("PR_bulk","x max",half9);
+   setnamed("substrate","x min",-half9); setnamed("substrate","x max",half9);
+   setnamed("photoresist","x min",-half9); setnamed("photoresist","x max",half9);
+   setnamed("Al_superlens","x min",-half9); setnamed("Al_superlens","x max",half9);
+   setnamed("spacer_1","x min",-half9); setnamed("spacer_1","x max",half9);
+   setnamed("mask_left","x min",-half9); setnamed("mask_right","x max",half9);
+  }
+  # In the uniform reference this total field should be laterally uniform
+  # in the pattern region; it is not a separated incident-only amplitude.
+  duv_line("source_background_check",p.t_Al+p.t_spacer1+p.t_mask+10*p.nm,p.finite_monitor_span_nm*p.nm);
+  save(fsp); write(stage+"/progress.txt",tags9{jcheck9}+" SOLVER_STARTED","overwrite");
+  tc9=now; run; save(fsp);
+  if(havedata("PR_field")==0){error("Missing finite validation field.");}
+  write(stage+"/"+tags9{jcheck9}+"_wall_s.txt",num2str((now-tc9)/1000),"overwrite");
+ }
+ write(stage+"/progress.txt",tags9{jcheck9}+" SOLVED","overwrite");
+}
+write(stage+"/progress.txt","SOLVES_COMPLETE: source/domain/time comparisons pending","overwrite");

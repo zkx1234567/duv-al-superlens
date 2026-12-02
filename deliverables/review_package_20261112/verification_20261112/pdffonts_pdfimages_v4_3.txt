@@ -1,0 +1,82 @@
+===== main_v4_3.pdf
+bc921cf731e426cc779943f1dc9b24b610bdf2be7fd885dfb27cb29b5228d7d9 *main_v4_3.pdf
+Producer:        xdvipdfmx (20260113)
+Pages:           10
+Page size:       595.28 x 841.89 pts (A4)
+--- pdffonts
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+UWQAHL+TeXGyreTermes-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes      4  0
+VHNSGZ+TeXGyreTermes-Bold-Identity-H CID Type 0C       Identity-H       yes yes yes      6  0
+RNXPPE+CMR6                          Type 1C           Builtin          yes yes yes      8  0
+FVZTBD+CMMI9                         Type 1C           Builtin          yes yes yes      9  0
+TUZFQH+CMSY9                         Type 1C           Builtin          yes yes yes     10  0
+MHHKLN+CMR9                          Type 1C           Builtin          yes yes yes     11  0
+TDPGYT+CMMI6                         Type 1C           Builtin          yes yes yes     12  0
+COTODE+CMR7                          Type 1C           Builtin          yes yes yes     22  0
+ONUZOW+CMMI10                        Type 1C           Builtin          yes yes yes     23  0
+PPSQZM+CMMI7                         Type 1C           Builtin          yes yes yes     24  0
+UNPMYF+CMSY10                        Type 1C           Builtin          yes yes yes     28  0
+TKWYFO+CMR10                         Type 1C           Builtin          yes yes yes     29  0
+EWPBMS+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes     32  0
+CYXYOP+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     39  0
+CPUQYB+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     46  0
+CSIITC+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     53  0
+THJPBX+CMSY7                         Type 1C           Builtin          yes yes yes     69  0
+UPBQTP+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes     82  0
+DSFMFX+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     89  0
+CWYXQM+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     96  0
+DFEJWM+STIXGeneral-Italic            CID TrueType      Identity-H       yes yes yes    103  0
+DYHGGW+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes    119  0
+EFIWUK+DejaVuSans                    CID TrueType      Identity-H       yes yes yes    126  0
+CSIITC+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes    133  0
+DIVEWC+DejaVuSans                    CID TrueType      Identity-H       yes yes yes    152  0
+CSIITC+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes    159  0
+UPBQTP+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes    183  0
+GEAWAW+DejaVuSans                    CID TrueType      Identity-H       yes yes yes    190  0
+DYHGGW+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes    206  0
+BADHZJ+DejaVuSans                    CID TrueType      Identity-H       yes yes yes    213  0
+DUMEUB+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes    220  0
+EHANBK+STIXGeneral-Italic            CID TrueType      Identity-H       yes yes yes    227  0
+PJONYB+LMMono10-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes    248  0
+--- pdfimages -list
+page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio
+--------------------------------------------------------------------------------------------
+===== supplement_v4_3.pdf
+b1323cc72063f4fd15b1d9bfba1185c93ec7dc59c5cb2c5cc96acc2a88184aaf *supplement_v4_3.pdf
+Producer:        xdvipdfmx (20260113)
+Pages:           8
+Page size:       595.28 x 841.89 pts (A4)
+--- pdffonts
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+BVODCN+TeXGyreTermes-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes      4  0
+SYVRPR+TeXGyreTermes-Bold-Identity-H CID Type 0C       Identity-H       yes yes yes      6  0
+RITBNM+LMMono10-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes      8  0
+JSKHVF+CMMI10                        Type 1C           Builtin          yes yes yes     10  0
+PJFPAP+CMR7                          Type 1C           Builtin          yes yes yes     11  0
+OHJIFI+CMMI7                         Type 1C           Builtin          yes yes yes     12  0
+KMPGJI+CMMI9                         Type 1C           Builtin          yes yes yes     13  0
+CXUXJK+CMR6                          Type 1C           Builtin          yes yes yes     14  0
+GZHVDE+CMMI6                         Type 1C           Builtin          yes yes yes     15  0
+MWEJXM+CMSY9                         Type 1C           Builtin          yes yes yes     20  0
+BRYNCP+CMR10                         Type 1C           Builtin          yes yes yes     21  0
+NWWJLB+CMSY10                        Type 1C           Builtin          yes yes yes     22  0
+PELZMW+CMSY7                         Type 1C           Builtin          yes yes yes     24  0
+CIGKCU+CMR9                          Type 1C           Builtin          yes yes yes     34  0
+CZUQCS+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     39  0
+BZWZEN+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes     59  0
+HCEIYL+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     66  0
+EEZAWI+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     73  0
+CCTFPB+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     80  0
+FBDVCJ+STIXGeneral-Italic            CID TrueType      Identity-H       yes yes yes     87  0
+UPBQTP+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes    106  0
+GLHYOA+DejaVuSans                    CID TrueType      Identity-H       yes yes yes    113  0
+EEZAWI+DejaVuSans                    CID TrueType      Identity-H       yes yes yes    120  0
+DYHGGW+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes    136  0
+GOIIRM+DejaVuSans                    CID TrueType      Identity-H       yes yes yes    143  0
+--- pdfimages -list
+page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio
+--------------------------------------------------------------------------------------------
+   4     0 image    1604  1126  rgb     3   8  jpeg   no        32  0   261   261  108K 2.0%
+   4     1 image    1604  1126  rgb     3   8  jpeg   no        33  0   261   261 91.2K 1.7%

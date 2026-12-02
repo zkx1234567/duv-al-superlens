@@ -1,0 +1,8 @@
+tag,n,k,fsp,thickness_nm,source_amplitude,polarization_angle,lambda_nm,Al_nm,mesh_dx_nm,mesh_dy_nm
+U1,1.200000000000000,0,E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/models/p0_uniform_n_20260927_r01/U1.fsp,16.99999999999998,1,0,193,8,0.07142857142857142,0.07142857142857142
+U2,1.300000000000000,0,E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/models/p0_uniform_n_20260927_r01/U2.fsp,16.99999999999998,1,0,193,8,0.07142857142857142,0.07142857142857142
+U3,1.400000000000000,0,E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/models/p0_uniform_n_20260927_r01/U3.fsp,16.99999999999998,1,0,193,8,0.07142857142857142,0.07142857142857142
+U4,1.500000000000000,0,E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/models/p0_uniform_n_20260927_r01/U4.fsp,16.99999999999998,1,0,193,8,0.07142857142857142,0.07142857142857142
+U5,1.600000000000000,0,E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/models/p0_uniform_n_20260927_r01/U5.fsp,16.99999999999998,1,0,193,8,0.07142857142857142,0.07142857142857142
+U6,1.700000000000000,0,E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/models/p0_uniform_n_20260927_r01/U6.fsp,16.99999999999998,1,0,193,8,0.07142857142857142,0.07142857142857142
+U7,1.800000000000000,0,E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/models/p0_uniform_n_20260927_r01/U7.fsp,16.99999999999998,1,0,193,8,0.07142857142857142,0.07142857142857142

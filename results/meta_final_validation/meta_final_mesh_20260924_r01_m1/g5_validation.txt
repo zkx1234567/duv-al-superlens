@@ -1,0 +1,1 @@
+numeric_valid=1; status=success; energy_error=0.0001048458925555495; Qref=2234.733322405644; fixed time; compare levels before claiming spatial convergence

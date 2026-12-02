@@ -1,0 +1,55 @@
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/06_effective_exposure_depth.lsf");
+p=duv_case("case_C_realistic_optimized"); stage=p.project_root+"/results/meta_final_validation";
+write(stage+"/mesh_comparison.csv","geometry_id,mesh_from_nm,mesh_to_nm,delta_Ctop,delta_EED_nm,delta_CDtop_nm,delta_Cavg20,delta_Cavg30,relative_complex_H1_change,max_delta_C_probes,max_delta_CDopt_valid_nm,CDopt_validity_mismatch,max_delta_CDres_valid_nm,CDres_validity_mismatch,energy_error_to,delta_R,delta_T","overwrite");
+write(stage+"/mesh_matched_baseline.csv","mesh_requested_nm,mesh_locked_nm,geometry_id,fill,etch_nm,offset_nm,Ctop,EED_nm,CDtop_nm,Cavg20,Cavg30,energy_error,EED_ratio_to_same_mesh_baseline","overwrite");
+for(mi=1:3){
+ directory=stage+"/"+p.meta_final_mesh_run_id+"_m"+num2str(mi);
+ if(replacestring(read(directory+"/progress.txt"),endl,"")!="COMPLETE"){write(stage+"/compare_failure.txt","Incomplete mesh lane","overwrite"); break;}
+ hom=pinch(readdata(directory+"/g1_numeric.txt"));
+ for(ge=1:5){
+  current=pinch(readdata(directory+"/g"+num2str(ge)+"_numeric.txt"));
+  line=num2str(p.meta2_mesh_levels_nm(mi))+","+num2str(1/ceil(1/p.meta2_mesh_levels_nm(mi)))+","+num2str(ge);
+  for(jj=1:3){line=line+","+num2str(p.meta_final_mesh_geometries(ge,jj));}
+  for(jj=1:5){line=line+","+num2str(current(jj));}
+  line=line+","+num2str(current(8))+","+num2str(current(2)/hom(2)); write(stage+"/mesh_matched_baseline.csv",line);
+  if(mi>1){
+   previous=pinch(readdata(stage+"/"+p.meta_final_mesh_run_id+"_m"+num2str(mi-1)+"/g"+num2str(ge)+"_numeric.txt"));
+   hp=previous(6)+1i*previous(7); hc=current(6)+1i*current(7);
+   maxdc=0; maxdo=-1; maxdr=-1; badopt=0; badres=0;
+   for(jj=1:length(p.meta_probe_depths_nm)){
+    ci=11+3*(jj-1); oi=ci+1; ri=ci+2;
+    maxdc=max([maxdc,abs(current(ci)-previous(ci))]);
+    if((current(oi)>=0)&(previous(oi)>=0)){maxdo=max([maxdo,abs(current(oi)-previous(oi))]);}
+    if((current(ri)>=0)&(previous(ri)>=0)){maxdr=max([maxdr,abs(current(ri)-previous(ri))]);}
+    if((current(oi)>=0)!=(previous(oi)>=0)){badopt=badopt+1;}
+    if((current(ri)>=0)!=(previous(ri)>=0)){badres=badres+1;}
+   }
+   line=num2str(ge)+","+num2str(p.meta2_mesh_levels_nm(mi-1))+","+num2str(p.meta2_mesh_levels_nm(mi));
+   for(jj=1:5){line=line+","+num2str(abs(current(jj)-previous(jj)));}
+   line=line+","+num2str(abs(hc-hp)/abs(hp))+","+num2str(maxdc)+","+duv_value(maxdo,maxdo>=0)+","+num2str(badopt)+","+duv_value(maxdr,maxdr>=0)+","+num2str(badres)+","+num2str(current(8))+","+num2str(abs(current(9)-previous(9)))+","+num2str(abs(current(10)-previous(10)));
+   write(stage+"/mesh_comparison.csv",line);
+  }
+ }
+}
+report=stage+"/mesh_validation_report.md";
+write(report,"# Final candidate mesh validation"+endl+endl+"Fifteen solved model records: homogeneous baseline and four fine-scan candidates, each at three nominal mesh levels. Nine matching solved files are reused with provenance; six new solves complete the comparison. The same matching-layer refinement box was applied to all five geometries. No material/source/exposure normalization change."+endl+endl+"Nominal steps 0.15, 0.10, 0.075 nm are snapped by the existing grid-lock rule; requested and locked values are both exported. Actual x/y axes are saved for every model. Nominal settings must not be misreported as exact realized spacing."+endl,"overwrite");
+write(report,"## Finest-grid results"+endl+"|Geometry|Ctop|EED nm|CDtop nm|Cavg20|EED / matched homogeneous|Energy error|"+endl+"|---|---:|---:|---:|---:|---:|---:|");
+mesh_directory=stage+"/"+p.meta_final_mesh_run_id+"_m3"; hom=pinch(readdata(mesh_directory+"/g1_numeric.txt"));
+for(ge=1:5){v=pinch(readdata(mesh_directory+"/g"+num2str(ge)+"_numeric.txt")); write(report,"|g"+num2str(ge)+"|"+num2str(v(1))+"|"+num2str(v(2))+"|"+num2str(v(3))+"|"+num2str(v(4))+"|"+num2str(v(2)/hom(2))+"|"+num2str(v(8))+"|");}
+write(report,endl+"g1: homogeneous. g2: fill 0.65 / h17 / offset0. g3: fill 0.65 / h16 / offset0. g4: fill 0.7 / h16 / offset0. g5: fill 0.6 / h17 / offset0. See mesh_comparison.csv for EED, C(z), CD(z), complex H1, energy and R/T differences. Missing CDs remain NaN, and changes in CD validity are explicit."+endl+endl+"## Review gate"+endl+"These are comparison results, not an automatic declaration of convergence. Review the 0.10 to 0.075 nm differences and the effect of adding relief refinement relative to Stage 1 before selecting the final structure. A large change requires further mesh diagnosis. The h17 candidate is at the physical etch boundary. Near-tied rankings must be compared with mesh shifts. Full H(kx), finite masks and roughness are not automatically launched.");
+# Compare the near-tied h17 and h16 structures at identical fill and offset.
+write(stage+"/near_tie_comparison.csv","nominal_mesh_nm,EED_h17_nm,EED_h16_nm,signed_h17_minus_h16_nm","overwrite");
+for(mi=1:3){
+ basepath=stage+"/"+p.meta_final_mesh_run_id+"_m"+num2str(mi);
+ va=pinch(readdata(basepath+"/g2_numeric.txt"));vb=pinch(readdata(basepath+"/g3_numeric.txt"));
+ write(stage+"/near_tie_comparison.csv",num2str(p.meta2_mesh_levels_nm(mi))+","+num2str(va(2))+","+num2str(vb(2))+","+num2str(va(2)-vb(2)));
+ if(mi==2){mid_a=va(2);mid_b=vb(2);}
+ if(mi==3){fine_gap=va(2)-vb(2);observed_shift=max([abs(va(2)-mid_a),abs(vb(2)-mid_b)]);}
+}
+write(report,endl+"## h17 versus h16 at fill 0.65, offset 0"+endl+"Finest-grid signed EED difference (h17 minus h16), nm: "+num2str(fine_gap)+". Maximum observed 0.10-to-0.075 mesh shift for these two cases, nm: "+num2str(observed_shift)+".");
+if(abs(fine_gap)<=observed_shift){write(report,"The depth advantage is no larger than the observed mesh shift. Do not claim a uniquely resolved winner from EED alone. This comparison is a screening diagnostic, not a rigorous error bound.");}
+write(stage+"/mesh_compare_complete.txt","COMPLETE","overwrite");
+
+
+

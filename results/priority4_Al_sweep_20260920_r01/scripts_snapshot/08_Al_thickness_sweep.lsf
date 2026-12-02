@@ -1,0 +1,50 @@
+# Priority 4 coarse Al thickness sweep. Realistic materials; geometry changes only in t_Al.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/00_case_builder.lsf");
+feval("scripts/02_local_mesh_functions.lsf"); feval("scripts/06_effective_exposure_depth.lsf");
+feval("scripts/07_harmonic_transfer.lsf"); feval("scripts/08_absorption_helpers.lsf");
+
+p0=duv_p2(duv_case("case_B_same_geometry_real_material"));
+p0.run_id="priority4_Al_sweep_20260920_r01";
+p0.mesh=0.25*p0.nm; p0.mesh_refinement="conformal variant 0";
+p0.simulation_time=50e-15; p0.auto_shutoff=0; p0.absorption_flux_offset=0.5*p0.nm;
+p0.model_dir=p0.project_root+"/models/"+p0.run_id+"/"+p0.case_name;
+p0.result_dir=p0.project_root+"/results/"+p0.run_id+"/"+p0.case_name;
+stage=p0.project_root+"/results/"+p0.run_id;
+tvals=8:2:50; nr=length(tvals);
+out=stage+"/Al_thickness_coarse.csv";
+write(out,"Al_nm,C_target_top_0p5nm,C_target_avg,EED_nm,EED_norm,CD_optical_top_nm,CD_optical_bottom_nm,CD_optical_variation_nm,CD_variation_norm,CD_valid,H1_abs,R,T,A_Cr,A_Al,A_PR,A_other,energy_sum,energy_error,F_C_top,F_C_avg,F_EED,F_H1,F_CD_penalty,F_AAl_penalty,FOM,FOM_valid,FOM_provisional,wall_s,mesh_target_nm,mesh_actual_nm,time_fs,mesh_refinement","overwrite");
+vals=matrix(nr,28); valid_count=0;
+for(ti=1:nr) {
+ p=p0; p.t_Al=tvals(ti)*p.nm;
+ tag="Al_"+num2str(tvals(ti))+"nm"; fsp=p.model_dir+"/"+tag+".fsp";
+ ready=0; if(fileexists(fsp)){load(fsp); ready=havedata("budget_PR_bottom");}
+ wall=0;
+ if(ready==0) {
+  duv_p2_build_gridlocked(p); duv_add_budget_monitors(p); save(fsp);
+  ts=now; run; wall=(now-ts)/1000; save(fsp);
+  write(p.result_dir+"/"+tag+"_wall_s.txt",num2str(wall),"overwrite");
+ } else { if(fileexists(p.result_dir+"/"+tag+"_wall_s.txt")){wall=readdata(p.result_dir+"/"+tag+"_wall_s.txt");} }
+ m=duv_metrics(p); harm=duv_harmonics(p); b=duv_budget_vector(p);
+ ctop=duv_sample(m.z,m.C,p.compare_depth_nm); cavg=m.C_avg; eed=m.EED; eedn=eed/(p.t_PR/p.nm);
+ cdtop=-1; cdbot=-1; cdvar=-1; cdn=1; cdvalid=0;
+ if(min(m.CD)>=0) {cdtop=m.CD(1); cdbot=m.CD(length(m.CD)); cdvar=max(m.CD)-min(m.CD); cdn=cdvar/(p.cd/p.nm); cdvalid=1;}
+ h1=abs(harm.H(harm.first)); esum=b(1)+b(2)+b(3)+b(4)+b(5)+b(6);
+ fc1=p.fom_w_C_top*ctop; fc2=p.fom_w_C_avg*cavg; fe=p.fom_w_EED*eedn;
+ fh=p.fom_w_H1*h1; fcd=-p.fom_w_CD_variation*cdn; faa=-p.fom_w_A_Al*b(4);
+ fprov=fc1+fc2+fe+fh+fcd+faa; fom=-1e9;
+ if(cdvalid){fom=fprov; valid_count=valid_count+1;}
+ actual=getnamed("Al_interface_gridlocked","dy")/p.nm;
+ write(out,num2str(tvals(ti))+","+num2str(ctop)+","+num2str(cavg)+","+num2str(eed)+","+num2str(eedn)+","+duv_value(cdtop,cdvalid)+","+duv_value(cdbot,cdvalid)+","+duv_value(cdvar,cdvalid)+","+duv_value(cdn,cdvalid)+","+num2str(cdvalid)+","+num2str(h1)+","+num2str(b(1))+","+num2str(b(2))+","+num2str(b(3))+","+num2str(b(4))+","+num2str(b(5))+","+num2str(b(6))+","+num2str(esum)+","+num2str(b(7))+","+num2str(fc1)+","+num2str(fc2)+","+num2str(fe)+","+num2str(fh)+","+num2str(fcd)+","+num2str(faa)+","+duv_value(fom,cdvalid)+","+num2str(cdvalid)+","+num2str(fprov)+","+num2str(wall)+","+num2str(p.mesh/p.nm)+","+num2str(actual)+","+num2str(p.simulation_time/1e-15)+","+p.mesh_refinement);
+ vals(ti,1)=ctop; vals(ti,2)=cavg; vals(ti,3)=eed; vals(ti,4)=cdvar; vals(ti,5)=h1; vals(ti,6)=b(1); vals(ti,7)=b(2); vals(ti,8)=b(3); vals(ti,9)=b(4); vals(ti,10)=b(5); vals(ti,11)=b(7); vals(ti,12)=fom; vals(ti,13)=cdvalid; vals(ti,14)=fprov;
+ write(stage+"/progress.txt",tag+" complete ("+num2str(ti)+"/"+num2str(nr)+")","overwrite");
+}
+best=-1;
+if(valid_count>0){best=find(vals(1:nr,12),max(vals(1:nr,12)));} else {best=find(vals(1:nr,14),max(vals(1:nr,14)));}
+best=best(1);
+write(stage+"/coarse_best.csv","selection,Al_nm,C_target_top_0p5nm,C_target_avg,EED_nm,H1_abs,A_Al,FOM,FOM_valid,FOM_provisional","overwrite");
+write(stage+"/coarse_best.csv","coarse_best,"+num2str(tvals(best))+","+num2str(vals(best,1))+","+num2str(vals(best,2))+","+num2str(vals(best,3))+","+num2str(vals(best,5))+","+num2str(vals(best,9))+","+duv_value(vals(best,12),vals(best,13))+","+num2str(vals(best,13))+","+num2str(vals(best,14)));
+plot(tvals,vals(1:nr,1),vals(1:nr,2),"Al thickness (nm)","signed contrast","Realistic-material Al thickness sweep"); legend("C_target at 0.5 nm","C_target average"); exportfigure(stage+"/Al_sweep_contrast.jpg",1200,800);
+plot(tvals,vals(1:nr,3),"Al thickness (nm)","EED (nm)","Realistic-material exposure depth"); exportfigure(stage+"/Al_sweep_EED.jpg",1200,800);
+plot(tvals,vals(1:nr,9),vals(1:nr,8),"Al thickness (nm)","absorbed power fraction","Al and Cr absorption"); legend("A_Al","A_Cr"); exportfigure(stage+"/Al_sweep_absorption.jpg",1200,800);
+write(stage+"/progress.txt","PRIORITY 4 COARSE AL SWEEP COMPLETE","overwrite");

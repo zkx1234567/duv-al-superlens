@@ -1,0 +1,1 @@
+fill=0.8500000000000001; etch_nm=15; ridge_minus_opening_nm=-5; relief_max_nm=17; mesh_nm=0.1000000000000000; time_fs=50

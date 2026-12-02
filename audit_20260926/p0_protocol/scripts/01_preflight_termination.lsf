@@ -1,0 +1,44 @@
+# Layout-only preflight. Does not call run. Original solved reference is never saved.
+feval("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/audit_20260926/p0_protocol/scripts/00_p0_config.lsf");
+feval(root+"/scripts/00_case_builder.lsf");
+write(termout+"/preflight_status.txt","BUILDING_LAYOUTS_NO_SOLVE","overwrite");
+write(termout+"/preflight_geometry.csv","tag,mask_count,mask_outer_edge_nm,ridge_count,first_ridge_left_nm,first_ridge_right_nm,last_ridge_left_nm,last_ridge_right_nm,residual_left_nm,residual_right_nm,termination_halfspan_nm,edge_to_termination_nm,mesh_left_nm,mesh_right_nm,mesh_ymin_nm,mesh_ymax_nm,mesh_dx_nm,mesh_dy_nm,TFSF_left_nm,TFSF_right_nm,FDTD_left_nm,FDTD_right_nm,immutable_geometry_pass,output_fsp","overwrite");
+immutable=cell(14);immutable{1}="mask_left";immutable{2}="mask_right";for(j=1:8){immutable{j+2}="mask_bar_"+num2str(j);}immutable{11}="Al_superlens";immutable{12}="photoresist";immutable{13}="finite_TFSF";immutable{14}="FDTD";
+props=cell(4);props{1}="x min";props{2}="x max";props{3}="y min";props{4}="y max";
+for(ti=1:3){
+ load(termref);saved=matrix(14,4);for(j=1:14){for(k=1:4){saved(j,k)=getnamed(immutable{j},props{k});}}
+ mesh_dx=getnamed("meta_finite_matching_mesh","dx");mesh_dy=getnamed("meta_finite_matching_mesh","dy");
+ bottom=getnamed("finite_meta_residual","y max");top=getnamed("finite_meta_ridge_5","y max");
+ width=getnamed("finite_meta_ridge_5","x span");half=termhalf(ti)*p.nm;period=p.pitch;nr=round(2*half/period);
+ if(fileexists(termmodels+"/"+termtags{ti}+".fsp")){write(termout+"/preflight_status.txt","FAILED_OUTPUT_EXISTS","overwrite");break;}
+ switchtolayout;
+ setnamed("finite_meta_residual","x min",-half);setnamed("finite_meta_residual","x max",half);
+ setnamed("outer_SiO2_left","x max",-half);setnamed("outer_SiO2_right","x min",half);
+ setnamed("meta_finite_matching_mesh","x min",-half-2*p.nm);setnamed("meta_finite_matching_mesh","x max",half+2*p.nm);
+ for(ri=5:(nr-1)/2){
+  xc=ri*period;
+  duv_rect("extension_ridge_right_"+num2str(ri),xc-width/2,xc+width/2,bottom,top,"DUV_spacer");
+  duv_rect("extension_ridge_left_"+num2str(ri),-xc-width/2,-xc+width/2,bottom,top,"DUV_spacer");
+ }
+ ok=1;for(j=1:14){for(k=1:4){if(abs(getnamed(immutable{j},props{k})-saved(j,k))>p.grid_tolerance){ok=0;}}}
+ ok=ok&(getnamed("meta_finite_matching_mesh","dx")==mesh_dx)&(getnamed("meta_finite_matching_mesh","dy")==mesh_dy);
+ ok=ok&(getnamed("finite_TFSF","amplitude")==p.incident_amplitude)&(getnamed("finite_TFSF","polarization angle")==0);
+ ok=ok&(half<getnamed("finite_TFSF","x max"))&(abs(getnamed("finite_meta_ridge_5","x"))<p.grid_tolerance);
+ fsp=termmodels+"/"+termtags{ti}+".fsp";
+ if(ok==0){write(termout+"/preflight_status.txt","FAILED_GEOMETRY "+termtags{ti},"overwrite");break;}
+ save(fsp);
+ csvfile=termout+"/"+termtags{ti}+"_actual_geometry.csv";write(csvfile,"object,xmin_nm,xmax_nm,ymin_nm,ymax_nm","overwrite");
+ for(j=1:14){row=immutable{j};for(k=1:4){row=row+","+num2str(getnamed(immutable{j},props{k})/p.nm);}write(csvfile,row);}
+ extra=cell(4);extra{1}="finite_meta_residual";extra{2}="outer_SiO2_left";extra{3}="outer_SiO2_right";extra{4}="meta_finite_matching_mesh";
+ for(j=1:4){row=extra{j};for(k=1:4){row=row+","+num2str(getnamed(extra{j},props{k})/p.nm);}write(csvfile,row);}
+ for(ri=1:9){ob="finite_meta_ridge_"+num2str(ri);row=ob;for(k=1:4){row=row+","+num2str(getnamed(ob,props{k})/p.nm);}write(csvfile,row);}
+ for(ri=5:(nr-1)/2){for(side=1:2){ob="extension_ridge_left_"+num2str(ri);if(side==2){ob="extension_ridge_right_"+num2str(ri);}row=ob;for(k=1:4){row=row+","+num2str(getnamed(ob,props{k})/p.nm);}write(csvfile,row);}}
+ lastcenter=(nr-1)*period/2;
+ row=termtags{ti}+",9,170,"+num2str(nr)+","+num2str((-lastcenter-width/2)/p.nm)+","+num2str((-lastcenter+width/2)/p.nm)+","+num2str((lastcenter-width/2)/p.nm)+","+num2str((lastcenter+width/2)/p.nm)+","+num2str(-half/p.nm)+","+num2str(half/p.nm)+","+num2str(half/p.nm)+","+num2str(half/p.nm-170);
+ row=row+","+num2str(getnamed("meta_finite_matching_mesh","x min")/p.nm)+","+num2str(getnamed("meta_finite_matching_mesh","x max")/p.nm)+","+num2str(getnamed("meta_finite_matching_mesh","y min")/p.nm)+","+num2str(getnamed("meta_finite_matching_mesh","y max")/p.nm)+","+num2str(mesh_dx/p.nm)+","+num2str(mesh_dy/p.nm);
+ row=row+","+num2str(saved(13,1)/p.nm)+","+num2str(saved(13,2)/p.nm)+","+num2str(saved(14,1)/p.nm)+","+num2str(saved(14,2)/p.nm)+","+num2str(ok)+","+fsp;write(termout+"/preflight_geometry.csv",row);
+ mats=cell(4);mats{1}="DUV_Al";mats{2}="DUV_Cr";mats{3}="DUV_spacer";mats{4}="DUV_PR";write(termout+"/"+termtags{ti}+"_material_check.csv","material,n_fit,k_fit","overwrite");
+ for(mi=1:4){nf=getfdtdindex(mats{mi},c/p.lambda0,c/p.lambda0,c/p.lambda0);write(termout+"/"+termtags{ti}+"_material_check.csv",mats{mi}+","+num2str(real(nf))+","+num2str(imag(nf)));}
+ write(termout+"/"+termtags{ti}+"_source_check.txt","amplitude="+num2str(getnamed("finite_TFSF","amplitude"))+"; polarization="+num2str(getnamed("finite_TFSF","polarization angle"))+"; lambda_start="+num2str(getnamed("finite_TFSF","wavelength start"))+"; lambda_stop="+num2str(getnamed("finite_TFSF","wavelength stop"))+"; time="+num2str(getnamed("FDTD","simulation time"))+"; original_mask_Al_PR_source_domain_unchanged="+num2str(ok),"overwrite");
+}
+write(termout+"/preflight_status.txt","PASS_LAYOUT_ONLY","overwrite");

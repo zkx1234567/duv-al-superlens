@@ -1,0 +1,1 @@
+Mesh-only sensitivity: key local mesh maximum step nm=0.07142857142857142. Geometry, 1200 nm domain, 1000 nm TFSF and 50 fs simulation unchanged from original paired finite run. Actual coordinates exported after solving.

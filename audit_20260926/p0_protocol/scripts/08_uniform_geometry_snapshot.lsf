@@ -1,0 +1,17 @@
+# Read layout objects only; no geometry changes or solves.
+feval("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/audit_20260926/p0_protocol/scripts/00_p0_config.lsf");
+objects=cell(7);objects{1}="mask_left";objects{2}="mask_right";objects{3}="Al_superlens";objects{4}="photoresist";objects{5}="spacer_1";objects{6}="FDTD";objects{7}="DUV_plane_wave";
+props=cell(4);props{1}="x min";props{2}="x max";props{3}="y min";props{4}="y max";
+load(uniformref);original=matrix(7,4);for(j=1:7){for(k=1:4){original(j,k)=getnamed(objects{j},props{k});}}
+snapshot_count=7;
+if(fileexists(uniformout+"/fine_parameters.txt")){snapshot_fine=readdata(uniformout+"/fine_parameters.txt");snapshot_count=snapshot_count+size(snapshot_fine,1);}
+for(ui=1:snapshot_count){
+ tag="U"+num2str(ui);if(ui>7){tag="F"+num2str(ui-7);}load(uniformmodels+"/"+tag+".fsp");
+ write(uniformout+"/"+tag+"_actual_geometry.csv","object,xmin_nm,xmax_nm,ymin_nm,ymax_nm","overwrite");ok=1;
+ for(j=1:7){row=objects{j};for(k=1:4){v=getnamed(objects{j},props{k});row=row+","+num2str(v/p.nm);if(abs(v-original(j,k))>p.grid_tolerance){ok=0;}}write(uniformout+"/"+tag+"_actual_geometry.csv",row);}
+ mats=cell(5);mats{1}="DUV_Al";mats{2}="DUV_Cr";mats{3}="DUV_spacer";mats{4}="DUV_PR";mats{5}="DUV_P0_uniform";
+ write(uniformout+"/"+tag+"_materials.csv","material,n_fit,k_fit","overwrite");for(j=1:5){nf=getfdtdindex(mats{j},c/p.lambda0,c/p.lambda0,c/p.lambda0);write(uniformout+"/"+tag+"_materials.csv",mats{j}+","+num2str(real(nf))+","+num2str(imag(nf)));}
+ write(uniformout+"/"+tag+"_source_check.txt","source amplitude="+num2str(getnamed("DUV_plane_wave","amplitude"))+"; polarization angle="+num2str(getnamed("DUV_plane_wave","polarization angle"))+"; wavelength start="+num2str(getnamed("DUV_plane_wave","wavelength start"))+"; wavelength stop="+num2str(getnamed("DUV_plane_wave","wavelength stop"))+"; simulation time="+num2str(getnamed("FDTD","simulation time"))+"; coordinates_equal_reference="+num2str(ok),"overwrite");
+ if(ok==0){write(uniformout+"/geometry_snapshot_status.txt","FAILED_GEOMETRY "+tag,"overwrite");break;}
+}
+write(uniformout+"/geometry_snapshot_status.txt","COMPLETE_ALL_COORDINATES_MATCH","overwrite");

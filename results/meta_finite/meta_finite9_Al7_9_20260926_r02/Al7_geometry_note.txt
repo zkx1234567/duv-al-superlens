@@ -1,0 +1,1 @@
+Al thickness nm=7. Al bottom/PR fixed at zero. Entire matching layer and mask translated by delta nm=-0.9999999999999998. Top TFSF/FDTD bounds and upper mesh/monitor positions track the stack; bottom bounds and PR monitors fixed. 1/14 nm overrides, 50 fs, original source amplitude. geometry_ok=1

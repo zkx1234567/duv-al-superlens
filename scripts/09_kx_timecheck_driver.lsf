@@ -1,0 +1,4 @@
+p7_mode_id=1;
+p7_error="";
+try { feval("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/09_kx_timecheck.lsf"); } catch(p7_error);
+write("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/results/priority7_timecheck_20260921_r01/fixed_duty_cycle/driver_error.txt",p7_error,"overwrite");

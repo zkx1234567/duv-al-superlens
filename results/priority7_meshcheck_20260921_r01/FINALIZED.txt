@@ -1,0 +1,1 @@
+2026-09-21: Four mesh checks complete and reviewed. Single refinement increment; see validation_note.md for scope and limitations.

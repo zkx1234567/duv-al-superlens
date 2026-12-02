@@ -1,0 +1,18 @@
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf");
+p=duv_case("case_C_realistic_optimized");
+auditfile=p.project_root+"/results/meta_finite/"+p.meta_finite_mesh_run_id+"/interface_grid_audit.csv";
+write(auditfile,"run,case,object,axis,boundary,nominal_nm,nearest_grid_nm,error_nm","overwrite");
+rids=cell(3);rids{1}=p.meta_finite_run_id;rids{2}=p.meta_finite_mesh_run_id;rids{3}=p.meta_finite_aligned_run_id;
+tags=cell(2);tags{1}="homogeneous";tags{2}="patterned_h16";
+for(ar=1:3){for(ac=1:2){
+ load(p.project_root+"/models/meta_finite/"+rids{ar}+"/"+tags{ac}+".fsp");
+ gx=pinch(getresult("FDTD","x"));gy=pinch(getresult("FDTD","y"));
+ obs=cell(3);obs{1}="Al_superlens";obs{2}="photoresist";obs{3}="spacer_1";
+ if(ac==2){obs=cell(4);obs{1}="Al_superlens";obs{2}="photoresist";obs{3}="finite_meta_residual";obs{4}="finite_meta_ridge_5";}
+ for(ao=1:length(obs)){for(ax=1:2){axis="x";grid=gx;if(ax==2){axis="y";grid=gy;}
+ for(ab=1:2){side="min";if(ab==2){side="max";}
+ nominal=getnamed(obs{ao},axis+" "+side);near=find(grid,nominal);
+ write(auditfile,rids{ar}+","+tags{ac}+","+obs{ao}+","+axis+","+side+","+num2str(nominal/p.nm)+","+num2str(grid(near)/p.nm)+","+num2str((grid(near)-nominal)/p.nm));
+ }}}}}
+write(p.project_root+"/results/meta_finite/"+p.meta_finite_mesh_run_id+"/grid_audit_status.txt","COMPLETE","overwrite");

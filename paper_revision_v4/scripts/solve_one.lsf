@@ -1,0 +1,10 @@
+feval("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/paper_revision_v4/scripts/00_evidence_config.lsf");
+if(fileexists(v4stage+"/STOP.txt")){error("STOP requested");}
+load(v4models+"/"+v4tag+".fsp");if(havedata("PR_field")){error("Refusing solve with existing field");}
+write(v4stage+"/"+v4tag+"_progress.txt","SOLVER_RUNNING","overwrite");
+run;
+if(havedata("PR_field")==0){error("No field after solve");}
+save(v4models+"/"+v4tag+".fsp");
+gx=pinch(getresult("FDTD","x"));gy=pinch(getresult("FDTD","y"));
+write(v4stage+"/"+v4tag+"_grid.csv","axis,coordinate_nm","overwrite");for(gi=1:length(gx)){write(v4stage+"/"+v4tag+"_grid.csv","x,"+num2str(gx(gi)/p.nm));}for(gi=1:length(gy)){write(v4stage+"/"+v4tag+"_grid.csv","y,"+num2str(gy(gi)/p.nm));}
+write(v4stage+"/"+v4tag+"_progress.txt","COMPLETE","overwrite");

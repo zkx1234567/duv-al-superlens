@@ -1,0 +1,87 @@
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/06_effective_exposure_depth.lsf");
+function finite_width(xx,vv,xc,pitch,threshold,nm) {
+ # Negative means no bounded central interval within the half-pitch window.
+ w=-1; ic9=find(xx,xc); il9=ic9; ir9=ic9;
+ if(vv(ic9)<threshold){return w;}
+ for(0;(il9>1)&(xx(il9)>xc-pitch/2)&(vv(il9)>=threshold);0){il9=il9-1;}
+ for(0;(ir9<length(xx))&(xx(ir9)<xc+pitch/2)&(vv(ir9)>=threshold);0){ir9=ir9+1;}
+ if((vv(il9)>=threshold)|(vv(ir9)>=threshold)){return w;}
+ xl9=xx(il9)+(threshold-vv(il9))*(xx(il9+1)-xx(il9))/(vv(il9+1)-vv(il9));
+ xr9=xx(ir9-1)+(threshold-vv(ir9-1))*(xx(ir9)-xx(ir9-1))/(vv(ir9)-vv(ir9-1));
+ if((xl9<xc-pitch/2)|(xr9>xc+pitch/2)){return w;}
+ return (xr9-xl9)/nm;
+}
+base=duv_case("case_C_realistic_optimized"); stage=base.project_root+"/results/"+base.finite_run_id;
+modeldir=base.project_root+"/models/"+base.finite_run_id;
+write(stage+"/postprocess_status.txt","STARTED","overwrite");
+maxfield=0;
+for(i9=1:length(base.finite_lines)){
+ load(modeldir+"/"+num2str(base.finite_lines(i9))+"_line_TM_Al.fsp");
+ raw9=pinch(getelectric("PR_field"))/base.incident_amplitude^2;
+ maxfield=max([maxfield,max(raw9)]);
+}
+sf9=stage+"/finite_summary.csv";
+write(sf9,"lines,depth_nm,center_contrast,center_peak_I_norm,center_CD_nm,left_edge_CD_nm,right_edge_CD_nm,max_valley_fill_ratio,outside_pattern_max_ratio,local_sidelobe_ratio,local_sidelobe_count,pattern_halfspan_nm,analysis_halfspan_nm","overwrite");
+lf9=stage+"/line_metrics.csv";
+write(lf9,"lines,depth_nm,line_index,center_nm,I_center_norm,CD_nm,CD_valid","overwrite");
+vf9=stage+"/interline_valleys.csv";
+write(vf9,"lines,depth_nm,left_line_index,midpoint_nm,I_midpoint_norm,adjacent_center_mean,valley_fill_ratio","overwrite");
+for(i9=1:length(base.finite_lines)){
+ p=base; n9=p.finite_lines(i9); tag9=num2str(n9)+"_line_TM_Al";
+ load(modeldir+"/"+tag9+".fsp");
+ xx9=pinch(getdata("PR_field","x")); yy9=pinch(getdata("PR_field","y"));
+ raw9=pinch(getelectric("PR_field"))/p.incident_amplitude^2;
+ ids9=find((yy9<-p.grid_tolerance)&(yy9>-p.t_PR+p.grid_tolerance));
+ nx9=length(xx9); nz9=length(ids9); zz9=matrix(nz9); im9=matrix(nx9,nz9);
+ for(j9=1:nz9){idx9=ids9(nz9-j9+1); zz9(j9)=-yy9(idx9)/p.nm; im9(1:nx9,j9)=raw9(1:nx9,idx9);}
+ image(xx9/p.nm,zz9,im9,"x (nm)","PR depth (nm)",num2str(n9)+" lines: I_norm");
+ setplot("colorbar min",0); setplot("colorbar max",maxfield);
+ setplot("x min",-p.finite_analysis_halfspan_nm); setplot("x max",p.finite_analysis_halfspan_nm);
+ exportfigure(stage+"/"+tag9+"_field.jpg",1200,800);
+ for(jd9=1:length(p.finite_depths_nm)){
+  depth9=p.finite_depths_nm(jd9);
+  if((depth9<zz9(1))|(depth9>zz9(nz9))){error("Depth outside finite PR samples.");}
+  vv9=matrix(nx9); for(ix9=1:nx9){vv9(ix9)=duv_sample(zz9,pinch(im9(ix9,1:nz9)),depth9);}
+  centerids9=find(abs(xx9)<=p.cd/2); peak9=max(vv9(centerids9));
+  bright9=duv_sample(xx9,vv9,0);
+  dark9=(duv_sample(xx9,vv9,-p.pitch/2)+duv_sample(xx9,vv9,p.pitch/2))/2;
+  contrast9=(bright9-dark9)/(bright9+dark9);
+  threshold9=p.cd_threshold_fraction*peak9;
+  cdall9=matrix(n9); centervals9=matrix(n9);
+  for(iln9=1:n9){
+   xc9=(iln9-(n9+1)/2)*p.pitch;
+   centervals9(iln9)=duv_sample(xx9,vv9,xc9);
+   cdall9(iln9)=finite_width(xx9,vv9,xc9,p.pitch,threshold9,p.nm);
+   write(lf9,num2str(n9)+","+num2str(depth9)+","+num2str(iln9)+","+num2str(xc9/p.nm)+","+num2str(centervals9(iln9))+","+duv_value(cdall9(iln9),cdall9(iln9)>=0)+","+num2str(cdall9(iln9)>=0));
+  }
+  worstvalley9=0;
+  for(iln9=1:n9-1){
+   mid9=(iln9-n9/2)*p.pitch; midI9=duv_sample(xx9,vv9,mid9);
+   avg9=(centervals9(iln9)+centervals9(iln9+1))/2;
+   ratio9=midI9/avg9; worstvalley9=max([worstvalley9,ratio9]);
+   write(vf9,num2str(n9)+","+num2str(depth9)+","+num2str(iln9)+","+num2str(mid9/p.nm)+","+num2str(midI9)+","+num2str(avg9)+","+num2str(ratio9));
+  }
+  edge9=n9*p.pitch/2; window9=p.finite_analysis_halfspan_nm*p.nm;
+  outside9=find((abs(xx9)>=edge9)&(abs(xx9)<=window9));
+  outmax9=max(vv9(outside9))/peak9; localmax9=0; count9=0;
+  for(ix9=2:nx9-1){
+   if((abs(xx9(ix9))>edge9)&(abs(xx9(ix9))<window9)&(vv9(ix9)>vv9(ix9-1))&(vv9(ix9)>=vv9(ix9+1))){
+    count9=count9+1; localmax9=max([localmax9,vv9(ix9)/peak9]);
+   }
+  }
+  ic9=(n9+1)/2;
+  write(sf9,num2str(n9)+","+num2str(depth9)+","+num2str(contrast9)+","+num2str(peak9)+","+duv_value(cdall9(ic9),cdall9(ic9)>=0)+","+duv_value(cdall9(1),cdall9(1)>=0)+","+duv_value(cdall9(n9),cdall9(n9)>=0)+","+num2str(worstvalley9)+","+num2str(outmax9)+","+duv_value(localmax9,count9>0)+","+num2str(count9)+","+num2str(edge9/p.nm)+","+num2str(window9/p.nm));
+  pf9=stage+"/"+tag9+"_depth_"+num2str(depth9)+"nm_profile.csv";
+  write(pf9,"x_nm,I_norm,relative_to_central_peak","overwrite");
+  for(ix9=1:nx9){write(pf9,num2str(xx9(ix9)/p.nm)+","+num2str(vv9(ix9))+","+num2str(vv9(ix9)/peak9));}
+  if(jd9==1){
+   plot(xx9/p.nm,vv9,"x (nm)","I_norm",num2str(n9)+" lines at depth "+num2str(depth9,"%g")+" nm");
+   legend("I_norm");
+   setplot("x min",-p.finite_analysis_halfspan_nm); setplot("x max",p.finite_analysis_halfspan_nm);
+   setplot("y min",0); setplot("y max",maxfield);
+   exportfigure(stage+"/"+tag9+"_top_profile.jpg",1200,800);
+  }
+ }
+}
+write(stage+"/postprocess_status.txt","COMPUTATION_COMPLETE: scientific and source/boundary review pending","overwrite");

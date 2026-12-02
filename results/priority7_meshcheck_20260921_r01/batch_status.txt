@@ -1,0 +1,1 @@
+FINALIZED: four successful solves; comparison reviewed. See validation_note.md.

@@ -1,0 +1,20 @@
+feval("scripts/00_parameters.lsf");
+p=duv_parameters();
+if (duv_check(p)==0) {break;}
+meshes=[4,2,1,0.5,0.25]*p.nm;
+write(p.result_dir+"/mesh_convergence.csv","mesh_nm,contrast_top,CD_top_nm,DOF_nm,peak_top,sidelobe_top,R,T,A,delta_C_percent,delta_CD_nm,delta_R,delta_T","overwrite");
+lastC=0; lastCD=-1; lastR=0; lastT=0;
+for (q=1:length(meshes)) {
+    p.mesh=meshes(q);
+    duv_build(p);
+    save(p.model_dir+"/02_mesh_"+num2str(p.mesh/p.nm)+"nm.fsp");
+    run;
+    m=duv_metrics(p);
+    dC=-1; dCD=-1; dR=-1; dT=-1;
+    if (q>1) {dC=100*abs(m.contrast_top-lastC); dR=abs(m.R-lastR); dT=abs(m.T-lastT);}
+    if ((lastCD>=0) & (m.cd_top_nm>=0)) {dCD=abs(m.cd_top_nm-lastCD);}
+    write(p.result_dir+"/mesh_convergence.csv",num2str(p.mesh/p.nm)+","+num2str(m.contrast_top)+","+num2str(m.cd_top_nm)+","+num2str(m.dof_nm)+","+num2str(m.peak(length(m.peak)))+","+num2str(m.sidelobe_top)+","+num2str(m.R)+","+num2str(m.T)+","+num2str(m.A)+","+num2str(dC)+","+num2str(dCD)+","+num2str(dR)+","+num2str(dT));
+    duv_log("TM mesh convergence",p,m);
+    lastC=m.contrast_top; lastCD=m.cd_top_nm; lastR=m.R; lastT=m.T;
+}
+?"Convergence candidate: final absolute contrast change <1 percentage point and CD change <1 nm; inspect R/T and field maps as well.";

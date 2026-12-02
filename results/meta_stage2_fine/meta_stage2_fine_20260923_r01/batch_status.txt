@@ -1,0 +1,1 @@
+COMPUTATION_COMPLETE: fine scan merged; review failure coverage and confirm final candidates at finer mesh

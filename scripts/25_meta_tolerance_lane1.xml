@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites testcount="1" failures="0" errors="5">
+    <testsuite name="25_meta_tolerance_lane1" tests="1">
+        <testcase name="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/25_meta_tolerance_lane1.lsf" failures="0" errors="5">
+            <error result="error" message="Error opening file E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/results/priority2_20260919_r01/case_C_realistic_optimized/materials_used.csv" buffer="scripts/00_case_builder.lsf" file="scripts/00_case_builder.lsf" line="37"/>
+            <error result="error" message="In function duv_build called from" buffer="scripts/02_local_mesh_functions.lsf" file="scripts/02_local_mesh_functions.lsf" line="27"/>
+            <error result="error" message="In function duv_p2_build_gridlocked called from" buffer="scripts/11_meta_builder.lsf" file="scripts/11_meta_builder.lsf" line="6"/>
+            <error result="error" message="In function meta_build called from" buffer="scripts/14_meta_fine_helpers.lsf" file="scripts/14_meta_fine_helpers.lsf" line="19"/>
+            <error result="error" message="In function meta_fine_build called from" buffer="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/25_meta_tolerance_run.lsf" file="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/25_meta_tolerance_run.lsf" line="30"/>
+        </testcase>
+    </testsuite>
+</testsuites>

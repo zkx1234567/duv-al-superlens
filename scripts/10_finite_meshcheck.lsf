@@ -1,0 +1,22 @@
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf");
+p=duv_case("case_C_realistic_optimized");
+stage=p.project_root+"/results/"+p.finite_meshcheck_run_id;
+fsp=p.project_root+"/models/"+p.finite_meshcheck_run_id+"/9_line_mesh0p10.fsp";
+ready9=0; if(fileexists(fsp)){load(fsp); ready9=havedata("PR_field");}
+if(ready9==0){
+ load(p.project_root+"/models/"+p.finite_run_id+"/9_line_TM_Al.fsp"); switchtolayout;
+ mesh9=p.finite_check_mesh_nm*p.nm;
+ setnamed("FDTD","min mesh step",mesh9/2);
+ setnamed("PR_top_mesh","dx",mesh9); setnamed("PR_top_mesh","dy",mesh9);
+ setnamed("Al_interface_mesh","dx",mesh9); setnamed("Al_interface_mesh","dy",mesh9);
+ for(j9=1:9){
+  setnamed("slit_left_"+num2str(j9),"dx",mesh9); setnamed("slit_left_"+num2str(j9),"dy",mesh9);
+  setnamed("slit_right_"+num2str(j9),"dx",mesh9); setnamed("slit_right_"+num2str(j9),"dy",mesh9);
+ }
+ save(fsp); write(stage+"/progress.txt","SOLVER_STARTED","overwrite");
+ tm9=now; run; save(fsp);
+ if(havedata("PR_field")==0){error("Missing finite fine-mesh field.");}
+ write(stage+"/wall_s.txt",num2str((now-tm9)/1000),"overwrite");
+}
+write(stage+"/progress.txt","SOLVE_COMPLETE: mesh comparison pending","overwrite");

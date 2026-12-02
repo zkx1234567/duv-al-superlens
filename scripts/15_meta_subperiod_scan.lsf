@@ -1,0 +1,41 @@
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf");feval("scripts/00_case_builder.lsf");feval("scripts/02_local_mesh_functions.lsf");
+feval("scripts/06_effective_exposure_depth.lsf");feval("scripts/07_harmonic_transfer.lsf");feval("scripts/08_absorption_helpers.lsf");
+feval("scripts/15_meta_subperiod_builder.lsf");feval("scripts/11_meta_metrics.lsf");feval("scripts/14_meta_fine_helpers.lsf");
+p=duv_p2(duv_case("case_C_realistic_optimized"));p.mesh=p.meta2_mesh_levels_nm(3)*p.nm;p.mesh_refinement="conformal variant 0";p.simulation_time=p.meta_time_fs*1e-15;p.auto_shutoff=0;
+p.meta_period_nm=p.meta_subperiods_nm(subperiod_id);p.run_id=p.meta_subperiod_run_id+"_p"+num2str(p.meta_period_nm);
+stage=p.project_root+"/results/meta_subperiod";p.result_dir=stage+"/"+p.run_id;p.model_dir=p.project_root+"/models/meta_subperiod/"+p.run_id;
+write(p.result_dir+"/progress.txt","CONTROLS","overwrite");
+load(p.meta_baseline_fsp);original=meta_measure(p,0,p.result_dir+"/original_Case_C");
+load(p.project_root+"/models/meta_stage2/"+p.meta_final_mesh_run_id+"_m3/g1.fsp");save(p.model_dir+"/Control_A.fsp");reference=meta_measure(p,original.qref,p.result_dir+"/Control_A");
+ax=getdata("PR_field","x");ay=getdata("PR_field","y");
+load(p.project_root+"/models/meta_stage2/"+p.meta_final_mesh_run_id+"_m3/g3.fsp");
+p40=meta_measure(p,original.qref,p.result_dir+"/P40_reference");
+bfile=p.model_dir+"/Control_B.fsp";ready=0;if(fileexists(bfile)){load(bfile);ready=havedata("budget_PR_bottom");}
+if(ready==0){meta_fine_build(p,p.meta_subperiod_fill,0,0);save(bfile);run;save(bfile);}
+control=meta_measure(p,original.qref,p.result_dir+"/Control_B");bx=getdata("PR_field","x");by=getdata("PR_field","y");gridok=0;
+if((length(ax)==length(bx))&(length(ay)==length(by))){gridok=(max(abs(ax-bx))<=p.grid_tolerance)&(max(abs(ay-by))<=p.grid_tolerance);}
+gate=gridok&meta_gate(p,reference,control);
+write(p.result_dir+"/validation_note.txt","h0_gate="+num2str(gate)+"; mask cell remains 40nm. All results share source and original Qref. Fixed fill and h pilot, not fully optimized subperiod. Nominal mesh 0.075nm, locked 1/14nm; new small features require separate final convergence. p40 reference is final finest-grid h16 candidate.","overwrite");
+if(gate==0){write(stage+"/STOP.txt",p.run_id+" h0 gate failed","overwrite");break;}
+write(p.result_dir+"/metrics.csv",meta_header()+",EED_ratio_to_P40","overwrite");
+for(oi=1:length(p.meta_subperiod_offset_fractions)){
+ if(fileexists(stage+"/STOP.txt")){break;}
+ fill=p.meta_subperiod_fill;etch=p.meta_subperiod_etch_nm;offset=p.meta_subperiod_offset_fractions(oi)*p.meta_period_nm;
+ tag="offset"+num2str(oi);prefix=p.result_dir+"/"+tag;fsp=p.model_dir+"/"+tag+".fsp";write(p.result_dir+"/progress.txt",tag+" RUNNING","overwrite");
+ ready=0;if(fileexists(fsp)){load(fsp);ready=havedata("budget_PR_bottom");}
+ if(ready==0){
+  relative=meta_fine_build(p,fill,etch,offset);
+  totalwidth=0;parts=0;
+  for(jr=1:ceil(p.pitch/(p.meta_period_nm*p.nm))+2){namev="meta_ridge_"+num2str(jr);if(getnamednumber(namev)>0){totalwidth=totalwidth+getnamed(namev,"x span");parts=parts+1;}}
+  geometryok=abs(totalwidth-fill*p.pitch)<=p.grid_tolerance;
+  write(prefix+"_geometry.txt","mask_pitch_nm="+num2str(p.pitch/p.nm)+"; meta_period_nm="+num2str(p.meta_period_nm)+"; periods_per_cell="+num2str(p.pitch/p.nm/p.meta_period_nm)+"; ridge_center_minus_opening_nm="+num2str(relative/p.nm)+"; clipped_ridge_pieces="+num2str(parts)+"; total_ridge_width_nm="+num2str(totalwidth/p.nm)+"; geometry_ok="+num2str(geometryok),"overwrite");
+  if(geometryok==0){write(stage+"/STOP.txt",p.run_id+" geometry failure","overwrite");break;}
+  save(fsp);run;save(fsp);
+ }
+ measured=meta_measure(p,original.qref,prefix);
+ write(p.result_dir+"/metrics.csv",meta_row(p,tag,fill,etch,offset,measured,reference,0)+","+num2str(measured.EED/p40.EED));
+ vals=[p.meta_period_nm,fill,etch,offset,measured.Ctop,measured.EED,measured.Cavg20,measured.CDtop,measured.energy_error,measured.EED/reference.EED,measured.EED/p40.EED,measured.valid];
+ write(prefix+"_numeric.txt",num2str(vals,"%.16g"),"overwrite");
+}
+write(p.result_dir+"/progress.txt","COMPLETE","overwrite");

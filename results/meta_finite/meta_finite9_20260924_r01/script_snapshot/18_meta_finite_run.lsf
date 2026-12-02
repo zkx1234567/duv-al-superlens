@@ -1,0 +1,26 @@
+# finite_meta_case=1 homogeneous matched mesh; 2 finite patterned matching layer.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf");feval("scripts/00_case_builder.lsf");feval("scripts/02_local_mesh_functions.lsf");
+p=duv_p2(duv_case("case_C_realistic_optimized"));p.run_id=p.meta_finite_run_id;
+stage=p.project_root+"/results/meta_finite/"+p.run_id;models=p.project_root+"/models/meta_finite/"+p.run_id;
+tag="homogeneous";if(finite_meta_case==2){tag="patterned_h16";}
+fsp=models+"/"+tag+".fsp";ready=0;statusfile=stage+"/"+tag+"_progress.txt";
+if(fileexists(fsp)){load(fsp);ready=havedata("PR_field");}
+if(ready==0){
+ load(p.project_root+"/models/"+p.finite_meshcheck_run_id+"/9_line_mesh0p10.fsp");switchtolayout;
+ halfpattern=p.meta_finite_nlines*p.pitch/2;bottom=getnamed("spacer_1","y min");top=getnamed("spacer_1","y max");xmin=getnamed("spacer_1","x min");xmax=getnamed("spacer_1","x max");
+ p.mesh=p.finite_check_mesh_nm*p.nm;
+ # Same new matching-layer mesh box in both models. Original mesh, source and monitors retained.
+ duv_local_mesh("meta_finite_matching_mesh",-halfpattern-p.local_padding,halfpattern+p.local_padding,bottom-p.local_padding,top+p.local_padding,p.mesh,p.mesh);
+ if(finite_meta_case==2){
+  select("spacer_1");delete;
+  duv_rect("outer_SiO2_left",xmin,-halfpattern,bottom,top,"DUV_spacer");
+  duv_rect("outer_SiO2_right",halfpattern,xmax,bottom,top,"DUV_spacer");
+  residual=(top-bottom)-p.meta_finite_etch_nm*p.nm;
+  duv_rect("finite_meta_residual",-halfpattern,halfpattern,bottom,bottom+residual,"DUV_spacer");
+  for(ri=1:p.meta_finite_nlines){xc=(ri-(p.meta_finite_nlines+1)/2)*p.pitch;halfwidth=p.meta_finite_fill*p.pitch/2;duv_rect("finite_meta_ridge_"+num2str(ri),xc-halfwidth,xc+halfwidth,bottom+residual,top,"DUV_spacer");}
+ }
+ write(stage+"/"+tag+"_geometry_note.txt","Finite relief spans x +/-"+num2str(halfpattern/p.nm)+" nm; outside remains homogeneous SiO2, including both TFSF sidewalls. Nine ridges centered on the existing aperture centers. Al/PR, mask, TFSF source, boundaries and monitors inherited unchanged. Both cases add identical matching-layer mesh at "+num2str(p.mesh/p.nm)+" nm. Source amplitude="+num2str(getnamed("finite_TFSF","amplitude"))+"; TFSF x span nm="+num2str(getnamed("finite_TFSF","x span")/p.nm),"overwrite");
+ save(fsp);write(statusfile,"SOLVER_RUNNING","overwrite");run;save(fsp);
+}
+write(statusfile,"COMPLETE","overwrite");

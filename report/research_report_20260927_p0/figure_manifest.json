@@ -1,0 +1,49 @@
+[
+  {
+    "name": "P01_uniform_depth",
+    "xlabel": "Uniform index n",
+    "ylabel": "Contrast-decay depth (nm)",
+    "title": "Uniform-index control at 193 nm",
+    "legend": [
+      "Uniform C=0.3",
+      "Uniform C=0.4",
+      "Uniform C=0.5",
+      "h16 C=0.3",
+      "h16 C=0.4",
+      "h16 C=0.5"
+    ]
+  },
+  {
+    "name": "P02_transmission",
+    "xlabel": "Uniform index n",
+    "ylabel": "Transmission",
+    "title": "Transmission trade-off",
+    "legend": [
+      "Uniform control",
+      "Patterned h16",
+      "Original silica"
+    ]
+  },
+  {
+    "name": "P03_edge_width",
+    "xlabel": "Matching-layer half-span (nm)",
+    "ylabel": "Left edge shared-threshold CD (nm)",
+    "title": "Finite nine-line termination control",
+    "legend": [
+      "Depth 0.5 nm",
+      "Depth 5 nm",
+      "Depth 10 nm"
+    ]
+  },
+  {
+    "name": "P04_edge_peak",
+    "xlabel": "Matching-layer half-span (nm)",
+    "ylabel": "Left edge peak position (nm)",
+    "title": "Finite nine-line termination control",
+    "legend": [
+      "Depth 0.5 nm",
+      "Depth 5 nm",
+      "Depth 10 nm"
+    ]
+  }
+]

@@ -1,0 +1,1 @@
+Ridge array shift nm=2. Mask fixed. Residual slab and outer homogeneous SiO2 termination remain at +/-180 nm. Shifted ridges remain within that window. All other geometry, 1/14 nm mesh overrides, 50 fs and TFSF inherited unchanged.

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000"><rect width="1600" height="1000" fill="white"/>
+<text x="45" y="45" font-size="30" font-family="Arial" fill="#17232c">(a) Periodic unit cell</text>
+<text x="815" y="45" font-size="30" font-family="Arial" fill="#17232c">(b) Finite nine-line configuration</text>
+<text x="45" y="90" font-size="23" font-family="Arial" fill="#17232c">193 nm TM   Ex in plane   propagation −y</text>
+<text x="815" y="90" font-size="23" font-family="Arial" fill="#17232c">Same mask and layers; structured half-span L varies</text>
+<line x1="70" y1="125" x2="70" y2="690" stroke="#777" stroke-width="2" stroke-dasharray="7,5"/>
+<line x1="470" y1="125" x2="470" y2="690" stroke="#777" stroke-width="2" stroke-dasharray="7,5"/>
+<text x="70" y="120" font-size="22" font-family="Arial" fill="#17232c">Periodic x boundaries</text>
+<line x1="80" y1="150" x2="460" y2="150" stroke="#2166ac" stroke-width="2" stroke-dasharray="9,5"/>
+<text x="490" y="157" font-size="22" font-family="Arial" fill="#17232c">Source y = 140 nm</text>
+<line x1="270" y1="156" x2="270" y2="203" stroke="#2166ac" stroke-width="2" stroke-dasharray=""/>
+<path d="M263 193 L270 205 L277 193" fill="none" stroke="#2166ac" stroke-width="3"/>
+<rect x="70" y="235" width="100" height="130" fill="#747f8b" stroke="#263746"/>
+<rect x="370" y="235" width="100" height="130" fill="#747f8b" stroke="#263746"/>
+<text x="490" y="280" font-size="23" font-family="Arial" fill="#17232c">Cr mask 40 nm</text>
+<text x="183" y="275" font-size="23" font-family="Arial" fill="#17232c">20 nm</text>
+<text x="180" y="308" font-size="23" font-family="Arial" fill="#17232c">opening</text>
+<line x1="170" y1="333" x2="370" y2="333" stroke="#263746" stroke-width="2" stroke-dasharray=""/>
+<text x="80" y="220" font-size="23" font-family="Arial" fill="#17232c">40 nm pitch</text>
+<rect x="140" y="365" width="260" height="110" fill="#a5d8e8" stroke="#263746"/>
+<text x="173" y="398" font-size="23" font-family="Arial" fill="#17232c">SiO₂ ridge</text>
+<text x="181" y="433" font-size="23" font-family="Arial" fill="#17232c">26 nm</text>
+<text x="75" y="430" font-size="20" font-family="Arial" fill="#17232c">air</text>
+<text x="417" y="430" font-size="20" font-family="Arial" fill="#17232c">air</text>
+<text x="490" y="401" font-size="23" font-family="Arial" fill="#17232c">Relief 16 nm</text>
+<rect x="70" y="475" width="400" height="15" fill="#a5d8e8" stroke="#263746"/>
+<text x="490" y="480" font-size="22" font-family="Arial" fill="#17232c">Residual SiO₂ 1 nm</text>
+<rect x="70" y="490" width="400" height="35" fill="#aeb9c4" stroke="#263746"/>
+<text x="490" y="517" font-size="23" font-family="Arial" fill="#17232c">Al 8 nm</text>
+<rect x="70" y="525" width="400" height="155" fill="#f4d6a0" stroke="#263746"/>
+<text x="170" y="604" font-size="26" font-family="Arial" fill="#17232c">PR 60 nm</text>
+<text x="145" y="640" font-size="23" font-family="Arial" fill="#17232c">z = −y  (depth)</text>
+<line x1="65" y1="486" x2="475" y2="486" stroke="#a50026" stroke-width="2" stroke-dasharray="8,4"/>
+<line x1="65" y1="531" x2="475" y2="531" stroke="#a50026" stroke-width="2" stroke-dasharray="8,4"/>
+<text x="65" y="725" font-size="23" font-family="Arial" fill="#17232c">Pre-Al monitor  y = 8.125 nm</text>
+<text x="65" y="760" font-size="23" font-family="Arial" fill="#17232c">Post-Al monitor y = −0.125 nm</text>
+<text x="65" y="795" font-size="22" font-family="Arial" fill="#17232c">PR field: y = −59.875 to −0.125 nm</text>
+<rect x="870" y="145" width="600" height="540" fill="white" stroke="#263746"/>
+<line x1="920" y1="166" x2="1420" y2="166" stroke="#2166ac" stroke-width="2" stroke-dasharray="9,5"/>
+<line x1="920" y1="166" x2="920" y2="640" stroke="#2166ac" stroke-width="2" stroke-dasharray="9,5"/>
+<line x1="1420" y1="166" x2="1420" y2="640" stroke="#2166ac" stroke-width="2" stroke-dasharray="9,5"/>
+<line x1="920" y1="640" x2="1420" y2="640" stroke="#2166ac" stroke-width="2" stroke-dasharray="9,5"/>
+<rect x="870" y="265" width="600" height="80" fill="#747f8b" stroke="#263746"/>
+<rect x="1085" y="265" width="10" height="80" fill="white" stroke="#263746"/>
+<rect x="1105" y="265" width="10" height="80" fill="white" stroke="#263746"/>
+<rect x="1125" y="265" width="10" height="80" fill="white" stroke="#263746"/>
+<rect x="1145" y="265" width="10" height="80" fill="white" stroke="#263746"/>
+<rect x="1165" y="265" width="10" height="80" fill="white" stroke="#263746"/>
+<rect x="1185" y="265" width="10" height="80" fill="white" stroke="#263746"/>
+<rect x="1205" y="265" width="10" height="80" fill="white" stroke="#263746"/>
+<rect x="1225" y="265" width="10" height="80" fill="white" stroke="#263746"/>
+<rect x="1245" y="265" width="10" height="80" fill="white" stroke="#263746"/>
+<text x="965" y="247" font-size="22" font-family="Arial" fill="#17232c">Nine openings at x = −160 … 160 nm</text>
+<rect x="870" y="345" width="600" height="110" fill="#a5d8e8" stroke="#263746"/>
+<rect x="1080" y="345" width="180" height="95" fill="white" stroke="#263746"/>
+<rect x="1083.5" y="345" width="13" height="95" fill="#a5d8e8" stroke="#263746"/>
+<rect x="1103.5" y="345" width="13" height="95" fill="#a5d8e8" stroke="#263746"/>
+<rect x="1123.5" y="345" width="13" height="95" fill="#a5d8e8" stroke="#263746"/>
+<rect x="1143.5" y="345" width="13" height="95" fill="#a5d8e8" stroke="#263746"/>
+<rect x="1163.5" y="345" width="13" height="95" fill="#a5d8e8" stroke="#263746"/>
+<rect x="1183.5" y="345" width="13" height="95" fill="#a5d8e8" stroke="#263746"/>
+<rect x="1203.5" y="345" width="13" height="95" fill="#a5d8e8" stroke="#263746"/>
+<rect x="1223.5" y="345" width="13" height="95" fill="#a5d8e8" stroke="#263746"/>
+<rect x="1243.5" y="345" width="13" height="95" fill="#a5d8e8" stroke="#263746"/>
+<rect x="1080" y="440" width="180" height="15" fill="#a5d8e8" stroke="#263746"/>
+<rect x="870" y="455" width="600" height="35" fill="#aeb9c4" stroke="#263746"/>
+<rect x="870" y="490" width="600" height="115" fill="#f4d6a0" stroke="#263746"/>
+<text x="885" y="395" font-size="20" font-family="Arial" fill="#17232c">Outer SiO₂</text>
+<text x="1350" y="395" font-size="20" font-family="Arial" fill="#17232c">Outer SiO₂</text>
+<text x="1110" y="550" font-size="23" font-family="Arial" fill="#17232c">PR 60 nm</text>
+<line x1="1085" y1="265" x2="1085" y2="218" stroke="#263746" stroke-width="2" stroke-dasharray=""/>
+<line x1="1255" y1="265" x2="1255" y2="218" stroke="#263746" stroke-width="2" stroke-dasharray=""/>
+<text x="978" y="205" font-size="22" font-family="Arial" fill="#17232c">Outermost aperture edges ±170 nm</text>
+<text x="875" y="720" font-size="24" font-family="Arial" fill="#17232c">L = 180 / 260 / 340 / 420 nm</text>
+<line x1="1080" y1="746" x2="1260" y2="746" stroke="#222" stroke-width="2" stroke-dasharray=""/>
+<line x1="1040" y1="770" x2="1300" y2="770" stroke="#666" stroke-width="2" stroke-dasharray=""/>
+<line x1="1000" y1="794" x2="1340" y2="794" stroke="#999" stroke-width="2" stroke-dasharray=""/>
+<line x1="960" y1="818" x2="1380" y2="818" stroke="#bbb" stroke-width="2" stroke-dasharray=""/>
+<text x="845" y="885" font-size="22" font-family="Arial" fill="#17232c">Domain x: ±600 nm (PML); TFSF x: ±500 nm</text>
+<text x="845" y="922" font-size="21" font-family="Arial" fill="#17232c">Domain y: −230 … 235 nm; TFSF y: −105 … 140 nm</text>
+<text x="45" y="890" font-size="22" font-family="Arial" fill="#17232c">Al top y = 8; PR top y = 0; mask y = 25 … 65 nm</text>
+<text x="45" y="930" font-size="22" font-family="Arial" fill="#17232c">Schematic only; vertical dimensions are not to scale.</text>
+<text x="45" y="969" font-size="23" font-family="Arial" fill="#17232c">SiO₂ baseline and F3 replace the relief with a uniform 17 nm layer.</text>
+</svg>

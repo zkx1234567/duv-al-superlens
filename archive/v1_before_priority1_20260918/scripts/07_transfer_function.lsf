@@ -1,0 +1,68 @@
+feval("scripts/00_parameters.lsf");
+p=duv_parameters();
+if (duv_check(p)==0) {break;}
+duv_build(p);
+save(p.model_dir+"/07_transfer_function.fsp");
+run;
+m=duv_metrics(p);
+x_in=pinch(getdata("E_before_Al","x"));
+x_out=pinch(getdata("E_after_Al","x"));
+if (length(x_in)!=length(x_out)) { ?"STOP: unequal FFT sampling"; break; }
+if (max(abs(x_in-x_out))>1e-12) { ?"STOP: FFT x grids differ"; break; }
+if (p.polarization=="TM") {
+    Ein=pinch(getdata("E_before_Al","Ex"));
+    Eout=pinch(getdata("E_after_Al","Ex"));
+} else {
+    Ein=pinch(getdata("E_before_Al","Ez"));
+    Eout=pinch(getdata("E_after_Al","Ez"));
+}
+# Periodic line monitors include both cell endpoints. Drop the duplicate
+# endpoint before the DFT so the first harmonic is exactly 2*pi/pitch.
+nx=length(x_in);
+if (nx<3) { ?"STOP: insufficient x samples for FFT"; break; }
+if (abs((x_in(nx)-x_in(1))-p.pitch)>1e-12) { ?"STOP: FFT grid does not cover one full pitch"; break; }
+x_in=x_in(1:nx-1);
+Ein=Ein(1:nx-1);
+Eout=Eout(1:nx-1);
+Fin=fft(Ein,3,0);
+Fout=fft(Eout,3,0);
+kx=fftk(x_in,3,0);
+k0=2*pi/p.lambda0;
+floor_amp=p.input_spectrum_floor*max(abs(Fin));
+# Compare the transmitted harmonic with a spacer-filled no-Al control.
+# Both runs use the same source, geometry and mesh.
+p.include_Al=0;
+duv_build(p);
+save(p.model_dir+"/07_transfer_no_Al_TM.fsp");
+run;
+Econtrol=pinch(getdata("E_after_Al","Ex"));
+Econtrol=Econtrol(1:nx-1);
+Fcontrol=fft(Econtrol,3,0);
+control_floor=p.input_spectrum_floor*max(abs(Fcontrol));
+write(p.result_dir+"/transfer_function.csv","kx_rad_per_m,kx_over_k0,H_abs,H_phase_rad,valid_input,propagating,gain_vs_no_Al,valid_control","overwrite");
+Habs=matrix(length(kx)); Hphase=matrix(length(kx)); gain=matrix(length(kx));
+for (q=1:length(kx)) {
+    valid=0; prop=0; control_valid=0; Habs(q)=-1; Hphase(q)=0; gain(q)=-1;
+    if (abs(Fin(q))>floor_amp) {
+        valid=1;
+        H=Fout(q)/Fin(q);
+        Habs(q)=abs(H); Hphase(q)=angle(H);
+    }
+    if (abs(Fcontrol(q))>control_floor) {
+        control_valid=1;
+        gain(q)=abs(Fout(q))/abs(Fcontrol(q));
+    }
+    if (abs(kx(q))<=k0) {prop=1;}
+    write(p.result_dir+"/transfer_function.csv",num2str(kx(q))+","+num2str(kx(q)/k0)+","+num2str(Habs(q))+","+num2str(Hphase(q))+","+num2str(valid)+","+num2str(prop)+","+num2str(gain(q))+","+num2str(control_valid));
+}
+plot(kx/k0,Habs,"kx/k0","|H|","Al-interface transfer, valid bins only");
+exportfigure(p.result_dir+"/transfer_abs.jpg");
+plot(kx/k0,Hphase,"kx/k0","phase (rad)","Al-interface transfer phase");
+exportfigure(p.result_dir+"/transfer_phase.jpg");
+plot(kx/k0,gain,"kx/k0","Al / no-Al |E_after|","high-k gain vs spacer-filled control");
+exportfigure(p.result_dir+"/transfer_gain_vs_no_Al.jpg");
+?"Target |kx|/k0 = "+num2str(p.lambda0/p.pitch);
+?"H=-1 denotes an input bin below the spectral floor; phase is invalid there.";
+?"gain_vs_no_Al=-1 denotes a control bin below its spectral floor.";
+p.include_Al=1;
+duv_log("TM Al transfer function",p,m);

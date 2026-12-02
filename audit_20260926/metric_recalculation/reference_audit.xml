@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites testcount="1" failures="0" errors="1">
+    <testsuite name="reference_audit" tests="1">
+        <testcase name="E:\codex\2026-09-18\files-pasted-by-the-user-ansys\outputs\DUV_MetaSuperlens\audit_20260926\metric_recalculation\reference_audit.lsf" failures="0" errors="1">
+            <error result="error" message="Error opening file E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/models/priority6_case_C_20260920_r01/case_C_realistic_optimized/audit_20260926/metric_recalculation/reference_arithmetic.txt" buffer="E:\codex\2026-09-18\files-pasted-by-the-user-ansys\outputs\DUV_MetaSuperlens\audit_20260926\metric_recalculation\reference_audit.lsf" file="E:\codex\2026-09-18\files-pasted-by-the-user-ansys\outputs\DUV_MetaSuperlens\audit_20260926\metric_recalculation\reference_audit.lsf" line="17"/>
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,1 @@
+Combined domain/TFSF boundary sensitivity. Domain nm=1600; source span nm=1400; time fs=50. Central relief and all analysis monitors unchanged.

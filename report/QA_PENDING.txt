@@ -1,0 +1,1 @@
+DOCX content assembled using Node from existing LSF results. Scientific calculations remain LSF-only. Visual QA pending: Word COM creation failed 0x80070520 (no logon session); no connected Codex document session; bundled LibreOffice not present. Do not label as reviewed final report. User prohibition on Python respected.

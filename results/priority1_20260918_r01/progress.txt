@@ -1,0 +1,8 @@
+Priority 1 started. No sweeps or optimization launched.
+case_A_literature_simplified TM completed and extracted.
+case_A_literature_simplified TE completed and extracted.
+case_A_literature_simplified noAl_TM completed and extracted.
+case_B_same_geometry_real_material TM completed and extracted.
+case_B_same_geometry_real_material TE completed and extracted.
+case_B_same_geometry_real_material noAl_TM completed and extracted.
+Priority 1 COMPLETE. Mesh/time convergence and absorption closure are NOT established.

@@ -1,0 +1,31 @@
+geometry,object,property,value
+g1,FDTD,x min,-2.000000000000000e-08
+g1,FDTD,x max,2.000000000000000e-08
+g1,FDTD,y min,-2.300000000000000e-07
+g1,FDTD,y max,2.350000000000000e-07
+g1,FDTD,simulation time,5.000000000000000e-14
+g1,FDTD,auto shutoff min,0
+g2,FDTD,x min,-2.000000000000000e-08
+g2,FDTD,x max,2.000000000000000e-08
+g2,FDTD,y min,-2.300000000000000e-07
+g2,FDTD,y max,2.350000000000000e-07
+g2,FDTD,simulation time,5.000000000000000e-14
+g2,FDTD,auto shutoff min,0
+g3,FDTD,x min,-2.000000000000000e-08
+g3,FDTD,x max,2.000000000000000e-08
+g3,FDTD,y min,-2.300000000000000e-07
+g3,FDTD,y max,2.350000000000000e-07
+g3,FDTD,simulation time,5.000000000000000e-14
+g3,FDTD,auto shutoff min,0
+finite_uniform,FDTD,x min,-6.000000000000001e-07
+finite_uniform,FDTD,x max,6.000000000000001e-07
+finite_uniform,FDTD,y min,-2.300000000000000e-07
+finite_uniform,FDTD,y max,2.350000000000000e-07
+finite_uniform,FDTD,simulation time,5.000000000000000e-14
+finite_uniform,FDTD,auto shutoff min,0
+finite_h16,FDTD,x min,-6.000000000000001e-07
+finite_h16,FDTD,x max,6.000000000000001e-07
+finite_h16,FDTD,y min,-2.300000000000000e-07
+finite_h16,FDTD,y max,2.350000000000000e-07
+finite_h16,FDTD,simulation time,5.000000000000000e-14
+finite_h16,FDTD,auto shutoff min,0

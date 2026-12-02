@@ -1,0 +1,1 @@
+numeric_valid=1; status=success; energy_error=8.908227717796535e-05; final candidates require finer mesh confirmation

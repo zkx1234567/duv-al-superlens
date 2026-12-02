@@ -1,0 +1,1 @@
+status=success; numeric_valid=1; energy_error=8.901403553540632e-05; time_fs=50; convergence=Case C fixed duration, new mesh convergence deferred; solver completion must also be checked in FSP log

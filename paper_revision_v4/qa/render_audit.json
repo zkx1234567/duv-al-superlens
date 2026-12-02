@@ -1,0 +1,297 @@
+{
+  "renderer": "docx-preview 0.3.6 in local headless Chrome; not Microsoft Word/LibreOffice",
+  "documents": [
+    {
+      "file": "193nm_Al_superlens_论文正文_v4.docx",
+      "count": 24,
+      "dimensions": [
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 650
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 1907
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 952
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 499
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 1225
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 891
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 1181
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 1383
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 530
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 261
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 1282
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 404
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 681
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 344
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 794
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 1192
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 616
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 2051
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 1578
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 1581
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 591
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 948
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 1171
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 127
+        }
+      ]
+    },
+    {
+      "file": "193nm_Al_superlens_论文图表_v4.docx",
+      "count": 16,
+      "dimensions": [
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 232
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 153
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 194
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 168
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 172
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 139
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 110
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 164
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 244
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 365
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 156
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 147
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 132
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 168
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 155
+        },
+        {
+          "height": 1122.53125,
+          "scrollHeight": 1123,
+          "width": 793.71875,
+          "scrollWidth": 794,
+          "textLength": 142
+        }
+      ]
+    }
+  ]
+}

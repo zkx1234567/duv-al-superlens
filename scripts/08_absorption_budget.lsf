@@ -1,0 +1,56 @@
+# Priority 3: material-resolved absorption from net flux across each lossy layer.
+# Positive downward power is -transmission() for this backward (-y) source.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/00_case_builder.lsf");
+feval("scripts/02_local_mesh_functions.lsf");
+feval("scripts/08_absorption_helpers.lsf");
+
+base=duv_p2(duv_case("case_A_literature_simplified"));
+base.run_id="priority3_absorption_20260919_r01";
+base.absorption_flux_offset=0.5*base.nm;
+stage=base.project_root+"/results/"+base.run_id;
+out=stage+"/absorption_budget.csv";
+detail=stage+"/absorption_flux_detail.csv";
+write(out,"case,R,T,A_Cr,A_Al,A_PR,A_other,energy_sum,energy_error,A_residual,mask_material,mesh_target_nm,mesh_actual_nm,time_fs,mesh_refinement","overwrite");
+write(detail,"case,mask_top_down,mask_bottom_down,Al_top_down,Al_bottom_down,PR_top_down,PR_bottom_down,A_mask_flux,A_lens_flux,A_PR_flux,flux_partition_error","overwrite");
+allq=matrix(2,16);
+for(ci=1:2) {
+ cn="case_A_literature_simplified"; if(ci==2){cn="case_B_same_geometry_real_material";}
+ p=duv_p2(duv_case(cn)); p.run_id=base.run_id;
+ p.mesh=0.15*p.nm; p.mesh_refinement="conformal variant 0";
+ p.simulation_time=100e-15; p.auto_shutoff=0;
+ p.absorption_flux_offset=base.absorption_flux_offset;
+ p.model_dir=p.project_root+"/models/"+p.run_id+"/"+cn;
+ p.result_dir=p.project_root+"/results/"+p.run_id+"/"+cn;
+ fsp=p.model_dir+"/absorption_budget_gridlocked_v0.fsp";
+ ready=0; if(fileexists(fsp)){load(fsp); ready=havedata("budget_PR_bottom");}
+ if(ready==0) {
+  duv_p2_build_gridlocked(p); duv_add_budget_monitors(p); save(fsp);
+  ts=now; run; wall=(now-ts)/1000; save(fsp);
+  write(p.result_dir+"/wall_time_s.txt",num2str(wall),"overwrite");
+ }
+ q=duv_budget_vector(p); allq(ci,1:16)=q;
+ esum=q(1)+q(2)+q(3)+q(4)+q(5)+q(6); ares=1-q(1)-q(2);
+ actual=getnamed("Al_interface_gridlocked","dy")/p.nm;
+ write(out,cn+","+num2str(q(1))+","+num2str(q(2))+","+num2str(q(3))+","+num2str(q(4))+","+num2str(q(5))+","+num2str(q(6))+","+num2str(esum)+","+num2str(q(7))+","+num2str(ares)+","+p.mask_material+","+num2str(p.mesh/p.nm)+","+num2str(actual)+","+num2str(p.simulation_time/1e-15)+","+p.mesh_refinement);
+ partition_error=ares-q(14)-q(15)-q(16);
+ write(detail,cn+","+num2str(q(8))+","+num2str(q(9))+","+num2str(q(10))+","+num2str(q(11))+","+num2str(q(12))+","+num2str(q(13))+","+num2str(q(14))+","+num2str(q(15))+","+num2str(q(16))+","+num2str(partition_error));
+ settings=p.result_dir+"/absorption_settings.csv";
+ write(settings,"setting,value,unit","overwrite");
+ write(settings,"method,net_Poynting_flux_difference,text");
+ write(settings,"normalization,Lumerical_transmission_source_power,text");
+ write(settings,"flux_plane_offset,"+num2str(p.absorption_flux_offset/p.nm)+",nm");
+ write(settings,"mesh_refinement,"+p.mesh_refinement+",text");
+ write(settings,"mesh_target,"+num2str(p.mesh/p.nm)+",nm");
+ write(settings,"mesh_actual,"+num2str(actual)+",nm");
+ write(settings,"time_window,"+num2str(p.simulation_time/1e-15)+",fs");
+ write(settings,"auto_shutoff,"+num2str(p.auto_shutoff)+",fraction");
+ write(stage+"/progress.txt",cn+" absorption budget complete.","overwrite");
+}
+# Component-index plot: 1=R, 2=T, 3=A_Cr, 4=A_Al, 5=A_PR, 6=energy error.
+xcomp=[1,2,3,4,5,6];
+yA=[allq(1,1),allq(1,2),allq(1,3),allq(1,4),allq(1,5),allq(1,7)];
+yB=[allq(2,1),allq(2,2),allq(2,3),allq(2,4),allq(2,5),allq(2,7)];
+plot(xcomp,yA,yB,"component index: R,T,A_Cr,A_Al,A_PR,error","normalized power","Priority 3 absorption budget");
+legend("Case A","Case B"); exportfigure(stage+"/absorption_budget.jpg",1200,800);
+write(stage+"/progress.txt","PRIORITY 3 ABSORPTION BUDGET COMPLETE","overwrite");

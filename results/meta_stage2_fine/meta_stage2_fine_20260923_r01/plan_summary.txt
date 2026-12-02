@@ -1,0 +1,1 @@
+unique_points=649; offset_batches=11; fill_step=0.05000000000000000; etch_step_nm=1; offset_step_nm=1; h<=17; all ranking and deduplication in LSF

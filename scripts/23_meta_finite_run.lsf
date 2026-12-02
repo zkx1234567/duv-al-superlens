@@ -1,0 +1,27 @@
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf");
+p=duv_case("case_C_realistic_optimized");
+stage=p.project_root+"/results/meta_finite/"+p.meta_finite_aligned_run_id;
+models=p.project_root+"/models/meta_finite/"+p.meta_finite_aligned_run_id;
+tag="homogeneous";if(finite_meta_case==2){tag="patterned_h16";}
+fsp=models+"/"+tag+".fsp";ready=0;
+if(fileexists(fsp)){load(fsp);ready=havedata("PR_field");}
+if(ready==0){
+ load(p.project_root+"/models/meta_finite/"+p.meta_finite_run_id+"/"+tag+".fsp");switchtolayout;
+ fine_step=p.meta_finite_aligned_mesh_nm*p.nm;
+ setnamed("FDTD","min mesh step",fine_step/2);
+ names=cell(3);names{1}="PR_top_mesh";names{2}="Al_interface_mesh";names{3}="meta_finite_matching_mesh";
+ for(mi=1:3){setnamed(names{mi},"dx",fine_step);setnamed(names{mi},"dy",fine_step);}
+ for(mi=1:p.meta_finite_nlines){
+ setnamed("slit_left_"+num2str(mi),"dx",fine_step);setnamed("slit_left_"+num2str(mi),"dy",fine_step);
+ setnamed("slit_right_"+num2str(mi),"dx",fine_step);setnamed("slit_right_"+num2str(mi),"dy",fine_step);
+ }
+ write(stage+"/"+tag+"_geometry_note.txt","Mesh-only sensitivity: key local mesh maximum step nm="+num2str(fine_step/p.nm)+". Geometry, 1200 nm domain, 1000 nm TFSF and 50 fs simulation unchanged from original paired finite run. Actual coordinates exported after solving.","overwrite");
+ save(fsp);write(stage+"/"+tag+"_progress.txt","SOLVER_RUNNING","overwrite");run;save(fsp);
+}
+if(havedata("PR_field")==0){write(stage+"/"+tag+"_progress.txt","FAILED_NO_PR_FIELD","overwrite");break;}
+gx=pinch(getresult("FDTD","x"));gy=pinch(getresult("FDTD","y"));
+write(stage+"/"+tag+"_grid.csv","axis,coordinate_nm","overwrite");
+for(gi=1:length(gx)){write(stage+"/"+tag+"_grid.csv","x,"+num2str(gx(gi)/p.nm));}
+for(gi=1:length(gy)){write(stage+"/"+tag+"_grid.csv","y,"+num2str(gy(gi)/p.nm));}
+write(stage+"/"+tag+"_progress.txt","COMPLETE","overwrite");

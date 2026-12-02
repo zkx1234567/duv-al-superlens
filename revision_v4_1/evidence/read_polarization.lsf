@@ -1,0 +1,13 @@
+format long;
+base="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens";
+out=base+"/revision_v4_1/evidence/polarization_saved_models.txt";
+files=cell(4);files{1}=base+"/models/p0_uniform_n_20260927_r01/F3.fsp";files{2}=base+"/models/meta_stage2/meta_final_mesh_20260924_r01_m3/g3.fsp";files{3}=base+"/models/meta_finite/meta_finite9_mesh1over14_20260925_r01/patterned_h16.fsp";files{4}=base+"/models/v4_evidence_20260927_r01/finite_F3.fsp";
+write(out,"READ ONLY: no run, save, or switchtolayout commands","overwrite");
+for(ii=1:4){
+ load(files{ii});write(out,files{ii});write(out,"dimension="+getnamed("FDTD","dimension"));
+ src="DUV_plane_wave";if(getnamednumber("finite_TFSF")>0){src="finite_TFSF";}
+ write(out,"source="+src+"; injection="+getnamed(src,"injection axis")+"; direction="+getnamed(src,"direction")+"; polarization="+num2str(getnamed(src,"polarization angle")));
+ comps=cell(6);comps{1}="Ex";comps{2}="Ey";comps{3}="Ez";comps{4}="Hx";comps{5}="Hy";comps{6}="Hz";
+ for(jj=1:6){if(havedata("PR_field",comps{jj})){write(out,comps{jj}+" max_abs="+num2str(max(abs(getdata("PR_field",comps{jj}))),"%.16g"));}else{write(out,comps{jj}+" NOT_SAVED");}}
+}
+write(out,"COMPLETE_READ_ONLY");

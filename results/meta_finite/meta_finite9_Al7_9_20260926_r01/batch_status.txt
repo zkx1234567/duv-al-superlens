@@ -1,0 +1,1 @@
+INTERRUPTED: incomplete solver logs; processes absent per user confirmation; cause unconfirmed. See interruption_audit_20260926/findings.md

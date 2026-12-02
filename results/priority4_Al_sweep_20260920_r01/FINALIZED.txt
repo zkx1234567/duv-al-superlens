@@ -1,0 +1,7 @@
+FINALIZED: 2026-09-20
+run_id: priority4_Al_sweep_20260920_r01
+scope: realistic Case B Al thickness sweep
+coarse: 8-50 nm, 2 nm step, 22 solved FSP
+refined: 8-10 nm, 0.5 nm step, 5 solved FSP
+result: no positive target contrast; no valid EED/CD/FOM candidate
+next: Priority 5 spacer sweep; use Al=8 nm high-throughput seed and Al=13 nm baseline control

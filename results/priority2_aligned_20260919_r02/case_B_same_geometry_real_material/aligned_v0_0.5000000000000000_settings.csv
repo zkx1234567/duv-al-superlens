@@ -1,0 +1,11 @@
+setting,value,unit
+mesh_refinement,conformal variant 0,text
+index_spatial_interpolation,none,text
+source_y,156,nm
+R_y,126.0000000000000,nm
+T_y,-105.0000000000000,nm
+solver_ymin,-230,nm
+solver_ymax,251,nm
+max_time,999.9999999999999,fs
+auto_shutoff,1.000000000000000e-08,fraction
+dt_stability,0.9900000000000000,fraction

@@ -1,0 +1,1 @@
+n_fit=1.300000000000000; k_fit=0; only spacer_1 material changed; original mesh objects/source/Al/PR/mask/monitors inherited from g1

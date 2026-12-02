@@ -1,0 +1,4 @@
+meta_offset_id=2; meta_group_id=1;
+meta_error="";
+try {feval("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/12_meta_stage1_coarse_scan.lsf");} catch(meta_error);
+write("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/results/meta_stage1_coarse/meta_stage1_20260922_r01_o10_h00_06/driver_error.txt",meta_error,"overwrite");

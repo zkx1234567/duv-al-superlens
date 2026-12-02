@@ -1,0 +1,41 @@
+# Priority 5 post-processing from solved FSP files; no new solver launch.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/06_effective_exposure_depth.lsf");
+feval("scripts/07_harmonic_transfer.lsf"); feval("scripts/08_absorption_helpers.lsf");
+p=duv_p2(duv_case("case_B_same_geometry_real_material")); p.run_id="priority5_spacer_sweep_20260920_r01"; p.t_Al=8*p.nm;
+root=p.project_root; stage=root+"/results/"+p.run_id; modeldir=root+"/models/"+p.run_id+"/"+p.case_name;
+xf=stage+"/spacer_coarse_refined_crosscheck.csv";
+write(xf,"parameter,value_nm,C_coarse,C_refined,delta_C,EED_coarse_nm,EED_refined_nm,delta_EED_nm,T_coarse,T_refined,delta_T,contrast_mesh_pass","overwrite");
+lower_checks=[0,2];
+for(ii=1:length(lower_checks)){
+ ss=lower_checks(ii); load(modeldir+"/Al_8nm_lower_"+num2str(ss)+"nm.fsp"); mc=duv_metrics(p); cc=duv_sample(mc.z,mc.C,p.compare_depth_nm);
+ load(modeldir+"/Al_8nm_lower_refined_"+num2str(ss)+"nm.fsp"); mr=duv_metrics(p); cr=duv_sample(mr.z,mr.C,p.compare_depth_nm);
+ write(xf,"lower,"+num2str(ss)+","+num2str(cc)+","+num2str(cr)+","+num2str(abs(cr-cc))+","+num2str(mc.EED)+","+num2str(mr.EED)+","+num2str(abs(mr.EED-mc.EED))+","+num2str(mc.T)+","+num2str(mr.T)+","+num2str(abs(mr.T-mc.T))+","+num2str(abs(cr-cc)<0.005));
+}
+upper_checks=[16,18,20];
+for(ii=1:length(upper_checks)){
+ ss=upper_checks(ii); load(modeldir+"/Al_8nm_lower_0nm_upper_"+num2str(ss)+"nm.fsp"); mc=duv_metrics(p); cc=duv_sample(mc.z,mc.C,p.compare_depth_nm);
+ load(modeldir+"/Al_8nm_lower_0nm_upper_refined_"+num2str(ss)+"nm.fsp"); mr=duv_metrics(p); cr=duv_sample(mr.z,mr.C,p.compare_depth_nm);
+ write(xf,"upper,"+num2str(ss)+","+num2str(cc)+","+num2str(cr)+","+num2str(abs(cr-cc))+","+num2str(mc.EED)+","+num2str(mr.EED)+","+num2str(abs(mr.EED-mc.EED))+","+num2str(mc.T)+","+num2str(mr.T)+","+num2str(abs(mr.T-mc.T))+","+num2str(abs(cr-cc)<0.005));
+}
+# Candidate table: refined C_top candidate plus coarse C_avg and EED alternatives.
+cf=stage+"/spacer_candidate_summary.csv";
+write(cf,"candidate,resolution,Al_nm,upper_spacer_nm,lower_spacer_nm,C_target_top_0p5nm,C_target_avg,EED_nm,CD_optical_top_nm,CD_top_valid,CD_full_depth_valid,H1_abs,R,T,A_Cr,A_Al,A_PR,energy_error,FOM_valid,FOM_provisional","overwrite");
+ups=[17,12,8]; labels=cell(3); labels{1}="preferred_Ctop_refined"; labels{2}="max_Cavg_coarse"; labels{3}="max_EED_coarse";
+for(ii=1:3){
+ up=ups(ii); resolution="coarse_0p25nm"; fname=modeldir+"/Al_8nm_lower_0nm_upper_"+num2str(up)+"nm.fsp";
+ if(ii==1){resolution="refined_0p125nm"; fname=modeldir+"/Al_8nm_lower_0nm_upper_refined_17nm.fsp";}
+ load(fname); m=duv_metrics(p); harm=duv_harmonics(p); b=duv_budget_vector(p); ct=duv_sample(m.z,m.C,p.compare_depth_nm); topvalid=m.CD(1)>=0; fullvalid=min(m.CD)>=0; cdn=1; if(fullvalid){cdn=(max(m.CD)-min(m.CD))/(p.cd/p.nm);}
+ fp=p.fom_w_C_top*ct+p.fom_w_C_avg*m.C_avg+p.fom_w_EED*(m.EED/(p.t_PR/p.nm))+p.fom_w_H1*abs(harm.H(harm.first))-p.fom_w_CD_variation*cdn-p.fom_w_A_Al*b(4);
+ write(cf,labels{ii}+","+resolution+",8,"+num2str(up)+",0,"+num2str(ct)+","+num2str(m.C_avg)+","+num2str(m.EED)+","+duv_value(m.CD(1),topvalid)+","+num2str(topvalid)+","+num2str(fullvalid)+","+num2str(abs(harm.H(harm.first)))+","+num2str(b(1))+","+num2str(b(2))+","+num2str(b(3))+","+num2str(b(4))+","+num2str(b(5))+","+num2str(b(7))+","+num2str(fullvalid)+","+num2str(fp));
+ if(ii==1){duv_write_depth(stage+"/preferred_candidate_depth_profile.csv",m);}
+}
+# Same-Al spacer recovery isolates the spacer effect from Priority 4 to Priority 5.
+rf=stage+"/spacer_recovery_comparison.csv";
+write(rf,"configuration,Al_nm,upper_spacer_nm,lower_spacer_nm,mesh_nm,C_target_top_0p5nm,C_target_avg,EED_nm,H1_abs,T,A_Al,energy_error","overwrite");
+load(root+"/models/priority4_Al_sweep_20260920_r01/"+p.case_name+"/Al_refined_8nm.fsp"); mb=duv_metrics(p); hb=duv_harmonics(p); bb=duv_budget_vector(p); cb=duv_sample(mb.z,mb.C,p.compare_depth_nm);
+write(rf,"fixed_spacer_seed,8,20,8,0.125,"+num2str(cb)+","+num2str(mb.C_avg)+","+num2str(mb.EED)+","+num2str(abs(hb.H(hb.first)))+","+num2str(bb(2))+","+num2str(bb(4))+","+num2str(bb(7)));
+load(modeldir+"/Al_8nm_lower_0nm_upper_refined_17nm.fsp"); mo=duv_metrics(p); ho=duv_harmonics(p); bo=duv_budget_vector(p); co=duv_sample(mo.z,mo.C,p.compare_depth_nm);
+write(rf,"spacer_optimized_candidate,8,17,0,0.125,"+num2str(co)+","+num2str(mo.C_avg)+","+num2str(mo.EED)+","+num2str(abs(ho.H(ho.first)))+","+num2str(bo(2))+","+num2str(bo(4))+","+num2str(bo(7)));
+write(rf,"delta_optimized_minus_seed,0,-3,-8,0,"+num2str(co-cb)+","+num2str(mo.C_avg-mb.C_avg)+","+num2str(mo.EED-mb.EED)+","+num2str(abs(ho.H(ho.first))-abs(hb.H(hb.first)))+","+num2str(bo(2)-bb(2))+","+num2str(bo(4)-bb(4))+","+num2str(bo(7)-bb(7)));
+write(stage+"/progress.txt","PRIORITY 5 FINALIZED BY LSF","overwrite");

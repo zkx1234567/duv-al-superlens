@@ -1,0 +1,283 @@
+out="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/audit_20260926/consistency_check.csv";d=readdata("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/audit_20260926/metric_recalculation/consistency_pairs.txt");
+format long;
+ad=abs(d(1,1)-d(1,2));rd=0;if(abs(d(1,2))>0){rd=ad/abs(d(1,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"g1 C_top,表1,0.87652,0.8765158917164211,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(2,1)-d(2,2));rd=0;if(abs(d(2,2))>0){rd=ad/abs(d(2,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"g1 EED_nm,表1,9.67676,9.676763605962702,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(3,1)-d(3,2));rd=0;if(abs(d(3,2))>0){rd=ad/abs(d(3,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"g1 CD_opt_top,表1,21.9752,21.97520195142404,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(4,1)-d(4,2));rd=0;if(abs(d(4,2))>0){rd=ad/abs(d(4,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"g1 C_avg20,表1,0.34919,0.3491869603247190,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(5,1)-d(5,2));rd=0;if(abs(d(5,2))>0){rd=ad/abs(d(5,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"g2 C_top,表1,0.91688,0.9168832830250713,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(6,1)-d(6,2));rd=0;if(abs(d(6,2))>0){rd=ad/abs(d(6,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"g2 EED_nm,表1,13.80145,13.80144762119225,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(7,1)-d(7,2));rd=0;if(abs(d(7,2))>0){rd=ad/abs(d(7,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"g2 CD_opt_top,表1,21.7260,21.72600122944806,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(8,1)-d(8,2));rd=0;if(abs(d(8,2))>0){rd=ad/abs(d(8,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"g2 C_avg20,表1,0.54791,0.5479061812342755,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(9,1)-d(9,2));rd=0;if(abs(d(9,2))>0){rd=ad/abs(d(9,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"g3 C_top,表1,0.91623,0.9162291068361252,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(10,1)-d(10,2));rd=0;if(abs(d(10,2))>0){rd=ad/abs(d(10,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"g3 EED_nm,表1,13.78565,13.78564790255947,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(11,1)-d(11,2));rd=0;if(abs(d(11,2))>0){rd=ad/abs(d(11,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"g3 CD_opt_top,表1,21.8163,21.81625533574710,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(12,1)-d(12,2));rd=0;if(abs(d(12,2))>0){rd=ad/abs(d(12,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"g3 C_avg20,表1,0.54742,0.5474231534530540,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(13,1)-d(13,2));rd=0;if(abs(d(13,2))>0){rd=ad/abs(d(13,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"g4 C_top,表1,0.89703,0.8970349268315392,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(14,1)-d(14,2));rd=0;if(abs(d(14,2))>0){rd=ad/abs(d(14,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"g4 EED_nm,表1,13.77437,13.77437400148653,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(15,1)-d(15,2));rd=0;if(abs(d(15,2))>0){rd=ad/abs(d(15,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"g4 CD_opt_top,表1,22.2178,22.21781138355482,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(16,1)-d(16,2));rd=0;if(abs(d(16,2))>0){rd=ad/abs(d(16,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"g4 C_avg20,表1,0.54445,0.5444470301003757,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(17,1)-d(17,2));rd=0;if(abs(d(17,2))>0){rd=ad/abs(d(17,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"g5 C_top,表1,0.94155,0.9415468707409773,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(18,1)-d(18,2));rd=0;if(abs(d(18,2))>0){rd=ad/abs(d(18,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"g5 EED_nm,表1,13.73739,13.73739318485780,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(19,1)-d(19,2));rd=0;if(abs(d(19,2))>0){rd=ad/abs(d(19,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"g5 CD_opt_top,表1,21.1540,21.15395913210967,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(20,1)-d(20,2));rd=0;if(abs(d(20,2))>0){rd=ad/abs(d(20,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"g5 C_avg20,表1,0.54740,0.5474009473125504,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(21,1)-d(21,2));rd=0;if(abs(d(21,2))>0){rd=ad/abs(d(21,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"homogeneous z=0.5 center_contrast,表5,0.8769,0.8768861533643661,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(22,1)-d(22,2));rd=0;if(abs(d(22,2))>0){rd=ad/abs(d(22,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"patterned_h16 z=0.5 center_contrast,表5,0.9204,0.9204461734115159,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(23,1)-d(23,2));rd=0;if(abs(d(23,2))>0){rd=ad/abs(d(23,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"homogeneous z=0.5 center_CD_nm,表5,21.826,21.82612016873199,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(24,1)-d(24,2));rd=0;if(abs(d(24,2))>0){rd=ad/abs(d(24,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"patterned_h16 z=0.5 center_CD_nm,表5,21.441,21.44100129012538,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(25,1)-d(25,2));rd=0;if(abs(d(25,2))>0){rd=ad/abs(d(25,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"homogeneous z=5 center_contrast,表5,0.6279,0.6278574215742245,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(26,1)-d(26,2));rd=0;if(abs(d(26,2))>0){rd=ad/abs(d(26,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"patterned_h16 z=5 center_contrast,表5,0.9230,0.9229593636663511,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(27,1)-d(27,2));rd=0;if(abs(d(27,2))>0){rd=ad/abs(d(27,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"homogeneous z=5 center_CD_nm,表5,24.306,24.30579615364049,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(28,1)-d(28,2));rd=0;if(abs(d(28,2))>0){rd=ad/abs(d(28,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"patterned_h16 z=5 center_CD_nm,表5,20.769,20.76918464368101,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(29,1)-d(29,2));rd=0;if(abs(d(29,2))>0){rd=ad/abs(d(29,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"homogeneous z=10 center_contrast,表5,0.2782,0.2782247657325965,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(30,1)-d(30,2));rd=0;if(abs(d(30,2))>0){rd=ad/abs(d(30,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"patterned_h16 z=10 center_contrast,表5,0.5677,0.5676939470910569,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(31,1)-d(31,2));rd=0;if(abs(d(31,2))>0){rd=ad/abs(d(31,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"patterned_h16 z=10 center_CD_nm,表5,24.794,24.79405718592475,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(32,1)-d(32,2));rd=0;if(abs(d(32,2))>0){rd=ad/abs(d(32,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"homogeneous z=15 center_contrast,表5,0.0858,0.08577926833400973,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(33,1)-d(33,2));rd=0;if(abs(d(33,2))>0){rd=ad/abs(d(33,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"patterned_h16 z=15 center_contrast,表5,0.2512,0.2512379381935690,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(34,1)-d(34,2));rd=0;if(abs(d(34,2))>0){rd=ad/abs(d(34,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"homogeneous z=20 center_contrast,表5,0.0079,0.007881967854150435,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(35,1)-d(35,2));rd=0;if(abs(d(35,2))>0){rd=ad/abs(d(35,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"patterned_h16 z=20 center_contrast,表5,0.0870,0.08696057809509040,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(36,1)-d(36,2));rd=0;if(abs(d(36,2))>0){rd=ad/abs(d(36,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point1 EED_nm,表6,13.555,13.55506056109125,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(37,1)-d(37,2));rd=0;if(abs(d(37,2))>0){rd=ad/abs(d(37,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point1 C_top,表6,0.9563,0.9563003101406293,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(38,1)-d(38,2));rd=0;if(abs(d(38,2))>0){rd=ad/abs(d(38,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point1 CD_resist_top,表6,22.224,22.22364582474792,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(39,1)-d(39,2));rd=0;if(abs(d(39,2))>0){rd=ad/abs(d(39,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point2 EED_nm,表6,13.672,13.67212926705673,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(40,1)-d(40,2));rd=0;if(abs(d(40,2))>0){rd=ad/abs(d(40,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point2 C_top,表6,0.9420,0.9420364457046938,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(41,1)-d(41,2));rd=0;if(abs(d(41,2))>0){rd=ad/abs(d(41,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point2 CD_resist_top,表6,23.060,23.05973786033232,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(42,1)-d(42,2));rd=0;if(abs(d(42,2))>0){rd=ad/abs(d(42,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point3 EED_nm,表6,13.746,13.74649764451895,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(43,1)-d(43,2));rd=0;if(abs(d(43,2))>0){rd=ad/abs(d(43,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point3 C_top,表6,0.9285,0.9285020613174786,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(44,1)-d(44,2));rd=0;if(abs(d(44,2))>0){rd=ad/abs(d(44,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point3 CD_resist_top,表6,23.784,23.78423041271924,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(45,1)-d(45,2));rd=0;if(abs(d(45,2))>0){rd=ad/abs(d(45,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point4 EED_nm,表6,13.794,13.79410909772950,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(46,1)-d(46,2));rd=0;if(abs(d(46,2))>0){rd=ad/abs(d(46,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point4 C_top,表6,0.9056,0.9056338140546675,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(47,1)-d(47,2));rd=0;if(abs(d(47,2))>0){rd=ad/abs(d(47,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point4 CD_resist_top,表6,24.910,24.90952626107534,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(48,1)-d(48,2));rd=0;if(abs(d(48,2))>0){rd=ad/abs(d(48,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point5 EED_nm,表6,13.774,13.77437400148653,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(49,1)-d(49,2));rd=0;if(abs(d(49,2))>0){rd=ad/abs(d(49,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point5 C_top,表6,0.8970,0.8970349268315392,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(50,1)-d(50,2));rd=0;if(abs(d(50,2))>0){rd=ad/abs(d(50,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point5 CD_resist_top,表6,25.311,25.31052411606082,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(51,1)-d(51,2));rd=0;if(abs(d(51,2))>0){rd=ad/abs(d(51,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point6 EED_nm,表6,13.728,13.72752325164860,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(52,1)-d(52,2));rd=0;if(abs(d(52,2))>0){rd=ad/abs(d(52,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point6 C_top,表6,0.8907,0.8906684369042417,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(53,1)-d(53,2));rd=0;if(abs(d(53,2))>0){rd=ad/abs(d(53,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point6 CD_resist_top,表6,25.602,25.60239113337751,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(54,1)-d(54,2));rd=0;if(abs(d(54,2))>0){rd=ad/abs(d(54,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point7 EED_nm,表6,13.526,13.52571526762930,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(55,1)-d(55,2));rd=0;if(abs(d(55,2))>0){rd=ad/abs(d(55,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point7 C_top,表6,0.9196,0.9196457416436138,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(56,1)-d(56,2));rd=0;if(abs(d(56,2))>0){rd=ad/abs(d(56,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point7 CD_resist_top,表6,24.064,24.06427921485412,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(57,1)-d(57,2));rd=0;if(abs(d(57,2))>0){rd=ad/abs(d(57,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point8 EED_nm,表6,13.706,13.70618134936922,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(58,1)-d(58,2));rd=0;if(abs(d(58,2))>0){rd=ad/abs(d(58,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point8 C_top,表6,0.9166,0.9165821406205416,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(59,1)-d(59,2));rd=0;if(abs(d(59,2))>0){rd=ad/abs(d(59,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point8 CD_resist_top,表6,24.299,24.29873351617621,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(60,1)-d(60,2));rd=0;if(abs(d(60,2))>0){rd=ad/abs(d(60,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point9 EED_nm,表6,13.758,13.75756717891503,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(61,1)-d(61,2));rd=0;if(abs(d(61,2))>0){rd=ad/abs(d(61,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point9 C_top,表6,0.9160,0.9160358905459984,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(62,1)-d(62,2));rd=0;if(abs(d(62,2))>0){rd=ad/abs(d(62,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point9 CD_resist_top,表6,24.368,24.36773247235504,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(63,1)-d(63,2));rd=0;if(abs(d(63,2))>0){rd=ad/abs(d(63,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point10 EED_nm,表6,13.795,13.79450284942193,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(64,1)-d(64,2));rd=0;if(abs(d(64,2))>0){rd=ad/abs(d(64,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point10 C_top,表6,0.9170,0.9169926655898946,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(65,1)-d(65,2));rd=0;if(abs(d(65,2))>0){rd=ad/abs(d(65,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point10 CD_resist_top,表6,24.402,24.40221317138235,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(66,1)-d(66,2));rd=0;if(abs(d(66,2))>0){rd=ad/abs(d(66,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point11 EED_nm,表6,13.801,13.80144762119225,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(67,1)-d(67,2));rd=0;if(abs(d(67,2))>0){rd=ad/abs(d(67,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point11 C_top,表6,0.9169,0.9168832830250713,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(68,1)-d(68,2));rd=0;if(abs(d(68,2))>0){rd=ad/abs(d(68,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point11 CD_resist_top,表6,24.436,24.43590637590836,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(69,1)-d(69,2));rd=0;if(abs(d(69,2))>0){rd=ad/abs(d(69,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point13 EED_nm,表6,10.673,10.67345277441758,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(70,1)-d(70,2));rd=0;if(abs(d(70,2))>0){rd=ad/abs(d(70,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point13 C_top,表6,0.6753,0.6753215748453264,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(71,1)-d(71,2));rd=0;if(abs(d(71,2))>0){rd=ad/abs(d(71,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point13 CD_resist_top,表6,22.576,22.57633691012142,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(72,1)-d(72,2));rd=0;if(abs(d(72,2))>0){rd=ad/abs(d(72,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point14 EED_nm,表6,13.398,13.39847148613656,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(73,1)-d(73,2));rd=0;if(abs(d(73,2))>0){rd=ad/abs(d(73,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point14 C_top,表6,0.8837,0.8836544048711593,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(74,1)-d(74,2));rd=0;if(abs(d(74,2))>0){rd=ad/abs(d(74,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point14 CD_resist_top,表6,23.983,23.98329483487214,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(75,1)-d(75,2));rd=0;if(abs(d(75,2))>0){rd=ad/abs(d(75,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point15 EED_nm,表6,13.696,13.69634782299682,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(76,1)-d(76,2));rd=0;if(abs(d(76,2))>0){rd=ad/abs(d(76,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point15 C_top,表6,0.9082,0.9082196887953867,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(77,1)-d(77,2));rd=0;if(abs(d(77,2))>0){rd=ad/abs(d(77,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point15 CD_resist_top,表6,24.298,24.29765177558117,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(78,1)-d(78,2));rd=0;if(abs(d(78,2))>0){rd=ad/abs(d(78,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point16 EED_nm,表6,13.696,13.69635031602261,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(79,1)-d(79,2));rd=0;if(abs(d(79,2))>0){rd=ad/abs(d(79,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point16 C_top,表6,0.9082,0.9082194339981360,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(80,1)-d(80,2));rd=0;if(abs(d(80,2))>0){rd=ad/abs(d(80,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point16 CD_resist_top,表6,24.298,24.29766020148469,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(81,1)-d(81,2));rd=0;if(abs(d(81,2))>0){rd=ad/abs(d(81,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point17 EED_nm,表6,13.398,13.39846961299106,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(82,1)-d(82,2));rd=0;if(abs(d(82,2))>0){rd=ad/abs(d(82,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point17 C_top,表6,0.8837,0.8836557668899720,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(83,1)-d(83,2));rd=0;if(abs(d(83,2))>0){rd=ad/abs(d(83,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point17 CD_resist_top,表6,23.983,23.98332463856386,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(84,1)-d(84,2));rd=0;if(abs(d(84,2))>0){rd=ad/abs(d(84,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point18 EED_nm,表6,10.673,10.67346302640375,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(85,1)-d(85,2));rd=0;if(abs(d(85,2))>0){rd=ad/abs(d(85,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point18 C_top,表6,0.6753,0.6753217791813372,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(86,1)-d(86,2));rd=0;if(abs(d(86,2))>0){rd=ad/abs(d(86,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point18 CD_resist_top,表6,22.576,22.57631238876359,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(87,1)-d(87,2));rd=0;if(abs(d(87,2))>0){rd=ad/abs(d(87,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point19 EED_nm,表6,15.650,15.64966221939909,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(88,1)-d(88,2));rd=0;if(abs(d(88,2))>0){rd=ad/abs(d(88,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point19 C_top,表6,0.8192,0.8192349665323408,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(89,1)-d(89,2));rd=0;if(abs(d(89,2))>0){rd=ad/abs(d(89,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point19 CD_resist_top,表6,24.206,24.20628131331092,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(90,1)-d(90,2));rd=0;if(abs(d(90,2))>0){rd=ad/abs(d(90,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point20 EED_nm,表6,15.429,15.42878860015907,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(91,1)-d(91,2));rd=0;if(abs(d(91,2))>0){rd=ad/abs(d(91,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point20 C_top,表6,0.8975,0.8975202239782282,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(92,1)-d(92,2));rd=0;if(abs(d(92,2))>0){rd=ad/abs(d(92,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point20 CD_resist_top,表6,25.077,25.07696035730142,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(93,1)-d(93,2));rd=0;if(abs(d(93,2))>0){rd=ad/abs(d(93,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point21 EED_nm,表6,11.576,11.57588382603450,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(94,1)-d(94,2));rd=0;if(abs(d(94,2))>0){rd=ad/abs(d(94,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point21 C_top,表6,0.8870,0.8869983866051594,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(95,1)-d(95,2));rd=0;if(abs(d(95,2))>0){rd=ad/abs(d(95,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point21 CD_resist_top,表6,22.287,22.28661865735434,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(96,1)-d(96,2));rd=0;if(abs(d(96,2))>0){rd=ad/abs(d(96,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point22 EED_nm,表6,9.497,9.496707328299292,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(97,1)-d(97,2));rd=0;if(abs(d(97,2))>0){rd=ad/abs(d(97,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point22 C_top,表6,0.8301,0.8300771534921044,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(98,1)-d(98,2));rd=0;if(abs(d(98,2))>0){rd=ad/abs(d(98,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point22 CD_resist_top,表6,18.755,18.75535196040230,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(99,1)-d(99,2));rd=0;if(abs(d(99,2))>0){rd=ad/abs(d(99,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point24 EED_nm,表6,13.378,13.37843445474817,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(100,1)-d(100,2));rd=0;if(abs(d(100,2))>0){rd=ad/abs(d(100,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point24 C_top,表6,0.8903,0.8903180976143263,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(101,1)-d(101,2));rd=0;if(abs(d(101,2))>0){rd=ad/abs(d(101,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point24 CD_resist_top,表6,25.306,25.30566299240075,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(102,1)-d(102,2));rd=0;if(abs(d(102,2))>0){rd=ad/abs(d(102,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point25 EED_nm,表6,13.992,13.99162713970141,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(103,1)-d(103,2));rd=0;if(abs(d(103,2))>0){rd=ad/abs(d(103,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point25 C_top,表6,0.9390,0.9390400537803218,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(104,1)-d(104,2));rd=0;if(abs(d(104,2))>0){rd=ad/abs(d(104,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point25 CD_resist_top,表6,23.304,23.30400760119034,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(105,1)-d(105,2));rd=0;if(abs(d(105,2))>0){rd=ad/abs(d(105,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point26 EED_nm,表6,13.962,13.96202965542729,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(106,1)-d(106,2));rd=0;if(abs(d(106,2))>0){rd=ad/abs(d(106,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.00005){st="ROUNDING_ONLY";}}
+write(out,"point26 C_top,表6,0.9579,0.9579218547057284,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(107,1)-d(107,2));rd=0;if(abs(d(107,2))>0){rd=ad/abs(d(107,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"point26 CD_resist_top,表6,21.931,21.93104049951274,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(108,1)-d(108,2));rd=0;if(abs(d(108,2))>0){rd=ad/abs(d(108,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"Al7 z=0.5000000000000000 center_contrast,表7,0.81547,0.8154694921537475,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(109,1)-d(109,2));rd=0;if(abs(d(109,2))>0){rd=ad/abs(d(109,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"Al7 z=10 center_contrast,表7,0.63196,0.6319564174912745,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(110,1)-d(110,2));rd=0;if(abs(d(110,2))>0){rd=ad/abs(d(110,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"Al7 z=10 center_CD_nm,表7,23.367,23.36742815371129,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(111,1)-d(111,2));rd=0;if(abs(d(111,2))>0){rd=ad/abs(d(111,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"Al7 z=15 center_contrast,表7,0.33589,0.3358865258089310,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(112,1)-d(112,2));rd=0;if(abs(d(112,2))>0){rd=ad/abs(d(112,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"Al7 z=15 center_CD_nm,表7,37.079,37.07907868187981,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(113,1)-d(113,2));rd=0;if(abs(d(113,2))>0){rd=ad/abs(d(113,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"nominal_h16 z=0.5000000000000000 center_contrast,表7,0.92045,0.9204461734115159,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(114,1)-d(114,2));rd=0;if(abs(d(114,2))>0){rd=ad/abs(d(114,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"nominal_h16 z=10 center_contrast,表7,0.56769,0.5676939470910569,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(115,1)-d(115,2));rd=0;if(abs(d(115,2))>0){rd=ad/abs(d(115,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"nominal_h16 z=10 center_CD_nm,表7,24.794,24.79405718592475,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(116,1)-d(116,2));rd=0;if(abs(d(116,2))>0){rd=ad/abs(d(116,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"nominal_h16 z=15 center_contrast,表7,0.25124,0.2512379381935690,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(117,1)-d(117,2));rd=0;if(abs(d(117,2))>0){rd=ad/abs(d(117,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"Al9 z=0.5000000000000000 center_contrast,表7,0.83174,0.8317404137186295,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(118,1)-d(118,2));rd=0;if(abs(d(118,2))>0){rd=ad/abs(d(118,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"Al9 z=10 center_contrast,表7,0.27485,0.2748533414064114,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(119,1)-d(119,2));rd=0;if(abs(d(119,2))>0){rd=ad/abs(d(119,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"Al9 z=15 center_contrast,表7,0.07659,0.07659026231642814,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(120,1)-d(120,2));rd=0;if(abs(d(120,2))>0){rd=ad/abs(d(120,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"TM_Al g1 C,表2,0.87652,0.8765158917164211,results/meta_mechanism/meta_controls_20260924_r01_g1/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(121,1)-d(121,2));rd=0;if(abs(d(121,2))>0){rd=ad/abs(d(121,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"TM_Al g1 EED,表2,9.677,9.676763605962702,results/meta_mechanism/meta_controls_20260924_r01_g1/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(122,1)-d(122,2));rd=0;if(abs(d(122,2))>0){rd=ad/abs(d(122,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"TM_noAl g1 C,表2,0.04749,0.04749002603629732,results/meta_mechanism/meta_controls_20260924_r01_g1/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(123,1)-d(123,2));rd=0;if(abs(d(123,2))>0){rd=ad/abs(d(123,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.5){st="ROUNDING_ONLY";}}
+write(out,"TM_noAl g1 EED,表2,0,0,results/meta_mechanism/meta_controls_20260924_r01_g1/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(124,1)-d(124,2));rd=0;if(abs(d(124,2))>0){rd=ad/abs(d(124,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"TE_Al g1 C,表2,0.00010,0.0001042589521974549,results/meta_mechanism/meta_controls_20260924_r01_g1/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(125,1)-d(125,2));rd=0;if(abs(d(125,2))>0){rd=ad/abs(d(125,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.5){st="ROUNDING_ONLY";}}
+write(out,"TE_Al g1 EED,表2,0,0,results/meta_mechanism/meta_controls_20260924_r01_g1/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(126,1)-d(126,2));rd=0;if(abs(d(126,2))>0){rd=ad/abs(d(126,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"TM_Al g2 C,表2,0.91623,0.9162291068361252,results/meta_mechanism/meta_controls_20260924_r01_g2/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(127,1)-d(127,2));rd=0;if(abs(d(127,2))>0){rd=ad/abs(d(127,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.0005){st="ROUNDING_ONLY";}}
+write(out,"TM_Al g2 EED,表2,13.786,13.78564790255947,results/meta_mechanism/meta_controls_20260924_r01_g2/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(128,1)-d(128,2));rd=0;if(abs(d(128,2))>0){rd=ad/abs(d(128,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"TM_noAl g2 C,表2,0.01103,0.01103343271664931,results/meta_mechanism/meta_controls_20260924_r01_g2/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(129,1)-d(129,2));rd=0;if(abs(d(129,2))>0){rd=ad/abs(d(129,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.5){st="ROUNDING_ONLY";}}
+write(out,"TM_noAl g2 EED,表2,0,0,results/meta_mechanism/meta_controls_20260924_r01_g2/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(130,1)-d(130,2));rd=0;if(abs(d(130,2))>0){rd=ad/abs(d(130,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"TE_Al g2 C,表2,0.00941,0.009411958238424859,results/meta_mechanism/meta_controls_20260924_r01_g2/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(131,1)-d(131,2));rd=0;if(abs(d(131,2))>0){rd=ad/abs(d(131,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.5){st="ROUNDING_ONLY";}}
+write(out,"TE_Al g2 EED,表2,0,0,results/meta_mechanism/meta_controls_20260924_r01_g2/metrics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(132,1)-d(132,2));rd=0;if(abs(d(132,2))>0){rd=ad/abs(d(132,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"g1 Ex0,表3,0.44210,0.4421034345866313,audit_20260926/metric_recalculation/harmonics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(133,1)-d(133,2));rd=0;if(abs(d(133,2))>0){rd=ad/abs(d(133,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"g1 Ex1,表3,0.17961,0.1796069709819817,audit_20260926/metric_recalculation/harmonics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(134,1)-d(134,2));rd=0;if(abs(d(134,2))>0){rd=ad/abs(d(134,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=5e-7){st="ROUNDING_ONLY";}}
+write(out,"g1 H1,表3,1.112919,1.112918779051500,audit_20260926/metric_recalculation/harmonics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(135,1)-d(135,2));rd=0;if(abs(d(135,2))>0){rd=ad/abs(d(135,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"g3 Ex0,表3,0.39115,0.3911502808103845,audit_20260926/metric_recalculation/harmonics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(136,1)-d(136,2));rd=0;if(abs(d(136,2))>0){rd=ad/abs(d(136,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"g3 Ex1,表3,0.22858,0.2285848204259535,audit_20260926/metric_recalculation/harmonics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(137,1)-d(137,2));rd=0;if(abs(d(137,2))>0){rd=ad/abs(d(137,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=5e-7){st="ROUNDING_ONLY";}}
+write(out,"g3 H1,表3,1.112919,1.112919192174841,audit_20260926/metric_recalculation/harmonics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(138,1)-d(138,2));rd=0;if(abs(d(138,2))>0){rd=ad/abs(d(138,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"g2 Ex0,表3,0.39050,0.3905004729275087,audit_20260926/metric_recalculation/harmonics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(139,1)-d(139,2));rd=0;if(abs(d(139,2))>0){rd=ad/abs(d(139,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=0.000005){st="ROUNDING_ONLY";}}
+write(out,"g2 Ex1,表3,0.22979,0.2297854078222913,audit_20260926/metric_recalculation/harmonics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+ad=abs(d(140,1)-d(140,2));rd=0;if(abs(d(140,2))>0){rd=ad/abs(d(140,2));}st="MISMATCH";if(ad==0){st="MATCH";}else{if(ad<=5e-7){st="ROUNDING_ONLY";}}
+write(out,"g2 H1,表3,1.115858,1.115857948922712,audit_20260926/metric_recalculation/harmonics.csv,"+num2str(ad)+","+num2str(rd)+","+st+",见报告,比较实际DOCX表格与原始CSV");
+write("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/audit_20260926/metric_recalculation/consistency_status.txt","COMPLETE","overwrite");

@@ -1,0 +1,45 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+YKSJVP+TeXGyreTermes-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes      4  0
+KETBSQ+TeXGyreTermes-Bold-Identity-H CID Type 0C       Identity-H       yes yes yes      6  0
+GSRSGB+CMR6                          Type 1C           Builtin          yes yes yes      8  0
+LKQGGE+CMMI9                         Type 1C           Builtin          yes yes yes      9  0
+UMMLTW+CMSY9                         Type 1C           Builtin          yes yes yes     10  0
+KQWCSU+CMR9                          Type 1C           Builtin          yes yes yes     11  0
+UWRUML+CMMI6                         Type 1C           Builtin          yes yes yes     12  0
+GWHXZZ+CMR7                          Type 1C           Builtin          yes yes yes     22  0
+DYYTDY+CMMI10                        Type 1C           Builtin          yes yes yes     23  0
+IPMUDQ+CMMI7                         Type 1C           Builtin          yes yes yes     24  0
+VARKID+CMR10                         Type 1C           Builtin          yes yes yes     25  0
+YOOOJO+CMSY10                        Type 1C           Builtin          yes yes yes     26  0
+VUJXUF+CMSY7                         Type 1C           Builtin          yes yes yes     33  0
+SimSun                               Type 3            Custom           yes no  no      49  0
+SimSun                               Type 3            Custom           yes no  no      74  0
+SimSun                               Type 3            Custom           yes no  no     115  0
+SimSun                               Type 3            Custom           yes no  no     122  0
+SimSun                               Type 3            Custom           yes no  no     149  0
+SimSun                               Type 3            Custom           yes no  no     164  0
+SimSun                               Type 3            Custom           yes no  no     181  0
+SimSun                               Type 3            Custom           yes no  no     206  0
+SimSun                               Type 3            Custom           yes no  no     233  0
+SimSun                               Type 3            Custom           yes no  no     260  0
+SimSun                               Type 3            Custom           yes no  no     301  0
+SimSun                               Type 3            Custom           yes no  no     315  0
+SimSun                               Type 3            Custom           yes no  no     338  0
+SimSun                               Type 3            Custom           yes no  no     351  0
+SimSun                               Type 3            Custom           yes no  no     376  0
+SimSun                               Type 3            Custom           yes no  no     405  0
+SimSun                               Type 3            Custom           yes no  no     448  0
+SimSun                               Type 3            Custom           yes no  no     465  0
+SimSun                               Type 3            Custom           yes no  no     490  0
+SimSun                               Type 3            Custom           yes no  no     535  0
+SimSun                               Type 3            Custom           yes no  no     580  0
+SimSun                               Type 3            Custom           yes no  no     611  0
+SimSun                               Type 3            Custom           yes no  no     630  0
+Symbol                               Type 1            Symbol           no  no  no     669  0
+SimSun                               Type 3            Custom           yes no  no     670  0
+SimSun                               Type 3            Custom           yes no  no     683  0
+SimSun                               Type 3            Custom           yes no  no     728  0
+QTBCFI+LMMono10-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes    776  0
+Syntax Error: No display font for 'Symbol'
+Syntax Error: No display font for 'ArialUnicode'

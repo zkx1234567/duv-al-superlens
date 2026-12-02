@@ -1,0 +1,33 @@
+# Independent saved-field audit. No run, switchtolayout or save commands.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+format long;
+function audit_interp(ax,v,pos){
+ if(pos<=ax(1)){return v(1);} if(pos>=ax(length(ax))){return v(length(ax));}
+ for(ai=2:length(ax)){if(ax(ai)>=pos){return v(ai-1)+(v(ai)-v(ai-1))*(pos-ax(ai-1))/(ax(ai)-ax(ai-1));}}
+ return 0;
+}
+function audit_cross(zz,cv,th){
+ if(cv(1)<th){return 0;}
+ for(aj=2:length(zz)){if(cv(aj)<th){return zz(aj-1)+(th-cv(aj-1))*(zz(aj)-zz(aj-1))/(cv(aj)-cv(aj-1));}}
+ return -1;
+}
+root=pwd;dest=root+"/audit_20260926/metric_recalculation";
+function audit_line(xx,v,xc,th){
+ idx=find(xx,xc);ll=idx;rr=idx; ans=struct;ans.width=-1;ans.reason="CENTER_BELOW_THRESHOLD";
+ if(v(idx)<th){return ans;}
+ for(0;(ll>1)&(xx(ll)>xc-20e-9)&(v(ll)>=th);0){ll=ll-1;}
+ for(0;(rr<length(xx))&(xx(rr)<xc+20e-9)&(v(rr)>=th);0){rr=rr+1;}
+ ans.reason="NO_BOUNDED_CROSSING_IN_WINDOW";if((v(ll)>=th)|(v(rr)>=th)){return ans;}
+ xl=xx(ll)+(th-v(ll))*(xx(ll+1)-xx(ll))/(v(ll+1)-v(ll));xr=xx(rr-1)+(th-v(rr-1))*(xx(rr)-xx(rr-1))/(v(rr)-v(rr-1));
+ if((xl<xc-20e-9)|(xr>xc+20e-9)){return ans;}
+ ans.width=(xr-xl)/1e-9;ans.reason="VALID";return ans;
+}
+files=cell(3);tags=cell(3);files{1}="models/meta_finite/meta_finite9_Al7_9_20260926_r02/Al7.fsp";tags{1}="Al7";files{2}="models/meta_finite/meta_finite9_Al7_9_20260926_r02/Al9.fsp";tags{2}="Al9";files{3}="models/meta_finite/meta_finite9_offset2_20260925_r01/offset_minus2.fsp";tags{3}="offset_minus2";
+write(dest+"/finite_recomputed.csv","variant,depth_nm,center_contrast,line_center_nm,width_nm,reason,center_over_threshold,peak_over_threshold,peak_x_nm","overwrite");
+for(gg=1:3){load(root+"/"+files{gg});xx=pinch(getdata("PR_field","x"));yy=pinch(getdata("PR_field","y"));raw=pinch(getelectric("PR_field"));depths=[0.5,10,15];
+ for(jj=1:3){v=matrix(length(xx));for(ii=1:length(xx)){v(ii)=audit_interp(yy,pinch(raw(ii,1:length(yy))),-depths(jj)*1e-9);}
+ bright=audit_interp(xx,v,0);dark=(audit_interp(xx,v,-20e-9)+audit_interp(xx,v,20e-9))/2;contrast=(bright-dark)/(bright+dark);th=0.5*max(v(find(abs(xx)<=10e-9)));
+ centers=[-160,0,160];for(kk=1:3){xc=centers(kk)*1e-9;line=audit_line(xx,v,xc,th);idxs=find(abs(xx-xc)<=10e-9);vp=v(idxs);xw=xx(idxs);peak=max(vp);ip=find(vp,peak);write(dest+"/finite_recomputed.csv",tags{gg}+","+num2str(depths(jj))+","+num2str(contrast)+","+num2str(centers(kk))+","+num2str(line.width)+","+line.reason+","+num2str(audit_interp(xx,v,xc)/th)+","+num2str(peak/th)+","+num2str(xw(ip)/1e-9));}
+ }
+}
+write(dest+"/finite_status.txt","COMPLETE_READ_ONLY","overwrite");

@@ -1,0 +1,14 @@
+# Direct 0.25/0.125 nm mesh crosscheck at the refined upper-spacer candidate.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/00_case_builder.lsf"); feval("scripts/02_local_mesh_functions.lsf");
+feval("scripts/06_effective_exposure_depth.lsf"); feval("scripts/07_harmonic_transfer.lsf"); feval("scripts/08_absorption_helpers.lsf");
+p=duv_p2(duv_case("case_B_same_geometry_real_material")); p.run_id="priority5_spacer_sweep_20260920_r01"; p.t_Al=8*p.nm; p.t_spacer2=0; p.t_spacer1=17*p.nm;
+p.mesh=0.25*p.nm; p.mesh_refinement="conformal variant 0"; p.simulation_time=50e-15; p.auto_shutoff=0; p.absorption_flux_offset=0.5*p.nm;
+p.model_dir=p.project_root+"/models/"+p.run_id+"/"+p.case_name; p.result_dir=p.project_root+"/results/"+p.run_id+"/"+p.case_name; stage=p.project_root+"/results/"+p.run_id;
+fsp=p.model_dir+"/Al_8nm_lower_0nm_upper_crosscheck_17nm.fsp"; ready=0; if(fileexists(fsp)){load(fsp); ready=havedata("budget_PR_bottom");}
+if(ready==0){duv_p2_build_gridlocked(p); duv_add_budget_monitors(p); save(fsp); ts=now; run; wall=(now-ts)/1000; save(fsp); write(p.result_dir+"/Al_8nm_lower_0nm_upper_crosscheck_17nm_wall_s.txt",num2str(wall),"overwrite");}
+mc=duv_metrics(p); hc=duv_harmonics(p); bc=duv_budget_vector(p); cc=duv_sample(mc.z,mc.C,p.compare_depth_nm);
+load(p.model_dir+"/Al_8nm_lower_0nm_upper_refined_17nm.fsp"); mr=duv_metrics(p); hr=duv_harmonics(p); br=duv_budget_vector(p); cr=duv_sample(mr.z,mr.C,p.compare_depth_nm);
+f=stage+"/candidate_17_mesh_crosscheck.csv"; write(f,"upper_spacer_nm,coarse_mesh_nm,refined_mesh_nm,C_coarse,C_refined,delta_C,C_pass,EED_coarse_nm,EED_refined_nm,delta_EED_nm,H1_coarse,H1_refined,delta_H1,T_coarse,T_refined,delta_T,energy_error_coarse,energy_error_refined","overwrite");
+write(f,"17,0.25,0.125,"+num2str(cc)+","+num2str(cr)+","+num2str(abs(cr-cc))+","+num2str(abs(cr-cc)<0.005)+","+num2str(mc.EED)+","+num2str(mr.EED)+","+num2str(abs(mr.EED-mc.EED))+","+num2str(abs(hc.H(hc.first)))+","+num2str(abs(hr.H(hr.first)))+","+num2str(abs(abs(hr.H(hr.first))-abs(hc.H(hc.first))))+","+num2str(bc(2))+","+num2str(br(2))+","+num2str(abs(br(2)-bc(2)))+","+num2str(bc(7))+","+num2str(br(7)));
+write(stage+"/progress.txt","PRIORITY 5 CANDIDATE 17 NM MESH CROSSCHECK COMPLETE","overwrite");

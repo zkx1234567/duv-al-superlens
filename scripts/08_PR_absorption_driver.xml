@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites testcount="1" failures="0" errors="2">
+    <testsuite name="08_PR_absorption_driver" tests="1">
+        <testcase name="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/08_PR_absorption_driver.lsf" failures="0" errors="2">
+            <error result="error" message="duv_sample is not a valid function or variable name" buffer="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/08_PR_absorption.lsf" file="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/08_PR_absorption.lsf" line="20"/>
+            <error result="error" message="In function pr_slice called from" buffer="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/08_PR_absorption.lsf" file="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/08_PR_absorption.lsf" line="42"/>
+        </testcase>
+    </testsuite>
+</testsuites>

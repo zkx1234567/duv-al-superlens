@@ -1,0 +1,1319 @@
+你现在是这个科研项目的独立数值审计员 + Ansys Lumerical FDTD/LSF 代码审查员。
+
+项目主题：
+193 nm DUV Al superlens + structured/patterned SiO2 matching layer，用于 20 nm half-pitch 近场成像。
+
+项目根目录预计为：
+DUV_MetaSuperlens
+
+需要重点参考的两份稿件：
+1. 193nm_Al_superlens_研究报告_v1.docx
+2. 193nm_Al_superlens_论文图表初稿_v1.docx
+
+不要以这两份报告自己的结论为前提。
+不要为了迎合作者去“证明论文是对的”。
+你的任务是从项目原始文件中独立核验报告中的科学结论、数值处理和代码实现。
+
+========================
+一、总原则
+========================
+
+1. 必须实际检查项目中的：
+- .lsf
+- .fsp
+- .csv
+- .txt/.log
+- .md 报告
+- source_manifest.csv
+- 模型 hash / completeness audit
+- 必要时图像输出
+
+不能仅根据 Word 报告复述。
+
+2. 严格区分：
+A. 可以直接从已有 CSV/LSF/FSP/日志确认的事项；
+B. 只能通过检查代码逻辑确认的事项；
+C. 必须重新运行仿真才能确认的事项；
+D. 当前证据不足，不能判断的事项。
+
+3. 未实际运行的模型绝对不能写“已复算”“已验证”。
+
+4. 不要修改、覆盖、删除原始结果。
+任何新分析、新脚本、新结果都放到独立目录，例如：
+
+audit_20260926/
+
+推荐结构：
+audit_20260926/
+  audit_report.md
+  consistency_check.csv
+  metric_recalculation/
+  code_review/
+  proposed_simulations/
+  patched_text_suggestions.md
+
+5. 如果发现报告数字与原始 CSV 不一致，优先相信原始文件，并记录：
+- 报告值
+- 原始值
+- 来源文件
+- 差值
+- 是否只是显示舍入
+- 是否会改变科学结论
+
+6. 不允许为了“让结果更好看”：
+- 删除失败点
+- 调整阈值
+- 改归一化方式
+- 独立归一化不同结构
+- 改色标
+- 把 NaN 补 0
+- 插值制造不存在的仿真数据
+
+========================
+二、先恢复项目证据链
+========================
+
+首先检查报告第 14 节列出的 S01-S13 是否实际存在，并核验路径。
+
+重点包括：
+
+S01
+results/meta_stage2_fine/meta_stage2_fine_20260923_r01/meta_stage2_fine_report.md
+
+S02
+results/meta_final_validation/mesh_validation_report.md
+
+S03
+results/meta_mechanism/mechanism_control_report.md
+
+S04
+results/meta_mechanism/meta_spectral_20260924_r01/spectral_report.md
+
+S05
+results/meta_PR/meta_PR_threshold_20260924_r01/PR_threshold_report.md
+
+S06
+results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv
+
+S07
+results/meta_finite/meta_finite9_offset2_20260925_r01/finite_summary.csv
+
+S08
+results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv
+
+S09
+results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv
+
+S10
+results/meta_finite/meta_finite9_Al7_9_20260926_r02/completeness_audit.csv
+
+S11
+results/meta_finite/meta_finite_offset_diagnostic_20260925_r01/threshold_diagnostic.csv
+
+S12
+results/meta_finite/meta_finite_edge_diagnostic_20260925_r01/edge_threshold_diagnostic.csv
+
+S13
+scripts/00_parameters.lsf
+
+还要检查：
+source_manifest.csv
+
+确认：
+- 文件是否存在
+- SHA256 是否匹配
+- 时间戳是否合理
+- S09 r02 是否为完整重跑
+- r01 中断结果是否确实未被任何最终统计使用
+
+生成 evidence_chain 表。
+
+========================
+三、优先核查最可能推翻或削弱结论的三个问题
+========================
+
+【P0-1：有限九线 edge effect 是否被 patterned-layer termination 污染】
+
+这是当前最高优先级。
+
+已知报告模型：
+- 9 个开口
+- 最外侧开口中心约 x = ±160 nm
+- 开口宽度约 20 nm
+- patterned matching layer 范围 x = -180 ~ +180 nm
+- 外侧重新变回 homogeneous SiO2
+
+因此：
+最外侧开口边缘距离 patterned-layer termination 可能只有约 10 nm。
+
+需要检查实际 FSP/LSF 几何生成代码，确认：
+1. ±180 nm 是否确实是 ridge array/structured matching layer 的终点；
+2. 最外线与 termination 的实际距离；
+3. termination 是突然切换 homogeneous SiO2，还是有其他过渡；
+4. TFSF/PML 与 termination 的位置关系；
+5. edge CD/peak loss 是否可能主要来自 matching-layer termination，而不是 finite 9-line mask 本身。
+
+报告中已有：
+- 中心浅层 CD ≈21.441 nm
+- 边缘约 10.007 nm
+- 左边缘峰值约为中心的 0.574
+- local half-peak width ≈22.158 nm
+
+请从 S06/S12 和原始 LSF 中重新核实这些数字及定义。
+
+必须在 audit_report 中明确回答：
+
+“当前证据能否把 observed edge distortion 归因于 finite-pattern edge effect？”
+
+如果不能，写：
+“termination effect 与 finite-mask edge effect 尚未解耦”。
+
+然后生成 proposed_simulations/termination_control.md，
+设计最少仿真集合：
+
+保持 9-line mask 完全不变，
+仅扩展 structured matching layer，例如：
+
+原始：
+±180 nm
+
+候选控制：
+±260 nm
+±340 nm
+±420 nm
+或等价增加 2/4/6 个 40 nm period。
+
+至少比较：
+- C_center(z)
+- C_left/right edge(z)
+- shared-threshold optical CD
+- local peak position
+- local peak / center peak
+- NaN reason
+
+不要现在擅自运行大量仿真。
+先给出最小控制设计、预计修改哪些 LSF 参数、预计输出文件名。
+
+--------------------------------
+
+【P0-2：patterned matching layer 是否真的优于 optimized homogeneous layer】
+
+目前报告 baseline 是原 17 nm homogeneous SiO2。
+
+这并不能证明：
+“patterning 本身带来了不可替代的新机制”。
+
+检查代码中是否已有：
+- homogeneous matching layer n sweep
+- effective medium layer
+- artificial uniform-index layer
+- fill-factor equivalent medium control
+
+如果已有，找到并汇总。
+如果没有，明确标记为关键缺失对照。
+
+请计算 patterned geometry 的简单 effective-medium 候选范围，
+但只作为建议，不得当成严格 EMT 结论。
+
+设计最小对照：
+
+A. 原始 SiO2 n=1.5607
+B. uniform layer with optimized n
+C. one effective-index approximation of patterned h16
+D. patterned h16
+
+其他条件：
+- 同样 17 nm 总厚
+- 同 Al
+- 同 PR
+- 同 mask
+- 同 source
+- 同 mesh strategy
+- 同 monitor
+- 同 EED 定义
+
+目标是回答：
+
+“提升来自普通折射率匹配，还是必须依赖 spatial patterning？”
+
+这是判断创新是：
+“参数优化”
+还是
+“结构创新”
+的关键。
+
+--------------------------------
+
+【P0-3：重新审查 EED 定义】
+
+当前报告定义：
+
+C = (I_bright - I_dark) / (I_bright + I_dark)
+
+EED：
+从 PR 顶部向下连续追踪 C >= 0.3，
+第一次 crossing 线性插值。
+
+需要从代码中确认：
+- bright 采样坐标
+- dark 左右采样坐标
+- dark 是否取两侧平均
+- 是否真的保留 negative C
+- crossing 算法
+- 顶部起点是否为 0.5 nm
+- 深度方向符号
+- 是否存在跳过不连续点
+- 是否存在先下降后上升导致 EED 定义歧义
+
+然后基于现有保存的 field/depth 数据（如果足够，不重新 FDTD），重新计算：
+
+C threshold:
+0.30
+1/3 = 0.333333...
+0.40
+0.50
+
+分别得到 baseline 和 h16 的 crossing depth。
+
+重点检查以下数学关系：
+
+如果 optical CD 使用 I = 0.5 Imax 的 FWHM 阈值，
+则 valley = 0.5 peak 时：
+
+C = (1 - 0.5)/(1 + 0.5) = 1/3
+
+因此当：
+0.30 <= C < 1/3
+
+C0.3-EED 仍可能被判“有效”，
+但 FWHM-connected optical CD 已可能失去有界分离。
+
+请验证当前 LSF 的 CD 定义是否确实存在这个逻辑关系。
+
+最终建议：
+
+把报告中的 “EED” 根据实际含义改成更明确名称，例如：
+
+C0.3 contrast-decay depth
+
+不要直接称：
+- true exposure depth
+- printed depth
+- resist depth of focus
+除非模型确实支持。
+
+========================
+四、PR / absorbed power / dose 的单位核查
+========================
+
+报告中：
+
+Q_reference = 2234.733322405644 W/m^3
+
+但正文有时使用：
+“剂量”
+“吸收剂量”
+“PR threshold”
+
+请检查相关 LSF：
+
+- Q 的来源是什么？
+- 是否来自 Pabs？
+- 是否为：
+  0.5 * omega * eps0 * imag(epsilon) * |E|^2
+  或 Lumerical 内置 absorbed power density？
+- 单位究竟是什么？
+- 是否经过 exposure time 积分？
+- 是否乘 source power？
+- 是否有真实 mJ/cm^2 标定？
+
+如果最终单位是 W/m^3，
+就不能把它严格称为 dose。
+
+建议用词：
+
+absorbed-power-density proxy
+或
+吸收功率密度光学代理量
+
+只有如果存在真实曝光时间 t：
+
+D_abs = P_abs * t
+
+且有入射 exposure calibration，
+才能进一步讨论 dose。
+
+请检查：
+PR threshold 0.3~0.7 是否只是：
+factor * Q_reference
+
+并确认 baseline/candidate 是否使用同一个 Q_reference，
+有没有各自归一化。
+
+这是硬性核查项。
+
+========================
+五、材料参数核查
+========================
+
+检查 scripts/00_parameters.lsf 中：
+
+193 nm 下：
+
+Al
+n = 0.115
+k = 2.24
+
+Cr
+n = 0.842
+k = 1.647
+
+SiO2
+n = 1.5607
+k = 0
+
+AZ AX2110P
+n = 1.70
+k = 0.03
+
+确认：
+- Lumerical 中 index convention
+- k 的符号
+- epsilon 是否自动从 n+ik 正确生成
+- 是否有任何脚本用 n-ik
+- TE/TM 是否用错分量
+- material overrides 是否真正应用到所有 geometry
+- literature_simplified 分支是否可能意外参与正式结果
+
+特别确认：
+正式 Case C 结果完全使用“真实材料”分支，
+而不是 literature_simplified。
+
+不要仅凭变量名判断，
+追踪实际执行分支。
+
+========================
+六、TM / TE / Al control 核查
+========================
+
+报告表2：
+
+TM + Al:
+baseline C_top ≈ 0.87652
+candidate ≈ 0.91623
+EED 9.677 -> 13.786
+
+TM no-Al:
+0.04749 -> 0.01103
+EED 0
+
+TE + Al:
+0.00010 -> 0.00941
+EED 0
+
+请检查 S03 及生成脚本：
+
+1. TM 在这个 2D x-y 模型中实际采用什么场分量？
+2. 报告说 TM 谐波用 Ex，TE 用 Ez，是否符合实际 polarization setup？
+3. no-Al 是：
+   用 lossless SiO2 替代 8 nm Al slot，
+   而不是直接删除 8 nm 厚度，
+   是否代码确实如此？
+4. geometry z/y 位置是否保持不变？
+5. source normalization 是否保持完全相同？
+
+结论只能写到：
+“tested improvement depends on the tested Al/TM configuration”
+
+不要把这个控制写成：
+“证明唯一 SPP 机制”。
+
+========================
+七、空间谐波与 H1 核查
+========================
+
+报告表3：
+
+baseline:
+|Ex0| = 0.44210
+|Ex1| = 0.17961
+ratio ≈0.40626
+
+h16:
+0.39115
+0.22858
+ratio ≈0.58439
+
+h17:
+0.39050
+0.22979
+ratio ≈0.58844
+
+原监测面 H1：
+baseline ≈1.112919
+h16 ≈1.112919
+h17 ≈1.115858
+
+请从 S04 和 LSF 独立检查：
+
+- FFT 的空间窗口
+- monitor 位置
+- Fourier normalization
+- period
+- kx = 2π/40 nm 对应阶数是否正确
+- m=+1/-1 是否合并
+- 是 field amplitude 还是 intensity
+- Ex0/Ex1 是绝对幅值还是归一化幅值
+- h17 monitor 是否穿过不同材料
+- 输入面是否在三个结构中处于相同介质环境
+- H1 分子、分母分别是哪两个面
+- 是否包含 source/mask/matching layer 的共同响应
+- 是否做 de-embedding
+
+若没有 de-embedding，
+明确：
+
+H1 不是 intrinsic transfer function H(kx)
+
+只能称：
+monitor-to-monitor total-field harmonic ratio
+
+然后检查报告所说：
+
+“h16 H1 几乎不变，但 input harmonic ratio 改变”
+
+是否原始数据真的支持。
+
+如果支持，结论写：
+
+“结果与入射空间谐波组成重分配一致”
+
+不要写：
+
+“证明 superlens intrinsic high-k gain 被提高”。
+
+========================
+八、能量守恒与 R/T/A
+========================
+
+周期模型中报告：
+candidate transmission ≈0.13694
+baseline ≈0.17494
+
+检查：
+- T 的定义
+- flux monitor
+- reference simulation
+- normalization
+- R
+- A
+- 是否有：
+R + T + A ≈ 1
+
+如果已有数据，计算 closure residual。
+
+如果没有，生成最小后处理/仿真方案。
+
+注意：
+有限 TFSF 模型不要直接套周期 R/T/A 公式。
+
+不要因为某个 evanescent harmonic amplitude > 1
+就声称违反能量守恒。
+
+========================
+九、网格对齐与收敛
+========================
+
+这是核心数值问题。
+
+报告已有：
+
+- 原 Case C EED ≈9.73 nm
+- matched-grid baseline ≈9.68 nm
+
+- nominal 0.075 nm mesh
+  Al 上下界面最近网格点可能偏移约 ±0.025 nm
+
+- 1/14 nm ≈0.0714286 nm
+  用于对齐关键界面
+
+- 0.10 nm finite candidate C10 ≈0.56307
+- 1/14 nm finite candidate C10 ≈0.56769
+
+并且报告自己承认：
+“不是严格渐近收敛证明”。
+
+请实际检查 mesh-generation LSF：
+
+1. 为什么 1/14 nm 能对齐：
+- 8 nm Al
+- 16 nm etch
+- 1 nm residual
+- 17 nm total layer
+- 20/40 nm lateral geometry
+分别是否恰好落在 cell boundaries？
+
+2. nominal 0.075 nm 被 grid snapping 后实际 mesh spacing 是什么？
+
+3. mesh override 边界在哪里？
+
+4. baseline 和 candidate 是否使用完全相同 mesh topology？
+
+5. changing geometry 时是否重新 snap，导致网格本身变了？
+
+请生成：
+mesh_alignment_audit.md
+
+列出每个关键界面的：
+- nominal coordinate
+- nearest grid coordinate
+- error
+
+如果已有多个 mesh 结果，
+检查：
+C_top
+EED
+CD_top
+C_avg20
+finite C10
+
+是否呈单调/渐近趋势。
+
+如果没有严格 convergence，
+不要写 “mesh-converged”。
+
+使用：
+“grid-aligned and mesh-stability checked”
+
+更合适。
+
+========================
+十、finite TFSF / boundary 独立性
+========================
+
+报告说：
+1200 -> 1600 nm domain
+同时 TFSF 1000 -> 1400 nm
+结果接近。
+
+这实际上是两个参数一起改，
+不能区分：
+domain/PML effect
+与
+TFSF box effect。
+
+请检查相关模型和脚本。
+
+如果当前只有联合测试，
+明确指出：
+
+“这是 joint boundary test，不是 independent domain convergence”。
+
+设计最小两步测试：
+
+A.
+固定 TFSF，
+只扩大 simulation x span
+
+B.
+固定 simulation domain，
+只扩大/缩小 TFSF span
+
+同时检查：
+- PML layer count
+- PML profile
+- source distance
+- monitor distance
+- total-field/scattered-field boundary 是否穿过任何结构
+
+如 TFSF boundary 穿过 dielectric ridge / mask / Al，
+必须重点报告。
+
+========================
+十一、finite nine-line 数值核查
+========================
+
+重新从 S06 提取：
+
+depth:
+0.5
+5
+10
+15
+20
+30 nm
+
+baseline / candidate：
+C_center
+
+并核对报告：
+
+0.5:
+baseline ≈0.8769
+candidate ≈0.9204
+
+5:
+0.6279
+0.9230
+
+10:
+0.2782
+0.5677
+
+15:
+0.0858
+0.2512
+
+20:
+0.0079
+0.0870
+
+确认这些来自：
+同源幅度
+同网格
+同 monitor
+同 intensity definition
+
+光学 CD 核对：
+
+baseline:
+0.5 ≈21.826
+5 ≈24.306
+10 undefined
+
+candidate:
+0.5 ≈21.441
+5 ≈20.769
+10 ≈24.794
+15 undefined
+
+检查 CD 算法：
+- threshold = center peak * 0.5？
+- “包含指定 mask opening center 的 bounded connected interval”
+是否代码确实如此？
+- 如果 opening center 本身低于 threshold，如何处理？
+- 如果 interval 合并到邻居，是否返回 NaN？
+- 如果 interval延伸到搜索边界，是否返回 NaN？
+
+========================
+十二、NaN 分类
+========================
+
+不要把 NaN 统一解释成 “no optical peak”。
+
+从 S11/S12 和代码中建立 reason classification：
+
+至少区分：
+
+1. center_below_threshold
+2. no_bounded_interval
+3. merged_with_neighbor
+4. peak_shifted_away_from_mask_center
+5. interval_hits_search_boundary
+6. no_local_peak
+7. numerical/error state
+
+报告偏移案例：
+
+-2 nm offset 右边缘
++2 nm offset 左边缘
+
+原 mask center 起始 CD = NaN
+
+但：
+mask center intensity ≈0.978 threshold
+local peak ≈1.073 threshold
+peak position ≈±155.714 nm
+mask center ±160 nm
+peak-start diagnostic width ≈7.139 nm
+
+请从原始 diagnostic CSV 重新核实。
+
+如果数据支持，
+结论：
+
+“NaN reflects failure of the predefined shared-threshold centered-CD criterion, not disappearance of the optical peak.”
+
+========================
+十三、offset tolerance 核查
+========================
+
+周期：
+±1
+±2
+±5 nm
+
+报告：
+
+±1:
+EED ≈13.696
+
+±2:
+≈13.398
+
+±5:
+≈10.673
+且未通过筛选。
+
+finite：
+±2 nm center C10：
+0.56769 -> ≈0.53149
+
+检查：
+- offset 是移动什么对象？
+- mask 是否固定？
+- residual layer 是否固定？
+- outer homogeneous termination 是否固定？
+- ridge array 是否整体平移？
+- 正负 offset 是否因周期 symmetry 理论上应相等？
+- finite 模型为什么 edge 会出现 asymmetric failure？
+
+注意：
+periodic ±2 通过
+不能推导 finite edge 同样 robust。
+
+========================
+十四、Al thickness sensitivity
+========================
+
+周期报告：
+
+7 nm:
+EED ≈15.650
+
+7.5:
+≈15.429
+
+8.5:
+≈11.576
+
+9:
+≈9.497
+
+finite：
+
+Al 7 nm:
+C0.5 ≈0.81547
+C10 ≈0.63196
+CD10 ≈23.367
+C15 ≈0.33589
+CD15 ≈37.079
+
+8 nm:
+0.92045
+0.56769
+24.794
+0.25124
+undefined
+
+9 nm:
+0.83174
+0.27485
+undefined
+0.07659
+undefined
+
+核查所有原始数据。
+
+特别注意：
+7 nm 虽然 C15 > 0.3，
+但 CD15 ≈37.08 nm，
+所以不能写：
+“15 nm depth still resolves 20 nm line”.
+
+同时确认：
+当前只有 candidate thickness sensitivity，
+没有 7/9 nm homogeneous baseline。
+
+如果没有，
+明确不能说：
+“matching layer at 7 nm gains X relative to baseline”。
+
+设计最少对照：
+homogeneous Al = 7, 8, 9 nm
+其他参数完全匹配。
+
+========================
+十五、h16 / h17 排序
+========================
+
+报告：
+
+h17 EED ≈13.80145
+h16 ≈13.78565
+
+差：
+0.01580 nm
+
+而 mesh-related variation 可达约 0.06935 nm。
+
+请从 S02 复核。
+
+若属实，
+必须保持：
+
+“h16/h17 numerically unresolved / approximately tied”
+
+不得写：
+- h17 significantly better
+- h16 optimum
+- unique optimum
+
+h16 只是：
+work candidate chosen partly for retaining 1 nm residual SiO2
+
+不是数值唯一最优。
+
+========================
+十六、r01 中断与 r02 完整性审计
+========================
+
+检查：
+
+results/meta_finite/meta_finite9_Al7_9_20260926_r01
+results/meta_finite/meta_finite9_Al7_9_20260926_r02
+
+报告称：
+r01 在约 66–67% 中断
+不用于科学结论
+
+r02 从头重跑
+20 项 completeness audit 通过
+
+包括：
+- logs
+- 21 depth records
+- 189 per-line records
+- 168 valleys
+- figures
+- model hashes
+
+但报告同时说：
+“两组退出码均为 0”
+
+请检查真实日志。
+
+回答：
+
+1. r01 为什么被判 incomplete？
+2. exit code 0 为什么仍可能 scientific-incomplete？
+3. r01 数据是否有任何文件被后续脚本误读？
+4. r02 是否真的是 clean rerun？
+5. 最终报告/图5 是否全部来自 r02？
+
+如果原因无法确定：
+写 “cause undetermined”
+
+不要猜。
+
+========================
+十七、图表一致性审查
+========================
+
+检查 Word 图表稿和源 CSV 是否对应。
+
+重点：
+
+Fig1 finite contrast
+Fig2a baseline field
+Fig2b patterned h16 field
+Fig3 center/edge shared-threshold CD
+Fig4 finite offset sensitivity
+Fig5 Al thickness sensitivity
+Fig6a width tolerance
+Fig6b offset tolerance
+Fig6c Al thickness tolerance
+
+核查：
+
+1. 所有 curve points 是否真实存在于 CSV；
+2. 有没有图中插值但正文未说明；
+3. x/y 轴单位；
+4. legend；
+5. baseline/candidate 是否错位；
+6. field maps 是否真正共用色标；
+7. I_norm 是否使用共同 denominator；
+8. 是否存在不同结构各自 normalize-to-max；
+9. 缺失值是否被画成 0；
+10. 图6横轴是 absolute value 还是 delta。
+
+推荐把所有离散仿真曲线改为：
+marker + connecting line
+
+图注加：
+“Lines are guides to the eye.”
+
+========================
+十八、创新边界：不要把已有思想写成首创
+========================
+
+这里不要求你虚构文献。
+
+如果项目中已有 bibliography/reference notes，
+先检查已有文献。
+
+至少围绕这些已知方向判断正文措辞：
+
+1. 193 nm Al superlens
+2. dielectric/index matching layer
+3. 20 nm half-pitch
+4. depth of focus / image contrast
+5. transfer-function / high-k engineering
+6. metasurface/dielectric-grating assisted plasmon transmission
+7. finite-pattern / isolated-pattern effects
+8. robustness / mask error / position deviation
+
+当前最可能真正新增的不是：
+
+“首次提出 193 nm Al superlens”
+
+也不是：
+
+“首次使用 matching layer”
+
+而可能是：
+
+“在特定 193 nm Al superlens 框架内，
+采用与目标图形共周期的 structured SiO2 upper layer，
+并同时研究 periodic depth、finite-center improvement、
+edge degradation 和 manufacturing sensitivity。”
+
+但这个创新描述只有在以下控制通过后才可靠：
+
+A. optimized homogeneous-layer control
+B. termination control
+C. 至少一个 pitch/pattern generalization test
+
+========================
+十九、建议新增一个 pattern-generalization test
+========================
+
+当前：
+
+mask pitch = 40 nm
+matching structure pitch = 40 nm
+
+两者完全同周期，
+并且 offset 明显影响结果。
+
+因此 structured layer 可能更像：
+pattern-synchronous near-field grating / optical proximity element
+
+而不是普适“matching layer”。
+
+检查是否已有：
+- 其他 mask pitch
+- isolated slit
+- different duty cycle
+- different linewidth
+- mismatched matching-layer pitch
+
+如果没有，
+设计最小测试之一：
+
+方案 A：
+mask pitch 改为 36 / 44 nm
+matching layer 仍固定 40 nm
+
+或
+
+方案 B：
+mask pitch 固定 40 nm
+matching layer 改 36 / 44 nm
+
+或
+
+方案 C：
+同 h16 matching layer
+测试 periodic line array vs isolated/two-slit/nine-line
+
+目的不是找最好结果，
+而是判断：
+“改善是否仅适用于共周期相位/空间频率锁定”。
+
+========================
+二十、不要盲目扩大参数扫描
+========================
+
+当前已经有：
+243 + 649 参数点
+以及容差扫描。
+
+除非发现代码 bug，
+不要优先再扫几百点。
+
+最有信息价值的是：
+
+P0:
+1. termination control
+2. optimized homogeneous/effective-index control
+3. C=0.3 / 1/3 / 0.4 / 0.5 metric recalculation
+
+P1:
+4. strict aligned-mesh convergence
+5. independent domain/TFSF tests
+6. energy closure
+7. H(kx) amplitude + phase
+
+P2:
+8. 7/9 nm homogeneous controls
+9. combined tolerance
+10. pitch/pattern generalization
+
+========================
+二十一、最终输出格式
+========================
+
+生成：
+
+audit_20260926/audit_report.md
+
+结构必须为：
+
+# A. Executive conclusion
+
+给出：
+- 当前主结论是否被原始数据支持
+- 哪些结论只部分支持
+- 哪些不能支持
+- 当前最危险的三个反例
+- 是否存在明显代码/数据错误
+
+不要简单写“论文没问题”。
+
+# B. Evidence provenance
+
+列 S01-S13：
+- 是否存在
+- hash
+- 是否被报告引用
+- 是否一致
+
+# C. Critical findings
+
+按：
+CRITICAL
+MAJOR
+MINOR
+
+每项包括：
+
+- Issue
+- Report location
+- Raw source
+- What was checked
+- Finding
+- Confidence
+- Can be resolved by existing data?
+- Requires LSF/FSP inspection?
+- Requires new simulation?
+- Recommended wording/change
+
+# D. Numerical consistency table
+
+至少复核：
+
+9.67676 -> 13.78565
+ratio
+
+h17-h16 difference
+
+finite:
+0.2782 -> 0.5677
+
+edge:
+21.441 vs 10.007
+
+offset:
+0.56769 -> ~0.53149
+
+Al thickness:
+7/8/9 nm
+
+所有表 1~6 关键数字。
+
+# E. Metric audit
+
+包括：
+- Contrast
+- C0.3 EED
+- C1/3
+- C0.4
+- C0.5
+- optical CD
+- shared-threshold CD
+- local-threshold diagnostic
+- PR absorbed-power-density proxy
+- NaN reason
+
+# F. Model/configuration audit
+
+包括：
+- material
+- TM/TE
+- mesh
+- periodic BC
+- finite TFSF/PML
+- source normalization
+- monitor position
+- geometry alignment
+
+# G. Mechanism audit
+
+回答：
+
+是否支持：
+- SPP participation
+- unique SPP mechanism
+- intrinsic transfer-function enhancement
+- incident spectrum redistribution
+- total-transmission enhancement
+
+每项分别回答：
+SUPPORTED
+PARTIALLY SUPPORTED
+NOT SUPPORTED
+NOT VERIFIABLE
+
+并给证据。
+
+# H. Finite-pattern edge audit
+
+特别分析：
+
+finite edge
+vs
+patterned-layer termination
+
+这是单独一级章节。
+
+# I. Innovation-risk audit
+
+从代码/结构角度判断：
+
+- 是否只是 homogeneous-index matching 的结构化实现？
+- 是否高度依赖 mask-matching periodicity？
+- 哪些结果可能属于参数优化？
+- 哪些最可能是真正新增结构贡献？
+
+不要下“世界首次”结论。
+
+# J. Required simulations before submission
+
+分：
+
+P0 must do
+P1 strongly recommended
+P2 optional/strengthening
+
+每个实验写：
+- scientific question
+- control variable
+- fixed variables
+- exact models needed
+- output metrics
+- expected directory/name
+
+# K. Manuscript wording corrections
+
+生成可直接替换的句子。
+
+例如把：
+
+“曝光深度提高到 13.786 nm”
+
+改成：
+
+“Under the predefined C >= 0.3 optical-contrast criterion,
+the contrast-decay depth increases from 9.677 nm to 13.786 nm.”
+
+不要写 actual developed resist depth。
+
+========================
+二十二、另外生成 consistency_check.csv
+========================
+
+字段：
+
+item
+report_section
+reported_value
+raw_value
+raw_source
+absolute_difference
+relative_difference
+status
+scientific_impact
+notes
+
+status 只能：
+MATCH
+ROUNDING_ONLY
+MISMATCH
+NOT_VERIFIABLE
+
+========================
+二十三、另外生成 proposed_simulations.md
+========================
+
+按优先级给出最小新仿真集合。
+
+优先保证“最少仿真得到最大信息量”。
+
+首批不要超过大约 10~20 个新模型条件，
+除非有强理由。
+
+========================
+二十四、如果发现明显代码 bug
+========================
+
+如果发现：
+
+- wrong polarization
+- wrong coordinate sign
+- source normalization bug
+- stale variable
+- wrong branch
+- per-structure normalization
+- wrong monitor
+- geometry not updated
+- old CSV mixed into new result
+- NaN silently converted
+- interpolation bug
+- mesh override not applied
+
+不要直接覆盖原代码。
+
+先：
+
+1. 记录文件和行号
+2. 解释 bug
+3. 说明影响哪些结果
+4. 提供最小 patch diff
+5. 等待确认后再运行新 simulation
+
+========================
+二十五、你最终必须明确回答这些问题
+========================
+
+1. 13.786 nm 是否能从原始数据与代码定义中复现？
+2. 1.425× 是否算术正确？
+3. h16/h17 是否真的无法数值排序？
+4. C=0.3 EED 是否和 optical CD 的定义存在内在不一致区间？
+5. Q_reference 究竟是 dose 还是 power density？
+6. NaN 是否被正确解释？
+7. finite edge degradation 是否可能由 ±180 nm matching-layer termination 主导？
+8. patterned layer 是否有证据优于 optimized homogeneous layer？
+9. 周期 ±2 nm tolerance 是否能外推到 finite edge？答案预计不能，但必须从模型确认。
+10. 7 nm Al 的 C15>0.3 是否仍不能代表 20 nm linewidth？核实 37.079 nm。
+11. H1 是否真的不是 intrinsic H(kx)？
+12. baseline/candidate field maps 是否真正采用共同 normalization 与色标？
+13. TFSF/domain test 是否只是 joint test？
+14. r01 是否完全从最终科学结果排除？
+15. 当前论文最强、最保守、可证实的主结论应该是什么？
+
+工作方式：
+先审计，不要先修改论文；
+先寻找能推翻结论的证据，再寻找支持结论的证据；
+如果原始文件与报告冲突，以原始证据链为准；
+不要为了得到“好结果”而修改定义。

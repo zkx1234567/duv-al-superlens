@@ -1,0 +1,33 @@
+# control_geometry_id 1=homogeneous, 2=h16 working candidate. Three physical controls each.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf");feval("scripts/00_case_builder.lsf");feval("scripts/02_local_mesh_functions.lsf");
+feval("scripts/06_effective_exposure_depth.lsf");feval("scripts/07_harmonic_transfer.lsf");
+feval("scripts/15_meta_control_budget.lsf");feval("scripts/11_meta_builder.lsf");feval("scripts/15_meta_control_metrics.lsf");feval("scripts/14_meta_fine_helpers.lsf");
+base=duv_p2(duv_case("case_C_realistic_optimized"));base.mesh=base.meta2_mesh_levels_nm(3)*base.nm;base.mesh_refinement="conformal variant 0";
+base.simulation_time=base.meta_time_fs*1e-15;base.auto_shutoff=0;
+base.run_id=base.meta_mechanism_run_id+"_g"+num2str(control_geometry_id);
+base.model_dir=base.project_root+"/models/meta_mechanism/"+base.run_id;base.result_dir=base.project_root+"/results/meta_mechanism/"+base.run_id;
+fill=base.meta_mechanism_geometries(control_geometry_id,1);etch=base.meta_mechanism_geometries(control_geometry_id,2);offset=base.meta_mechanism_geometries(control_geometry_id,3);
+write(base.result_dir+"/progress.txt","REFERENCE","overwrite");load(base.meta_baseline_fsp);reference=meta_measure(base,0,base.result_dir+"/original_Case_C");
+write(base.result_dir+"/metrics.csv","polarization,include_Al,grid_matches_TM_Al,lossless_replacement_slot_residual,"+meta_header(),"overwrite");
+for(ci=1:3){
+ p=base;p.polarization="TM";p.include_Al=1;tag="TM_Al";
+ if(ci==2){p.include_Al=0;tag="TM_noAl";}if(ci==3){p.polarization="TE";tag="TE_Al";}
+ fsp=p.model_dir+"/"+tag+".fsp";prefix=p.result_dir+"/"+tag;write(p.result_dir+"/progress.txt",tag+" RUNNING","overwrite");ready=0;
+ if(fileexists(fsp)){load(fsp);ready=havedata("budget_PR_bottom");}
+ if(ready==0){
+  relative=meta_fine_build(p,fill,etch,offset);
+  write(prefix+"_geometry.txt","fill="+num2str(fill)+"; etch_nm="+num2str(etch)+"; ridge_minus_opening_nm="+num2str(relative/p.nm)+"; polarization="+p.polarization+"; include_Al="+num2str(p.include_Al)+"; noAl replaces the fixed 8nm metal slot by configured lossless SiO2; mesh_nominal_nm="+num2str(p.mesh/p.nm)+"; conformal variant 0; fixed 50fs","overwrite");
+  save(fsp);run;save(fsp);
+ }
+ measured=meta_measure(p,reference.qref,prefix);xx=getdata("PR_field","x");yy=getdata("PR_field","y");gridok=1;
+ if(ci==1){refx=xx;refy=yy;}
+ else {gridok=0;if((length(xx)==length(refx))&(length(yy)==length(refy))){gridok=(max(abs(xx-refx))<=p.grid_tolerance)&(max(abs(yy-refy))<=p.grid_tolerance);}}
+ slot=0;if(p.include_Al==0){slot=measured.budget(15);}
+ write(p.result_dir+"/metrics.csv",p.polarization+","+num2str(p.include_Al)+","+num2str(gridok)+","+num2str(slot)+","+meta_row(p,tag,fill,etch,offset,measured,reference,0));
+ values=[measured.Ctop,measured.EED,measured.Cavg20,measured.Cavg30,measured.CDtop,measured.H1,measured.Hphase,measured.R,measured.T,measured.energy_error,slot,gridok,measured.numeric_valid];
+ write(prefix+"_numeric.txt",num2str(values,"%.16g"),"overwrite");
+ if((gridok==0)|(measured.numeric_valid==0)){write(p.result_dir+"/progress.txt","VALIDATION_FAILED","overwrite");break;}
+}
+write(base.result_dir+"/validation_note.txt","Source amplitude and original Qref shared. NoAl means SiO2 replacement at fixed geometry, not gap collapse. Al absorption is zero for noAl; replacement-slot flux residual is recorded separately and retained in the energy-error diagnostic. TM harmonics use Ex; TE uses Ez. No source-independent transfer function or unique SPP mechanism is claimed.","overwrite");
+write(base.result_dir+"/progress.txt","COMPLETE","overwrite");

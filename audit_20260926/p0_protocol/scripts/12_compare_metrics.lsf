@@ -1,0 +1,7 @@
+format long;
+d=readdata("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/audit_20260926/p0_uniform_n/final_comparison_numeric.txt");
+out="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/audit_20260926/p0_uniform_n/multimetric_comparison.csv";
+write(out,"metric,best_uniform_n,best_uniform_value,patterned_value,patterned_minus_best_uniform,patterned_relative_change","overwrite");
+labels=cell(6);labels{1}="C03_depth_nm";labels{2}="C04_depth_nm";labels{3}="C05_depth_nm";labels{4}="C_avg20";labels{5}="T";labels{6}="C_top";
+for(k=2:7){best=3;for(j=4:size(d,1)){if(d(j,k)>d(best,k)){best=j;}}write(out,labels{k-1}+","+num2str(d(best,1))+","+num2str(d(best,k))+","+num2str(d(2,k))+","+num2str(d(2,k)-d(best,k))+","+num2str(d(2,k)/d(best,k)-1));}
+write("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/audit_20260926/p0_uniform_n/comparison_status.txt","COMPLETE","overwrite");

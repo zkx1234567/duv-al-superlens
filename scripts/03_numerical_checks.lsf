@@ -1,0 +1,34 @@
+# Supplemental Priority 2 runs: conformal comparison, fixed windows and distances.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/00_case_builder.lsf");
+feval("scripts/06_effective_exposure_depth.lsf"); feval("scripts/07_harmonic_transfer.lsf");
+feval("scripts/02_local_mesh_functions.lsf");
+base=duv_p2(duv_case("case_A_literature_simplified")); stage=base.project_root+"/results/"+base.run_id;
+out=stage+"/numerical_checks.csv";
+write(out,"case,tag,mesh_nm,C_target_at_comparison_z,C_target_avg,EED_nm,CD_optical_at_comparison_z_nm,R,T,A_residual,H1_abs,simulation_time_max_fs,auto_shutoff,wall_s,nearest_interior_z_nm,comparison_z_nm,mesh_refinement","overwrite");
+for(ci=1:2) {
+ cn="case_A_literature_simplified"; if(ci==2){cn="case_B_same_geometry_real_material";}
+ for(ti=1:9) {
+  p=duv_p2(duv_case(cn)); p.mesh=0.15*p.nm;
+  if(ti==1){tag="variant0_0p25"; p.mesh=0.25*p.nm; p.mesh_refinement="conformal variant 0";}
+  if(ti==2){tag="variant0_0p15"; p.mesh_refinement="conformal variant 0";}
+  if(ti==3){tag="time_short"; p.simulation_time=p.time_windows_fs(1)*1e-15; p.auto_shutoff=0;}
+  if(ti==4){tag="time_medium"; p.simulation_time=p.time_windows_fs(2)*1e-15; p.auto_shutoff=0;}
+  if(ti==5){tag="time_long"; p.simulation_time=p.time_windows_fs(3)*1e-15; p.auto_shutoff=0;}
+  if(ti==6){tag="PML_distance"; p.pml_buffer=250*p.nm;}
+  if(ti==7){tag="source_distance"; p.source_distance=100*p.nm;}
+  if(ti==8){tag="monitor_distance"; p.flux_monitor_distance=65*p.nm;}
+  if(ti==9){tag="PR_bulk_half"; p.PR_bulk_mesh=0.5*p.nm;}
+  fsp=p.model_dir+"/"+tag+".fsp";
+  ready=0; if(fileexists(fsp)){load(fsp); ready=havedata("PR_field");}
+  wall=0;
+  if(ready==0){duv_p2_build(p); save(fsp); tstart=now; run; wall=(now-tstart)/1000; write(p.result_dir+"/"+tag+"_wall.txt",num2str(wall),"overwrite");}
+  else {wall=readdata(p.result_dir+"/"+tag+"_wall.txt");}
+  m=duv_metrics(p); harm=duv_harmonics(p);
+  duv_p2_row(out,p,tag,m,harm,wall);
+  duv_write_depth(p.result_dir+"/"+tag+"_depth.csv",m);
+  duv_p2_audit(p,tag);
+  write(stage+"/progress_checks.txt",cn+" "+tag+" complete.");
+ }
+}
+write(stage+"/progress_checks.txt","NUMERICAL CHECKS COMPLETE");

@@ -1,0 +1,11 @@
+case_A_literature_simplified mesh_0.5000000000000000 complete.
+case_A_literature_simplified mesh_0.3500000000000000 complete.
+case_A_literature_simplified mesh_0.2500000000000000 complete.
+case_A_literature_simplified mesh_0.2000000000000000 complete.
+case_A_literature_simplified mesh_0.1500000000000000 complete.
+case_B_same_geometry_real_material mesh_0.5000000000000000 complete.
+case_B_same_geometry_real_material mesh_0.3500000000000000 complete.
+case_B_same_geometry_real_material mesh_0.2500000000000000 complete.
+case_B_same_geometry_real_material mesh_0.2000000000000000 complete.
+case_B_same_geometry_real_material mesh_0.1500000000000000 complete.
+MESH SWEEP COMPLETE

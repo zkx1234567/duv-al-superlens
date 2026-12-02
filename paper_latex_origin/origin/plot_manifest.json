@@ -1,0 +1,131 @@
+[
+  {
+    "name": "P01_uniform_depth",
+    "x": "Uniform index n",
+    "y": "Contrast-decay depth (nm)",
+    "labels": [
+      "Uniform C0.3",
+      "Uniform C0.4",
+      "Uniform C0.5",
+      "h16 C0.3",
+      "h16 C0.4",
+      "h16 C0.5"
+    ],
+    "status": "GENERATED_AND_VISUALLY_VERIFIED"
+  },
+  {
+    "name": "P02_transmission",
+    "x": "Uniform index n",
+    "y": "Total transmission",
+    "labels": [
+      "Uniform",
+      "h16",
+      "SiO2 baseline"
+    ],
+    "status": "GENERATED_AND_VISUALLY_VERIFIED"
+  },
+  {
+    "name": "Fig02_finite_contrast",
+    "x": "PR depth (nm)",
+    "y": "Center contrast",
+    "labels": [
+      "SiO2 baseline",
+      "h16"
+    ],
+    "status": "GENERATED_AND_VISUALLY_VERIFIED"
+  },
+  {
+    "name": "Fig04_center_edge_CD",
+    "x": "PR depth (nm)",
+    "y": "Shared-threshold CD (nm)",
+    "labels": [
+      "Center",
+      "Left edge",
+      "Right edge"
+    ],
+    "status": "GENERATED_AND_VISUALLY_VERIFIED"
+  },
+  {
+    "name": "P03_edge_width",
+    "x": "Matching-layer half-span (nm)",
+    "y": "Left edge shared-threshold CD (nm)",
+    "labels": [
+      "Depth 0.5 nm",
+      "Depth 5 nm",
+      "Depth 10 nm"
+    ],
+    "status": "GENERATED_AND_VISUALLY_VERIFIED"
+  },
+  {
+    "name": "P04_edge_peak",
+    "x": "Matching-layer half-span (nm)",
+    "y": "Left edge peak displacement (nm)",
+    "labels": [
+      "Depth 0.5 nm",
+      "Depth 5 nm",
+      "Depth 10 nm",
+      "Mask center"
+    ],
+    "status": "GENERATED_AND_VISUALLY_VERIFIED"
+  },
+  {
+    "name": "Fig07_width_tolerance",
+    "x": "Ridge width error (nm)",
+    "y": "C0.3 contrast-decay depth (nm)",
+    "labels": [
+      "h16"
+    ],
+    "status": "GENERATED_AND_VISUALLY_VERIFIED"
+  },
+  {
+    "name": "Fig07_offset_tolerance",
+    "x": "Offset error (nm)",
+    "y": "C0.3 contrast-decay depth (nm)",
+    "labels": [
+      "h16"
+    ],
+    "status": "GENERATED_AND_VISUALLY_VERIFIED"
+  },
+  {
+    "name": "Fig07_Al_tolerance",
+    "x": "Al thickness error (nm)",
+    "y": "C0.3 contrast-decay depth (nm)",
+    "labels": [
+      "h16"
+    ],
+    "status": "GENERATED_AND_VISUALLY_VERIFIED"
+  },
+  {
+    "name": "Fig05_offset_contrast",
+    "x": "PR depth (nm)",
+    "y": "Center contrast",
+    "labels": [
+      "h16 offset 0",
+      "h16 offset -2 nm",
+      "h16 offset +2 nm"
+    ],
+    "status": "GENERATED_AND_VISUALLY_VERIFIED"
+  },
+  {
+    "name": "Fig06_Al_contrast",
+    "x": "PR depth (nm)",
+    "y": "Center contrast",
+    "labels": [
+      "Al 7 nm",
+      "Al 8 nm",
+      "Al 9 nm"
+    ],
+    "status": "GENERATED_AND_VISUALLY_VERIFIED"
+  },
+  {
+    "name": "Finite_F3_comparison",
+    "x": "PR depth (nm)",
+    "y": "Center contrast",
+    "labels": [
+      "SiO2 baseline",
+      "F3 n=1.675",
+      "h16"
+    ],
+    "status": "GENERATED_AND_VISUALLY_VERIFIED"
+  }
+]

@@ -1,0 +1,95 @@
+diff --git a/outputs/DUV_MetaSuperlens/scripts/00_parameters.lsf b/outputs/DUV_MetaSuperlens/audit_20260926/code_review/proposed_scripts/00_parameters.lsf
+index 1c8470d..e5492ce 100644
+--- a/outputs/DUV_MetaSuperlens/scripts/00_parameters.lsf
++++ b/outputs/DUV_MetaSuperlens/audit_20260926/code_review/proposed_scripts/00_parameters.lsf
+@@ -95,6 +95,7 @@ function duv_parameters() {
+     p.meta_finite_time_run_id="meta_finite9_time100_20260924_r01";
+     p.meta_finite_domain_run_id="meta_finite9_domain1600_20260924_r01";
+     p.meta_finite_nlines=9;
++    p.meta_finite_matching_periods=9; # Independent termination control; odd integer.
+     p.meta_finite_Al_run_id="meta_finite9_Al7_9_20260926_r01";
+     p.meta_finite_Al_retry_run_id="meta_finite9_Al7_9_20260926_r02";
+     p.meta_finite_Al_nm=[7,9];
+diff --git a/outputs/DUV_MetaSuperlens/scripts/11_meta_metrics.lsf b/outputs/DUV_MetaSuperlens/audit_20260926/code_review/proposed_scripts/11_meta_metrics.lsf
+index bed53ca..7d4c4fa 100644
+--- a/outputs/DUV_MetaSuperlens/scripts/11_meta_metrics.lsf
++++ b/outputs/DUV_MetaSuperlens/audit_20260926/code_review/proposed_scripts/11_meta_metrics.lsf
+@@ -26,11 +26,23 @@ function meta_width(xx,vv,threshold,nm) {
+  xr=xx(right-1)+(threshold-vv(right-1))*(xx(right)-xx(right-1))/(vv(right)-vv(right-1));
+  return (xr-xl)/nm;
+ }
++# Preserve valid interpolation; never interpolate the -1 invalid-CD sentinel.
++function meta_valid_cd_sample(zaxis,cdvalues,pos) {
++ if(pos<=zaxis(1)){return cdvalues(1);}
++ if(pos>=zaxis(length(zaxis))){return cdvalues(length(zaxis));}
++ for(ij=2:length(zaxis)){
++  if(pos<=zaxis(ij)){
++   if((cdvalues(ij-1)<0)|(cdvalues(ij)<0)){return -1;}
++   return cdvalues(ij-1)+(cdvalues(ij)-cdvalues(ij-1))*(pos-zaxis(ij-1))/(zaxis(ij)-zaxis(ij-1));
++  }
++ }
++ return -1;
++}
+ function meta_measure(p,qreference,prefix) {
+  mm=duv_metrics(p); hh=duv_harmonics(p); bb=duv_budget_vector(p);
+  out=struct; out.Ctop=duv_sample(mm.z,mm.C,0.5); out.EED=mm.EED;
+  out.Cavg20=meta_average(mm.z,mm.C,20); out.Cavg30=meta_average(mm.z,mm.C,30); out.Cavg=mm.C_avg;
+- out.CDtop=duv_sample(mm.z,mm.CD,0.5); out.R=bb(1); out.T=bb(2);
++ out.CDtop=meta_valid_cd_sample(mm.z,mm.CD,0.5); out.R=bb(1); out.T=bb(2);
+  out.H1=abs(hh.H(hh.first)); out.Hphase=angle(hh.H(hh.first)); out.budget=bb;
+  frequency=c/p.lambda0; indexfit=getfdtdindex("DUV_PR",frequency,frequency,frequency);
+  qfactor=0.5*2*pi*frequency*eps0*imag(indexfit^2)*p.incident_amplitude^2;
+diff --git a/outputs/DUV_MetaSuperlens/scripts/15_meta_control_metrics.lsf b/outputs/DUV_MetaSuperlens/audit_20260926/code_review/proposed_scripts/15_meta_control_metrics.lsf
+index 072095f..438b82c 100644
+--- a/outputs/DUV_MetaSuperlens/scripts/15_meta_control_metrics.lsf
++++ b/outputs/DUV_MetaSuperlens/audit_20260926/code_review/proposed_scripts/15_meta_control_metrics.lsf
+@@ -26,11 +26,23 @@ function meta_width(xx,vv,threshold,nm) {
+  xr=xx(right-1)+(threshold-vv(right-1))*(xx(right)-xx(right-1))/(vv(right)-vv(right-1));
+  return (xr-xl)/nm;
+ }
++# Preserve valid interpolation; never interpolate the -1 invalid-CD sentinel.
++function meta_valid_cd_sample(zaxis,cdvalues,pos) {
++ if(pos<=zaxis(1)){return cdvalues(1);}
++ if(pos>=zaxis(length(zaxis))){return cdvalues(length(zaxis));}
++ for(ij=2:length(zaxis)){
++  if(pos<=zaxis(ij)){
++   if((cdvalues(ij-1)<0)|(cdvalues(ij)<0)){return -1;}
++   return cdvalues(ij-1)+(cdvalues(ij)-cdvalues(ij-1))*(pos-zaxis(ij-1))/(zaxis(ij)-zaxis(ij-1));
++  }
++ }
++ return -1;
++}
+ function meta_measure(p,qreference,prefix) {
+  mm=duv_metrics(p); hh=duv_harmonics(p); bb=duv_budget_vector(p);
+  out=struct; out.Ctop=duv_sample(mm.z,mm.C,0.5); out.EED=mm.EED;
+  out.Cavg20=meta_average(mm.z,mm.C,20); out.Cavg30=meta_average(mm.z,mm.C,30); out.Cavg=mm.C_avg;
+- out.CDtop=duv_sample(mm.z,mm.CD,0.5); out.R=bb(1); out.T=bb(2);
++ out.CDtop=meta_valid_cd_sample(mm.z,mm.CD,0.5); out.R=bb(1); out.T=bb(2);
+  out.H1=abs(hh.H(hh.first)); out.Hphase=angle(hh.H(hh.first)); out.budget=bb;
+  frequency=c/p.lambda0; indexfit=getfdtdindex("DUV_PR",frequency,frequency,frequency);
+  qfactor=0.5*2*pi*frequency*eps0*imag(indexfit^2)*p.incident_amplitude^2;
+diff --git a/outputs/DUV_MetaSuperlens/scripts/18_meta_finite_run.lsf b/outputs/DUV_MetaSuperlens/audit_20260926/code_review/proposed_scripts/18_meta_finite_run.lsf
+index 08e6784..2208c58 100644
+--- a/outputs/DUV_MetaSuperlens/scripts/18_meta_finite_run.lsf
++++ b/outputs/DUV_MetaSuperlens/audit_20260926/code_review/proposed_scripts/18_meta_finite_run.lsf
+@@ -8,7 +8,7 @@ fsp=models+"/"+tag+".fsp";ready=0;statusfile=stage+"/"+tag+"_progress.txt";
+ if(fileexists(fsp)){load(fsp);ready=havedata("PR_field");}
+ if(ready==0){
+  load(p.project_root+"/models/"+p.finite_meshcheck_run_id+"/9_line_mesh0p10.fsp");switchtolayout;
+- halfpattern=p.meta_finite_nlines*p.pitch/2;bottom=getnamed("spacer_1","y min");top=getnamed("spacer_1","y max");xmin=getnamed("spacer_1","x min");xmax=getnamed("spacer_1","x max");
++ halfpattern=p.meta_finite_matching_periods*p.pitch/2;bottom=getnamed("spacer_1","y min");top=getnamed("spacer_1","y max");xmin=getnamed("spacer_1","x min");xmax=getnamed("spacer_1","x max");
+  p.mesh=p.finite_check_mesh_nm*p.nm;
+  # Same new matching-layer mesh box in both models. Original mesh, source and monitors retained.
+  duv_local_mesh("meta_finite_matching_mesh",-halfpattern-p.local_padding,halfpattern+p.local_padding,bottom-p.local_padding,top+p.local_padding,p.mesh,p.mesh);
+@@ -18,9 +18,9 @@ if(ready==0){
+   duv_rect("outer_SiO2_right",halfpattern,xmax,bottom,top,"DUV_spacer");
+   residual=(top-bottom)-p.meta_finite_etch_nm*p.nm;
+   duv_rect("finite_meta_residual",-halfpattern,halfpattern,bottom,bottom+residual,"DUV_spacer");
+-  for(ri=1:p.meta_finite_nlines){xc=(ri-(p.meta_finite_nlines+1)/2)*p.pitch;halfwidth=p.meta_finite_fill*p.pitch/2;duv_rect("finite_meta_ridge_"+num2str(ri),xc-halfwidth,xc+halfwidth,bottom+residual,top,"DUV_spacer");}
++  for(ri=1:p.meta_finite_matching_periods){xc=(ri-(p.meta_finite_matching_periods+1)/2)*p.pitch;halfwidth=p.meta_finite_fill*p.pitch/2;duv_rect("finite_meta_ridge_"+num2str(ri),xc-halfwidth,xc+halfwidth,bottom+residual,top,"DUV_spacer");}
+  }
+- write(stage+"/"+tag+"_geometry_note.txt","Finite relief spans x +/-"+num2str(halfpattern/p.nm)+" nm; outside remains homogeneous SiO2, including both TFSF sidewalls. Nine ridges centered on the existing aperture centers. Al/PR, mask, TFSF source, boundaries and monitors inherited unchanged. Both cases add identical matching-layer mesh at "+num2str(p.mesh/p.nm)+" nm. Source amplitude="+num2str(getnamed("finite_TFSF","amplitude"))+"; TFSF x span nm="+num2str(getnamed("finite_TFSF","x span")/p.nm),"overwrite");
++ write(stage+"/"+tag+"_geometry_note.txt","Finite relief spans x +/-"+num2str(halfpattern/p.nm)+" nm; outside remains homogeneous SiO2, including both TFSF sidewalls. Independent matching-period count; original nine-aperture mask retained. Al/PR, mask, TFSF source, boundaries and monitors inherited unchanged. Both cases add identical matching-layer mesh at "+num2str(p.mesh/p.nm)+" nm. Source amplitude="+num2str(getnamed("finite_TFSF","amplitude"))+"; TFSF x span nm="+num2str(getnamed("finite_TFSF","x span")/p.nm),"overwrite");
+  save(fsp);write(statusfile,"SOLVER_RUNNING","overwrite");run;save(fsp);
+ }
+ write(statusfile,"COMPLETE","overwrite");

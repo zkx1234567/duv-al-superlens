@@ -1,0 +1,283 @@
+# Common LSF configuration and functions. Run from the project root.
+# Physical z (depth) is solver y. Solver x-y is the 2D FDTD plane.
+nm = 1e-9;
+um = 1e-6;
+format long;
+
+function duv_parameters() {
+    p = struct;
+    # Switch this one line. Each profile has its own models/ and results/ folder.
+    material_profile = "realistic_baseline";
+    p.material_profile = material_profile;
+    p.nm = 1e-9;
+    p.um = 1e-6;
+    p.lambda0 = 193*p.nm;
+    p.pitch = 80*p.nm;
+    p.cd = 40*p.nm;
+    p.t_mask = 40*p.nm;
+    p.t_Al = 30*p.nm;
+    p.t_spacer1 = 20*p.nm;
+    p.t_spacer2 = 20*p.nm;
+    p.t_PR = 60*p.nm;
+    p.include_Al = 1;
+    p.mesh = 0.25*p.nm;
+    # The local FDTD solver defaults to a 0.25 nm absolute mesh floor.
+    p.solver_mesh_floor = 0.25*p.nm;
+    p.contrast_threshold = 0.3;
+    p.cd_threshold_fraction = 0.5;
+    p.input_spectrum_floor = 1e-3;
+    p.polarization = "TM";
+    if (material_profile == "literature_reproduction") {
+        # Shi et al. 193 nm Al dielectric function -4.43+0.42i.
+        # This is a reduced stack: the paper's separate MgO matching layer is absent.
+        p.n_Al = 0.09966; p.k_Al = 2.1071;
+        p.n_SiO2 = 1.55; p.k_SiO2 = 0;
+        p.n_PR = 1.70; p.k_PR = 0;
+        p.n_Cr = 0; p.k_Cr = 0; # Unused: literature mask is Al.
+        p.n_spacer = p.n_PR; p.k_spacer = p.k_PR;
+        p.mask_material = "DUV_Al";
+        p.pitch = 40*p.nm; p.cd = 20*p.nm;
+        p.t_Al = 13*p.nm;
+        p.t_spacer1 = 20*p.nm; p.t_spacer2 = 8*p.nm;
+    } else {
+        if (material_profile == "realistic_baseline") {
+            p.n_Al = 0.115; p.k_Al = 2.24;
+            p.n_Cr = 0.842; p.k_Cr = 1.647;
+            p.n_SiO2 = 1.5607; p.k_SiO2 = 0;
+            # AZ AX2110P ArF photoresist at 193 nm.
+            p.n_PR = 1.70; p.k_PR = 0.03;
+            p.n_spacer = p.n_SiO2; p.k_spacer = p.k_SiO2;
+            p.mask_material = "DUV_Cr";
+        } else {
+            ?"STOP: unknown material_profile";
+            return p;
+        }
+    }
+    # save() changes the GUI working directory; retain absolute output paths.
+    p.project_root = pwd;
+    p.model_dir = p.project_root+"/models/"+material_profile;
+    p.result_dir = p.project_root+"/results/"+material_profile;
+    # Reserved for the second-stage merit function; no meta model is built here.
+    p.w_contrast = 1;
+    p.w_dof = 1;
+    p.w_sidelobe = 0.5;
+    p.w_flatness = 0.5;
+    return p;
+}
+
+function duv_check(p) {
+    if ((p.material_profile!="literature_reproduction") & (p.material_profile!="realistic_baseline")) {
+        ?"STOP: unknown material_profile";
+        return 0;
+    }
+    if ((p.n_Al<=0) | (p.k_Al<0) | (p.n_SiO2<=0) | (p.k_SiO2<0) | (p.n_PR<=0) | (p.k_PR<0) | (p.n_spacer<=0) | (p.k_spacer<0)) {
+        ?"STOP: invalid 193 nm optical constants";
+        return 0;
+    }
+    if ((p.mask_material=="DUV_Cr") & ((p.n_Cr<=0) | (p.k_Cr<0))) { ?"STOP: invalid Cr optical constants"; return 0; }
+    if ((p.lambda0<=0) | (p.pitch<=0) | (p.cd<=0) | (p.cd>=p.pitch) | (p.t_Al<=0) | (p.t_PR<=0) | (p.t_spacer1<0) | (p.t_spacer2<0) | (p.mesh<=0)) {
+        ?"STOP: invalid geometry or mesh";
+        return 0;
+    }
+    if ((p.polarization!="TM") & (p.polarization!="TE")) {
+        ?"STOP: polarization must be TM or TE";
+        return 0;
+    }
+    if ((p.include_Al!=0) & (p.include_Al!=1)) { ?"STOP: include_Al must be 0 or 1"; return 0; }
+    if ((p.contrast_threshold<0) | (p.contrast_threshold>1) | (p.cd_threshold_fraction<=0) | (p.cd_threshold_fraction>=1)) {
+        ?"STOP: invalid analysis threshold";
+        return 0;
+    }
+    return 1;
+}
+
+function duv_set_nk(name,n,k) {
+    if (materialexists(name)==0) {
+        m=addmaterial("(n,k) Material");
+        setmaterial(m,"name",name);
+    }
+    setmaterial(name,"Refractive Index",n);
+    setmaterial(name,"Imaginary Refractive Index",k);
+}
+
+function duv_rect(name,xmin,xmax,ymin,ymax,mat) {
+    addrect;
+    set("name",name);
+    set("x min",xmin); set("x max",xmax);
+    set("y min",ymin); set("y max",ymax);
+    set("material",mat);
+}
+
+function duv_line(name,ypos,pitch) {
+    adddftmonitor;
+    set("name",name);
+    set("monitor type","linear x");
+    set("x",0); set("x span",pitch);
+    set("y",ypos);
+    set("override global monitor settings",1);
+    set("frequency points",1);
+}
+
+function duv_build(p) {
+    switchtolayout;
+    deleteall;
+    duv_set_nk("DUV_Al",p.n_Al,p.k_Al);
+    if (p.mask_material=="DUV_Cr") {duv_set_nk("DUV_Cr",p.n_Cr,p.k_Cr);}
+    duv_set_nk("DUV_SiO2",p.n_SiO2,p.k_SiO2);
+    duv_set_nk("DUV_PR",p.n_PR,p.k_PR);
+    duv_set_nk("DUV_spacer",p.n_spacer,p.k_spacer);
+    materials_file=p.result_dir+"/materials_used.csv";
+    write(materials_file,"material,lambda_nm,n,k","overwrite");
+    write(materials_file,"Al,"+num2str(p.lambda0/p.nm)+","+num2str(p.n_Al)+","+num2str(p.k_Al));
+    if (p.mask_material=="DUV_Cr") {write(materials_file,"Cr,"+num2str(p.lambda0/p.nm)+","+num2str(p.n_Cr)+","+num2str(p.k_Cr));}
+    write(materials_file,"SiO2,"+num2str(p.lambda0/p.nm)+","+num2str(p.n_SiO2)+","+num2str(p.k_SiO2));
+    write(materials_file,"spacer,"+num2str(p.lambda0/p.nm)+","+num2str(p.n_spacer)+","+num2str(p.k_spacer));
+    write(materials_file,"PR,"+num2str(p.lambda0/p.nm)+","+num2str(p.n_PR)+","+num2str(p.k_PR));
+    half=p.pitch/2;
+    y_Al_bot=p.t_spacer2;
+    y_Al_top=y_Al_bot+p.t_Al;
+    y_mask_bot=y_Al_top+p.t_spacer1;
+    y_mask_top=y_mask_bot+p.t_mask;
+    y_top=y_mask_top+170*p.nm;
+    y_bottom=-p.t_PR-170*p.nm;
+
+    addfdtd;
+    set("dimension","2D");
+    if (p.mesh<p.solver_mesh_floor) { set("min mesh step",p.mesh/2); }
+    set("x",0); set("x span",p.pitch);
+    set("y min",y_bottom); set("y max",y_top);
+    set("x min bc","Periodic"); set("x max bc","Periodic");
+    set("y min bc","PML"); set("y max bc","PML");
+    set("mesh accuracy",2);
+    set("simulation time",1000e-15);
+    set("auto shutoff min",1e-6);
+
+    duv_rect("substrate",-half,half,y_bottom,-p.t_PR,"DUV_SiO2");
+    duv_rect("photoresist",-half,half,-p.t_PR,0,"DUV_PR");
+    if (p.t_spacer2>0) { duv_rect("spacer_2",-half,half,0,y_Al_bot,"DUV_spacer"); }
+    if (p.include_Al==1) {
+        duv_rect("Al_superlens",-half,half,y_Al_bot,y_Al_top,"DUV_Al");
+    } else {
+        duv_rect("no_lens_fill",-half,half,y_Al_bot,y_Al_top,"DUV_spacer");
+    }
+    if (p.t_spacer1>0) { duv_rect("spacer_1",-half,half,y_Al_top,y_mask_bot,"DUV_spacer"); }
+    # Two bars leave a centered aperture of width CD in one periodic cell.
+    duv_rect("mask_left",-half,-p.cd/2,y_mask_bot,y_mask_top,p.mask_material);
+    duv_rect("mask_right",p.cd/2,half,y_mask_bot,y_mask_top,p.mask_material);
+
+    addplane;
+    set("name","DUV_plane_wave");
+    set("injection axis","y"); set("direction","backward");
+    set("x",0); set("x span",p.pitch);
+    set("y",y_mask_top+75*p.nm);
+    set("wavelength start",p.lambda0); set("wavelength stop",p.lambda0);
+    if (p.polarization=="TM") { set("polarization angle",0); }
+    if (p.polarization=="TE") { set("polarization angle",90); }
+
+    # Fine mesh through mask, Al, spacers and PR. Coarser PML buffers remain.
+    addmesh; set("name","active_mesh");
+    set("x",0); set("x span",p.pitch);
+    set("y min",-p.t_PR-2*p.nm); set("y max",y_mask_top+2*p.nm);
+    set("override x mesh",1); set("dx",p.mesh);
+    set("override y mesh",1); set("dy",p.mesh);
+
+    duv_line("E_before_Al",y_Al_top+0.5*p.mesh,p.pitch);
+    duv_line("E_after_Al",y_Al_bot-0.5*p.mesh,p.pitch);
+    duv_line("PR_top",-0.5*p.mesh,p.pitch);
+    duv_line("R_monitor",y_mask_top+45*p.nm,p.pitch);
+    duv_line("T_monitor",-p.t_PR-45*p.nm,p.pitch);
+    adddftmonitor;
+    set("name","PR_field"); set("monitor type","2D Z-normal");
+    set("x",0); set("x span",p.pitch);
+    set("y min",-p.t_PR+0.5*p.mesh);
+    set("y max",-0.5*p.mesh);
+    set("override global monitor settings",1); set("frequency points",1);
+    adddftmonitor;
+    set("name","Al_nearfield"); set("monitor type","2D Z-normal");
+    set("x",0); set("x span",p.pitch);
+    set("y min",y_Al_bot-10*p.nm);
+    set("y max",y_Al_top+10*p.nm);
+    set("override global monitor settings",1); set("frequency points",1);
+}
+
+function duv_metrics(p) {
+    x=pinch(getdata("PR_field","x"));
+    y=pinch(getdata("PR_field","y"));
+    E2=pinch(getelectric("PR_field"));
+    nx=length(x); ny=length(y);
+    if ((nx<8) | (ny<3)) { ?"STOP: PR field sampling is insufficient"; return struct; }
+    depth=matrix(ny); C=matrix(ny); CD=matrix(ny);
+    peak=matrix(ny); side=matrix(ny);
+    ic=find(x,0);
+    for (j=1:ny) {
+        depth(j)=-y(j)/p.nm;
+        bright=0; dark=1e99; largest_side=-1;
+        for (i=1:nx) {
+            v=E2(i,j);
+            if (abs(x(i))<=p.cd/4) { if (v>bright) {bright=v;} }
+            if (abs(x(i))>=p.pitch/2-p.cd/4) { if (v<dark) {dark=v;} }
+        }
+        # A sidelobe is an interior local maximum outside the nominal aperture.
+        # A periodic unit cell may contain no such maximum: report -1 then.
+        for (i=2:nx-1) {
+            if ((abs(x(i))>=p.cd/2+p.mesh) & (E2(i,j)>E2(i-1,j)) & (E2(i,j)>=E2(i+1,j))) {
+                if (E2(i,j)>largest_side) {largest_side=E2(i,j);}
+            }
+        }
+        if (dark==1e99) {dark=0;}
+        peak(j)=bright;
+        if (bright+dark>0) { C(j)=(bright-dark)/(bright+dark); }
+        side(j)=-1;
+        if ((bright>0) & (largest_side>=0)) {side(j)=largest_side/bright;}
+        threshold=dark+p.cd_threshold_fraction*(bright-dark);
+        left=ic; right=ic;
+        for (0; (left>1) & (E2(left,j)>=threshold); 0) {left=left-1;}
+        for (0; (right<nx) & (E2(right,j)>=threshold); 0) {right=right+1;}
+        if ((C(j)>=p.contrast_threshold) & (E2(ic,j)>=threshold) & (left>1) & (right<nx) & (E2(left+1,j)!=E2(left,j)) & (E2(right,j)!=E2(right-1,j))) {
+            xl=x(left)+(threshold-E2(left,j))*(x(left+1)-x(left))/(E2(left+1,j)-E2(left,j));
+            xr=x(right-1)+(threshold-E2(right-1,j))*(x(right)-x(right-1))/(E2(right,j)-E2(right-1,j));
+            if (xr>xl) {CD(j)=(xr-xl)/p.nm;} else {CD(j)=-1;}
+        } else {CD(j)=-1;}
+    }
+    # y is ascending bottom-to-top; reverse for top-connected depth.
+    dof=0; first=-1; last=-1;
+    active=1;
+    for (j=ny:-1:1) {
+        if ((C(j)>=p.contrast_threshold) & (active==1)) {
+            if (first<0) {first=depth(j);}
+            last=depth(j);
+        } else {active=0;}
+    }
+    if (first>=0) {dof=last-first;}
+    out=struct;
+    out.depth_nm=depth; out.contrast=C; out.cd_nm=CD;
+    out.peak=peak; out.sidelobe=side; out.dof_nm=dof;
+    out.contrast_top=C(ny); out.cd_top_nm=CD(ny);
+    out.sidelobe_top=side(ny);
+    # The upward monitor records net (+y) flux: reflected minus incident.
+    # The source injects -y unit-normalized power, hence R=1+net flux.
+    out.R=1+transmission("R_monitor");
+    out.T=-transmission("T_monitor");
+    out.A=1-out.R-out.T;
+    return out;
+}
+
+function duv_write_depth(filename,m) {
+    write(filename,"z_nm,contrast,CD_nm,peak_intensity,sidelobe_ratio","overwrite");
+    for (j=length(m.depth_nm):-1:1) {
+        row=num2str(m.depth_nm(j))+","+num2str(m.contrast(j))+","+num2str(m.cd_nm(j))+","+num2str(m.peak(j))+","+num2str(m.sidelobe(j));
+        write(filename,row);
+    }
+}
+
+function duv_log(label,p,m) {
+    ?"Simulation completed";
+    ?"Structure = "+label;
+    ?"Wavelength = "+num2str(p.lambda0/p.nm)+" nm";
+    ?"Mesh = "+num2str(p.mesh/p.nm)+" nm";
+    ?"Contrast = "+num2str(m.contrast_top);
+    ?"DOF = "+num2str(m.dof_nm)+" nm";
+    ?"Minimum CD = undetermined by one pitch (run 05_resolution_test.lsf)";
+    ?"Optical threshold CD at PR top = "+num2str(m.cd_top_nm)+" nm";
+    ?"Sidelobe = "+num2str(m.sidelobe_top);
+}

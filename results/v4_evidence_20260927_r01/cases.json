@@ -1,0 +1,38 @@
+[
+  {
+    "tag": "F3_m12",
+    "source": "F3",
+    "denominator": 12,
+    "time_fs": 50
+  },
+  {
+    "tag": "F3_m16",
+    "source": "F3",
+    "denominator": 16,
+    "time_fs": 50
+  },
+  {
+    "tag": "F3_t100",
+    "source": "F3",
+    "denominator": 14,
+    "time_fs": 100
+  },
+  {
+    "tag": "F2_m16",
+    "source": "F2",
+    "denominator": 16,
+    "time_fs": 50
+  },
+  {
+    "tag": "U6_m16",
+    "source": "U6",
+    "denominator": 16,
+    "time_fs": 50
+  },
+  {
+    "tag": "finite_F3",
+    "source": "finite",
+    "denominator": 14,
+    "time_fs": 50
+  }
+]

@@ -1,0 +1,11 @@
+FINALIZED: 2026-09-20
+run_id: priority6_case_C_20260920_r01
+scope: Case C controls, time convergence, A/B/C causality, and local Al x lower-spacer interaction
+science models: 15 solved FSP with 15 successful engine logs
+candidate: Al=8 nm, upper spacer=17 nm, lower spacer=0 nm
+final mesh/time: 0.10 nm / 50 fs; C_target_0p5nm=0.8766029286; EED=9.730000174 nm
+time convergence: 25->50 fs and 50->100 fs pass
+controls: TE and no-Al both have EED=0
+joint scan: 8 nm Al / 0 nm lower spacer remains best within tested domain
+limitation: full-depth CD and full FOM remain invalid
+next: Priority 7 H(kx)

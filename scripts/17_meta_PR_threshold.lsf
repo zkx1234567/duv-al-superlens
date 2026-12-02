@@ -1,0 +1,60 @@
+# Read-only postprocessing of solved finest-grid FSPs. No new solver or dose normalization.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf");feval("scripts/06_effective_exposure_depth.lsf");
+feval("scripts/07_harmonic_transfer.lsf");feval("scripts/08_absorption_helpers.lsf");feval("scripts/11_meta_metrics.lsf");
+function threshold_fraction(xx,vv,th){
+ accum=0;
+ for(jj=1:length(xx)-1){
+  fraction=0;
+  if((vv(jj)>=th)&(vv(jj+1)>=th)){fraction=1;}
+  else {if((vv(jj)>=th)!=(vv(jj+1)>=th)){fraction=(max([vv(jj),vv(jj+1)])-th)/abs(vv(jj+1)-vv(jj));}}
+  accum=accum+fraction*(xx(jj+1)-xx(jj));
+ }
+ return accum/(xx(length(xx))-xx(1));
+}
+p=duv_case("case_C_realistic_optimized");stage=p.project_root+"/results/meta_PR/"+p.meta_PR_validation_run_id;
+write(stage+"/progress.txt","READING_REFERENCE","overwrite");
+load(p.meta_baseline_fsp); reference=meta_measure(p,0,stage+"/original_Qreference");qreference=reference.qref;
+write(stage+"/summary.csv","geometry_id,threshold,EED_contrast_nm,CD_resist_0p5_nm,last_contiguous_valid_sample_nm,first_invalid_sample_nm,valid_line_at_0p5,energy_error,Q_reference","overwrite");
+write(stage+"/probes.csv","geometry_id,threshold,depth_nm,C_target,CD_optical_nm,CD_resist_nm,I_bright,I_dark,Qabs_bright,Qabs_dark,exposed_fraction","overwrite");
+results=matrix(3,length(p.meta_PR_thresholds),3);
+report=stage+"/PR_threshold_report.md";
+write(report,"# Common-reference exposure-threshold validation"+endl+endl+"Existing finest-grid FSPs only; all processing in Lumerical LSF. Geometry 1 = homogeneous; 3 = fill 0.65 / h16 / offset0; 2 = fill 0.65 / h17 / offset0. Original Case C Q_reference is shared across all cases and thresholds: "+num2str(qreference)+" W/m^3. The nominal finest mesh is 0.075 nm, locked to 1/14 nm. Source amplitude and materials unchanged."+endl+endl+"Contrast EED retains the original contiguous C>=0.3 definition and is independent of dose threshold. A separate optical threshold-line diagnostic records the last contiguous sampled depth with a bounded central line and the next sampled depth where that line is undefined. It is a sampling bracket, not a new EED definition or a chemical development depth. NaN means no bounded line, including no exposure or a merged/full-period exposure."+endl+endl+"|Geometry|Threshold|Contrast EED nm|CD at 0.5 nm|Last valid sample nm|Next invalid sample nm|"+endl+"|---|---:|---:|---:|---:|---:|","overwrite");
+for(gi=1:length(p.meta_PR_validation_geometry_ids)){
+ gid=p.meta_PR_validation_geometry_ids(gi);label="g"+num2str(gid);write(stage+"/progress.txt",label+" POSTPROCESSING","overwrite");
+ fsp=p.project_root+"/models/meta_stage2/"+p.meta_final_mesh_run_id+"_m3/"+label+".fsp";
+ load(fsp);met=duv_metrics(p);budget=duv_budget_vector(p);
+ frequency=c/p.lambda0;nf=getfdtdindex("DUV_PR",frequency,frequency,frequency);qfactor=0.5*2*pi*frequency*eps0*imag(nf^2)*p.incident_amplitude^2;
+ write(stage+"/"+label+"_Qabs.csv","x_nm,depth_nm,I_normalized,Qabs_W_m3,Qabs_over_reference","overwrite");
+ for(jz=1:length(met.z)){for(jx=1:length(met.x)){qv=met.I(jx,jz)*qfactor;write(stage+"/"+label+"_Qabs.csv",num2str(met.x(jx)/p.nm)+","+num2str(met.z(jz))+","+num2str(met.I(jx,jz))+","+num2str(qv)+","+num2str(qv/qreference));}}
+ for(ti=1:length(p.meta_PR_thresholds)){
+  th=p.meta_PR_thresholds(ti);topdose=meta_slice(met.I,met.z,p.PR_top_depth_nm)*qfactor/qreference;
+  topcd=meta_width(met.x,topdose,th,p.nm);lastvalid=-1;nextinvalid=-1;active=topcd>=0;
+  if(active){lastvalid=p.PR_top_depth_nm;} else {nextinvalid=p.PR_top_depth_nm;}
+  depthfile=stage+"/"+label+"_t"+num2str(ti)+"_depth.csv";write(depthfile,"depth_nm,CD_resist_nm,central_line_valid,exposed_fraction","overwrite");
+  write(depthfile,num2str(p.PR_top_depth_nm)+","+duv_value(topcd,topcd>=0)+","+num2str(topcd>=0)+","+num2str(threshold_fraction(met.x,topdose,th)));
+  for(jz=1:length(met.z)){
+   if((met.z(jz)>p.PR_top_depth_nm)&(met.z(jz)<=p.PR_bottom_depth_nm+1e-9)){
+    dose=pinch(met.I(1:length(met.x),jz))*qfactor/qreference; linewidth=meta_width(met.x,dose,th,p.nm);
+    if(active){if(linewidth>=0){lastvalid=met.z(jz);}else{nextinvalid=met.z(jz);active=0;}}
+    write(depthfile,num2str(met.z(jz))+","+duv_value(linewidth,linewidth>=0)+","+num2str(linewidth>=0)+","+num2str(threshold_fraction(met.x,dose,th)));
+   }
+  }
+  results(gi,ti,1)=lastvalid;results(gi,ti,2)=nextinvalid;results(gi,ti,3)=topcd;
+  write(stage+"/summary.csv",num2str(gid)+","+num2str(th)+","+num2str(met.EED)+","+duv_value(topcd,topcd>=0)+","+duv_value(lastvalid,lastvalid>=0)+","+duv_value(nextinvalid,nextinvalid>=0)+","+num2str(topcd>=0)+","+num2str(abs(budget(7)))+","+num2str(qreference));
+  write(report,"|"+num2str(gid)+"|"+num2str(th)+"|"+num2str(met.EED)+"|"+duv_value(topcd,topcd>=0)+"|"+duv_value(lastvalid,lastvalid>=0)+"|"+duv_value(nextinvalid,nextinvalid>=0)+"|");
+  for(jd=1:length(p.meta_probe_depths_nm)){
+   depth=p.meta_probe_depths_nm(jd);intensity=meta_slice(met.I,met.z,depth);dose=intensity*qfactor/qreference;
+   opticalcd=meta_width(met.x,intensity,p.cd_threshold_fraction*max(intensity),p.nm);resistcd=meta_width(met.x,dose,th,p.nm);
+   ib=duv_sample(met.x,intensity,0);idark=(duv_sample(met.x,intensity,-p.pitch/2)+duv_sample(met.x,intensity,p.pitch/2))/2;
+   write(stage+"/probes.csv",num2str(gid)+","+num2str(th)+","+num2str(depth)+","+num2str(duv_sample(met.z,met.C,depth))+","+duv_value(opticalcd,opticalcd>=0)+","+duv_value(resistcd,resistcd>=0)+","+num2str(ib)+","+num2str(idark)+","+num2str(qfactor*ib)+","+num2str(qfactor*idark)+","+num2str(threshold_fraction(met.x,dose,th)));
+  }
+ }
+}
+write(report,endl+"## Threshold robustness"+endl+"A sampled extension is called resolved here only when the candidate's last valid sample is at or beyond the baseline's first invalid sample, with valid starting lines in both. Overlapping brackets are inconclusive; this does not assert a continuous-depth or chemical-process improvement.");
+for(gi=2:3){
+ resolved=0;for(ti=1:length(p.meta_PR_thresholds)){if((results(1,ti,3)>=0)&(results(gi,ti,3)>=0)&(results(1,ti,2)>=0)&(results(gi,ti,1)>=results(1,ti,2))){resolved=resolved+1;}}
+ write(report,"Geometry "+num2str(p.meta_PR_validation_geometry_ids(gi))+": resolved sampled extension at "+num2str(resolved)+" of "+num2str(length(p.meta_PR_thresholds))+" thresholds.");
+}
+write(report,endl+"Full Qabs maps and normalized dose maps are exported as CSV, with the same normalization. Exposed fraction is the portion of the periodic x interval above threshold, using linear crossings; it is not central CD when exposure merges or splits. The two candidate depths remain near-tied in contrast EED. Mechanism, no-Al/TE controls and finite-pattern validation remain separate tasks.");
+write(stage+"/progress.txt","COMPLETE","overwrite");

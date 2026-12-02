@@ -1,0 +1,203 @@
+# Baseline v2. Only this file defines material constants and run settings.
+# Geometry and material selection are independent. Physical depth z=-solver y.
+format long;
+function duv_material_profile(p,profile) {
+    p.material_profile=profile;
+    if (profile=="literature_simplified") {
+        p.n_Al=0.09966; p.k_Al=2.1071;
+        p.n_SiO2=1.55; p.k_SiO2=0;
+        p.n_PR=1.70; p.k_PR=0;
+        p.n_Cr=0; p.k_Cr=0;
+        p.n_spacer=p.n_PR; p.k_spacer=p.k_PR;
+        p.mask_material="DUV_Al";
+        p.PR_name="literature_lossless_resist";
+    } else {
+        if (profile=="realistic_baseline") {
+            p.n_Al=0.115; p.k_Al=2.24;
+            p.n_Cr=0.842; p.k_Cr=1.647;
+            p.n_SiO2=1.5607; p.k_SiO2=0;
+            p.n_PR=1.70; p.k_PR=0.03;
+            p.n_spacer=p.n_SiO2; p.k_spacer=p.k_SiO2;
+            p.mask_material="DUV_Cr";
+            p.PR_name="AZ_AX2110P";
+        } else {error("Unknown material profile; no fallback is permitted.");}
+    }
+    return p;
+}
+function duv_parameters() {
+    p=struct;
+    material_profile="realistic_baseline";
+    p.nm=1e-9;
+    p.project_root="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens";
+    p.run_id="priority1_20260918_r01";
+    p.lambda0=193*p.nm;
+    # Common geometry for BOTH cases: no material-branch geometry overrides.
+    p.pitch=40*p.nm; p.cd=20*p.nm;
+    p.t_mask=40*p.nm; p.t_Al=13*p.nm;
+    p.t_spacer1=20*p.nm; p.t_spacer2=8*p.nm; p.t_PR=60*p.nm;
+    p.include_Al=1; p.polarization="TM";
+    p.mesh=0.25*p.nm; p.solver_mesh_floor=0.25*p.nm;
+    p.buffer_mesh=4*p.nm;
+    p.mesh_refinement="conformal variant 0";
+    p.simulation_time=1000e-15; p.auto_shutoff=1e-6;
+    p.dt_stability=0.99;
+    p.pml_buffer=170*p.nm;
+    p.source_distance=75*p.nm;
+    p.flux_monitor_distance=45*p.nm;
+    p.interface_monitor_offset=0.125*p.nm;
+    p.mesh_padding=2*p.nm;
+    p.incident_amplitude=1;
+    p.contrast_threshold=0.3;
+    p.cd_threshold_fraction=0.5;
+    p.input_spectrum_floor=1e-3;
+    p.harmonic_absolute_floor=1e-10;
+    p.H_control_min=1e-6;
+    # Priority 7 sampled mask-excited transfer settings.
+    p.kx_run_id="priority7_kx_20260921_r01";
+    p.kx_periods_nm=[30,35,40,45,50,60,70,80,100,120,150,200];
+    p.kx_fixed_CD_nm=20;
+    p.kx_duty_cycle=0.5;
+    p.kx_mesh_nm=0.10;
+    p.kx_time_fs=50;
+    p.kx_check_run_id="priority7_timecheck_20260921_r01";
+    p.kx_check_periods_nm=[100,120];
+    p.kx_check_time_fs=100;
+    p.kx_meshcheck_run_id="priority7_meshcheck_20260921_r01";
+    p.kx_meshcheck_nm=1/12;
+    p.harmonic_orders=(-5:1:5);
+    p.grid_tolerance=1e-15;
+    p.dose_threshold=0.5; # Common reference dose, not a per-depth normalization.
+    p.PR_run_id="priority8_PR_20260921_r01";
+    p.PR_top_depth_nm=0.5;
+    p.PR_mid_depth_nm=30;
+    p.PR_bottom_depth_nm=59; # Deepest interior sample in the reused 60 nm PR models.
+    p.PR_dose_color_max=1.1;
+    p.finite_run_id="priority9_finite_20260921_r01";
+    p.finite_lines=[5,7,9];
+    p.finite_x_span_nm=1200;
+    p.finite_source_span_nm=1000;
+    p.finite_monitor_span_nm=800;
+    p.finite_mesh_nm=0.125;
+    p.finite_time_fs=50;
+    p.finite_depths_nm=[0.5,5,10,30,59];
+    p.finite_analysis_halfspan_nm=380;
+    p.finite_check_run_id="priority9_checks_20260921_r01";
+    p.finite_check_time_fs=100;
+    p.finite_check_x_span_nm=1600;
+    p.finite_check_source_span_nm=1400;
+    p.finite_meshcheck_run_id="priority9_mesh_20260921_r01";
+    p.finite_check_mesh_nm=0.10;
+    p.meta_finite_run_id="meta_finite9_20260924_r01";
+    p.meta_finite_nlines=9;
+    p.meta_finite_fill=0.65; p.meta_finite_etch_nm=16;
+    p.meta_finite_depths_nm=[0.5,5,10,15,20,30,59];
+    p.meta_subperiod_run_id="meta_subperiod_20260924_r01";
+    p.meta_subperiods_nm=[20,10];
+    p.meta_subperiod_fill=0.65; p.meta_subperiod_etch_nm=16;
+    p.meta_subperiod_offset_fractions=[0,0.25,0.5];
+    p.meta_spectral_run_id="meta_spectral_20260924_r01";
+    p.meta_spectral_geometry_ids=[1,3,2];
+    p.meta_spectral_orders=(-3:3);
+    p.meta_mechanism_run_id="meta_controls_20260924_r01";
+    p.meta_mechanism_geometries=[0.5,0,0;0.65,16,0];
+    p.meta_PR_validation_run_id="meta_PR_threshold_20260924_r01";
+    p.meta_PR_thresholds=[0.30,0.40,0.50,0.60,0.70];
+    p.meta_PR_validation_geometry_ids=[1,3,2];
+    p.meta_final_mesh_run_id="meta_final_mesh_20260924_r01";
+    p.meta_final_mesh_geometries=[0.5,0,0;0.65,17,0;0.65,16,0;0.7,16,0;0.6,17,0];
+    p.meta2_fine_run_id="meta_stage2_fine_20260923_r01";
+    p.meta2_fine_candidates=[0.7,16,0;0.6,16,0;0.7,14,0;0.8,16,0;0.6,14,0];
+    p.meta2_fill_radius=0.10; p.meta2_fill_step=0.05;
+    p.meta2_etch_radius_nm=3; p.meta2_etch_step_nm=1;
+    p.meta2_offset_radius_nm=5; p.meta2_offset_step_nm=1;
+    p.meta2_fine_mesh_nm=0.10;
+    # Stage 2 preliminary mesh validation; geometry rows: baseline, coarse top 1..3.
+    p.meta2_mesh_run_id="meta_stage2_mesh_20260923_r01";
+    p.meta2_mesh_levels_nm=[0.15,0.10,0.075];
+    p.meta2_mesh_geometries=[0.5,0,0;0.7,16,0;0.6,16,0;0.7,14,0];
+    p.meta2_relief_padding_nm=2;
+    # Meta Stage 1 only. Baseline source/mesh/monitors are retained.
+    p.meta_stage_id="meta_stage1_20260922_r01";
+    p.meta_period_nm=40;
+    p.meta_fills=(0.1:0.1:0.9);
+    p.meta_depths_nm=[0,2,4,6,8,10,12,14,16];
+    p.meta_offsets_nm=[0,10,20];
+    p.meta_mesh_nm=0.10; p.meta_time_fs=50;
+    p.meta_probe_depths_nm=[0.5,5,10,15,20,30,40,50,59];
+    p.meta_w_EED=0.40; p.meta_w_C20=0.25; p.meta_w_C30=0.20;
+    p.meta_w_CD=0.10; p.meta_w_energy=0.05;
+    p.meta_energy_tol=0.005;
+    p.meta_C_top_min=0.75; p.meta_C_top_preferred=0.80;
+    p.meta_C_invalid_tradeoff=0.5;
+    p.meta_CD_top_min_nm=18; p.meta_CD_top_max_nm=26;
+    p.meta_CD_missing_penalty=1;
+    p.meta_gate_C_tol=0.0005; p.meta_gate_EED_tol_nm=0.05;
+    p.meta_gate_RT_tol=0.001; p.meta_gate_H_rel_tol=0.005;
+    p.meta_gate_CD_tol_nm=0.05;
+    p.meta_baseline_fsp=p.project_root+"/models/priority6_case_C_20260920_r01/case_C_realistic_optimized/TM_time_50fs_mesh_0p10nm.fsp";
+    p.absorption_flux_offset=0.5*p.nm; # Lossless-side offset for layer flux budgets.
+    # Configurable multi-metric optimization weights.
+    p.fom_w_C_top=1.0;
+    p.fom_w_C_avg=1.0;
+    p.fom_w_EED=0.5;
+    p.fom_w_H1=0.2;
+    p.fom_w_CD_variation=0.5;
+    p.fom_w_A_Al=0.5;
+    p.local_mesh_sweep_nm=[0.50,0.35,0.25,0.20,0.15]; # Priority 2, NOT run here.
+    p=duv_material_profile(p,material_profile);
+    return p;
+}
+function duv_case(case_name) {
+    p=duv_parameters();
+    p.case_name=case_name;
+    if (case_name=="case_A_literature_simplified") {
+        p=duv_material_profile(p,"literature_simplified");
+        p.case_label="Literature-inspired simplified benchmark";
+    } else {
+        if (case_name=="case_B_same_geometry_real_material") {
+            p=duv_material_profile(p,"realistic_baseline");
+            p.case_label="Same geometry with realistic material package";
+        } else {
+            if (case_name=="case_C_realistic_optimized") {
+                p=duv_material_profile(p,"realistic_baseline");
+                p.t_Al=8*p.nm;
+                p.t_spacer1=17*p.nm;
+                p.t_spacer2=0;
+                p.case_label="Realistic optimized Al superlens";
+            } else {error("Unknown implemented case. Exact reference parameters require sources.");}
+        }
+    }
+    p.model_dir=p.project_root+"/models/"+p.run_id+"/"+case_name;
+    p.result_dir=p.project_root+"/results/"+p.run_id+"/"+case_name;
+    return p;
+}
+function duv_check(p) {
+    if ((p.n_Al<=0)|(p.k_Al<0)|(p.n_PR<=0)|(p.k_PR<0)|(p.n_spacer<=0)|(p.k_spacer<0)) {error("Invalid material constants.");}
+    if ((p.pitch<=0)|(p.cd<=0)|(p.cd>=p.pitch)|(p.t_Al<=0)|(p.mesh<=0)) {error("Invalid geometry.");}
+    return 1;
+}
+
+# case_reference_exact: parameter_unavailable_from_source for unverified MgO matching layer, full stack thicknesses, mask and resist; user input required. No guessed exact case is constructed.
+# Priority 2 settings: physical materials still come only from duv_parameters.
+function duv_p2(p) {
+ p.run_id="priority2_20260919_r01";
+ p.model_dir=p.project_root+"/models/"+p.run_id+"/"+p.case_name;
+ p.result_dir=p.project_root+"/results/"+p.run_id+"/"+p.case_name;
+ p.mesh_refinement="conformal variant 1";
+ p.auto_shutoff=1e-8;
+ p.local_padding=2*p.nm;
+ p.PR_bulk_mesh=1*p.nm;
+ p.compare_depth_nm=0.5;
+ p.time_windows_fs=[25,50,100];
+ return p;
+}
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites testcount="1" failures="0" errors="2">
+    <testsuite name="read_only_audit" tests="1">
+        <testcase name="E:\codex\2026-09-18\files-pasted-by-the-user-ansys\outputs\DUV_MetaSuperlens\audit_20260926\metric_recalculation\read_only_audit.lsf" failures="0" errors="2">
+            <error result="error" message="in num2str: argument 1 must be one of matrix" buffer="E:\codex\2026-09-18\files-pasted-by-the-user-ansys\outputs\DUV_MetaSuperlens\audit_20260926\metric_recalculation\read_only_audit.lsf" file="E:\codex\2026-09-18\files-pasted-by-the-user-ansys\outputs\DUV_MetaSuperlens\audit_20260926\metric_recalculation\read_only_audit.lsf" line="42"/>
+            <error result="error" message="argument list for write command is incorrect" buffer="E:\codex\2026-09-18\files-pasted-by-the-user-ansys\outputs\DUV_MetaSuperlens\audit_20260926\metric_recalculation\read_only_audit.lsf" file="E:\codex\2026-09-18\files-pasted-by-the-user-ansys\outputs\DUV_MetaSuperlens\audit_20260926\metric_recalculation\read_only_audit.lsf" line="42"/>
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,1 @@
+Time-only validation; inherited matched geometry, source, mesh and monitors. simulation time fs=100

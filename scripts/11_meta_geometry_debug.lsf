@@ -1,0 +1,12 @@
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/00_case_builder.lsf"); feval("scripts/02_local_mesh_functions.lsf"); feval("scripts/08_absorption_helpers.lsf"); feval("scripts/11_meta_builder.lsf");
+p=duv_p2(duv_case("case_C_realistic_optimized")); p.mesh=p.meta_mesh_nm*p.nm; p.mesh_refinement="conformal variant 0"; p.simulation_time=p.meta_time_fs*1e-15; p.auto_shutoff=0;
+p.result_dir=p.project_root+"/results/meta_stage1_coarse/preflight"; meta_error="";
+
+ actualoffset=meta_build(p,0.5,2,20);
+ save(p.project_root+"/models/meta_stage1/preflight/geometry_preview_only_unsolved.fsp");
+ write(p.project_root+"/results/meta_stage1_coarse/preflight/geometry_preview.txt","BUILT_NOT_SOLVED; ridge-opening center nm="+num2str(actualoffset/p.nm)+"; residual y min nm="+num2str(getnamed("meta_residual_SiO2","y min")/p.nm)+"; residual y max nm="+num2str(getnamed("meta_residual_SiO2","y max")/p.nm),"overwrite");
+
+write(p.project_root+"/results/meta_stage1_coarse/preflight/geometry_error.txt",meta_error,"overwrite");
+
+

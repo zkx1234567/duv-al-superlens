@@ -1,0 +1,28 @@
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/00_case_builder.lsf");
+feval("scripts/02_local_mesh_functions.lsf"); feval("scripts/06_effective_exposure_depth.lsf");
+feval("scripts/07_harmonic_transfer.lsf"); feval("scripts/08_absorption_helpers.lsf");
+feval("scripts/11_meta_builder.lsf"); feval("scripts/11_meta_metrics.lsf");
+p=duv_p2(duv_case("case_C_realistic_optimized")); p.mesh=p.meta_mesh_nm*p.nm;
+p.mesh_refinement="conformal variant 0"; p.simulation_time=p.meta_time_fs*1e-15; p.auto_shutoff=0;
+p.run_id=p.meta_stage_id+"_preflight"; p.model_dir=p.project_root+"/models/meta_stage1/preflight";
+p.result_dir=p.project_root+"/results/meta_stage1_coarse/preflight";
+write(p.result_dir+"/progress.txt","READING_BASELINE","overwrite");
+load(p.meta_baseline_fsp); save(p.model_dir+"/Control_A.fsp");
+aa=meta_measure(p,0,p.result_dir+"/Control_A");
+ax=getdata("PR_field","x"); ay=getdata("PR_field","y");
+write(p.result_dir+"/baseline.csv",meta_header(),"overwrite");
+write(p.result_dir+"/baseline.csv",meta_row(p,"Control_A",0.5,0,0,aa,aa,0));
+if((aa.EED<=0)|(aa.Cavg20<=0)|(aa.Cavg30<=0)){error("Invalid FOM baseline denominators");}
+write(p.result_dir+"/progress.txt","RUNNING_H0","overwrite");
+meta_build(p,0.5,0,0); save(p.model_dir+"/Control_B.fsp"); run; save(p.model_dir+"/Control_B.fsp");
+bb=meta_measure(p,aa.qref,p.result_dir+"/Control_B");
+bx=getdata("PR_field","x"); by=getdata("PR_field","y"); gridpass=0;
+if((length(ax)==length(bx))&(length(ay)==length(by))){gridpass=(max(abs(ax-bx))<=p.grid_tolerance)&(max(abs(ay-by))<=p.grid_tolerance);}
+gatepass=meta_gate(p,aa,bb)&gridpass;
+write(p.result_dir+"/controls.csv",meta_header(),"overwrite");
+write(p.result_dir+"/controls.csv",meta_row(p,"Control_A",0.5,0,0,aa,aa,0));
+write(p.result_dir+"/controls.csv",meta_row(p,"Control_B",0.5,0,0,bb,aa,0));
+write(p.result_dir+"/validation_note.txt","h0_gate="+num2str(gatepass)+"; PR_grid_identical="+num2str(gridpass)+"; A=solved baseline copy; B=fresh builder solve; source amplitude="+num2str(p.incident_amplitude)+"; common Qref="+num2str(aa.qref),"overwrite");
+if(gatepass==0){write(p.result_dir+"/../STOP_H0_FAILED.txt","Preflight h0 failed","overwrite"); error("h0 gate failed");}
+write(p.result_dir+"/progress.txt","COMPLETE","overwrite");

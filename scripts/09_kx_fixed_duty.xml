@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites testcount="1" failures="0" errors="1">
+    <testsuite name="09_kx_fixed_duty" tests="1">
+        <testcase name="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/09_kx_fixed_duty.lsf" failures="0" errors="1">
+            <error result="error" message="Error: E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/09_kx_scan.lsf line 55: syntax error, variables cannot be assigned to built-in script functions. 'cls' is a built-in script function.&#10;" buffer="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/09_kx_scan.lsf" file="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/09_kx_scan.lsf" line="3"/>
+        </testcase>
+    </testsuite>
+</testsuites>

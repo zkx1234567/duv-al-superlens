@@ -1,0 +1,16 @@
+feval("scripts/00_parameters.lsf");
+p=duv_parameters();
+if (duv_check(p)==0) {break;}
+# Full two-parameter coarse scan: 11 x 11 = 121 FDTD runs.
+write(p.result_dir+"/baseline_optimization.csv","t_Al_nm,t_spacer1_nm,t_spacer2_nm,contrast,FWHM_or_CD,sidelobe_ratio,peak_intensity,DOF_nm,R,T,A","overwrite");
+for (s1=0:5:50) {
+    for (s2=0:5:50) {
+        p.t_spacer1=s1*p.nm; p.t_spacer2=s2*p.nm;
+        duv_build(p);
+        save(p.model_dir+"/04_s1_"+num2str(s1)+"_s2_"+num2str(s2)+".fsp");
+        run;
+        m=duv_metrics(p);
+        write(p.result_dir+"/baseline_optimization.csv",num2str(p.t_Al/p.nm)+","+num2str(s1)+","+num2str(s2)+","+num2str(m.contrast_top)+","+num2str(m.cd_top_nm)+","+num2str(m.sidelobe_top)+","+num2str(m.peak(length(m.peak)))+","+num2str(m.dof_nm)+","+num2str(m.R)+","+num2str(m.T)+","+num2str(m.A));
+        duv_log("TM two-spacer coarse sweep",p,m);
+    }
+}

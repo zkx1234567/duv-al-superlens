@@ -1,0 +1,15 @@
+feval("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/audit_20260926/p0_protocol/scripts/00_p0_config.lsf");
+tags=cell(4);tags{1}="T0";tags{2}="T2";tags{3}="T4";tags{4}="T6";
+write(termout+"/grid_review.csv","tag,axis,total_nodes,roi_nodes,ref_to_new_max_nearest_nm,new_to_ref_max_nearest_nm","overwrite");
+write(termout+"/interface_grid_review.csv","tag,y_interface_nm,nearest_node_nm,offset_nm","overwrite");
+for(ti=1:4){fsp=termref;if(ti>1){fsp=termmodels+"/"+tags{ti}+".fsp";}load(fsp);
+ for(ax=1:2){axisname="x";lo=-180;hi=180;if(ax==2){axisname="y";lo=-60;hi=65;}
+  grid=pinch(getresult("FDTD",axisname))/p.nm;roi=grid(find((grid>=lo-1e-8)&(grid<=hi+1e-8)));
+  if(ti==1){if(ax==1){refx=roi;}else{refy=roi;}}
+  ref=refx;if(ax==2){ref=refy;}
+  d1=0;d2=0;for(j=1:length(ref)){d1=max([d1,min(abs(roi-ref(j)))]);}for(j=1:length(roi)){d2=max([d2,min(abs(ref-roi(j)))]);}
+  write(termout+"/grid_review.csv",tags{ti}+","+axisname+","+num2str(length(grid))+","+num2str(length(roi))+","+num2str(d1)+","+num2str(d2));
+  if(ax==2){interfaces=[0,8,9,25,65];for(j=1:length(interfaces)){idx=find(grid,interfaces(j));write(termout+"/interface_grid_review.csv",tags{ti}+","+num2str(interfaces(j))+","+num2str(grid(idx))+","+num2str(grid(idx)-interfaces(j)));}}
+ }
+}
+write(termout+"/grid_review_status.txt","COMPLETE","overwrite");

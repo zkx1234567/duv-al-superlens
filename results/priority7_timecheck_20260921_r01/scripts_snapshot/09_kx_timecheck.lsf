@@ -1,0 +1,63 @@
+# Priority 7: sampled mask-excited total-field transfer, not a source-independent S matrix.
+# Set p7_mode_id=1 or 2 in a wrapper. Reuse only this run's solved models.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/00_case_builder.lsf");
+feval("scripts/02_local_mesh_functions.lsf"); feval("scripts/06_effective_exposure_depth.lsf");
+feval("scripts/07_harmonic_transfer.lsf"); feval("scripts/08_absorption_helpers.lsf");
+base=duv_p2(duv_case("case_C_realistic_optimized"));
+base.kx_run_id=base.kx_check_run_id; base.kx_periods_nm=base.kx_check_periods_nm; base.kx_time_fs=base.kx_check_time_fs;
+mode_name="fixed_duty_cycle"; if(p7_mode_id==2){mode_name="fixed_CD";}
+stage=base.project_root+"/results/"+base.kx_run_id;
+modeldir=base.project_root+"/models/"+base.kx_run_id+"/"+mode_name;
+resultdir=stage+"/"+mode_name;
+write(resultdir+"/progress.txt","STARTED","overwrite");
+out=resultdir+"/H_kx.csv";
+write(out,"mode,period_nm,CD_nm,kx,kx_over_k0,H_Al,H_noAl,relative_gain,H_phase_Al_rad,H_phase_noAl_rad,input_Al,output_Al,input_noAl,output_noAl,input_floor_Al,input_floor_noAl,Al_valid,noAl_valid,gain_valid,class_vacuum,C_Al,C_noAl,EED_Al_nm,EED_noAl_nm,R_Al,T_Al,R_noAl,T_noAl,energy_error_Al,energy_error_noAl,slot_flux_residual_noAl,grid_match,max_grid_delta_nm,input_y_nm,output_y_nm","overwrite");
+# Common 40 nm point first, then the requested order.
+order=[1,2];
+for(pi7=1:length(order)){
+ period_nm=base.kx_periods_nm(order(pi7));
+ for(ci7=1:2){
+  p=base; p.run_id=base.kx_run_id; p.pitch=period_nm*p.nm;
+  p.cd=p.kx_duty_cycle*p.pitch; if(p7_mode_id==2){p.cd=p.kx_fixed_CD_nm*p.nm;}
+  p.mesh=p.kx_mesh_nm*p.nm; p.mesh_refinement="conformal variant 0";
+  p.simulation_time=p.kx_time_fs*1e-15; p.auto_shutoff=0;
+  p.include_Al=1; control="Al"; if(ci7==2){p.include_Al=0; control="noAl";}
+  p.model_dir=modeldir; p.result_dir=resultdir; duv_check(p);
+  tag="P_"+num2str(period_nm)+"nm_"+control; fsp=modeldir+"/"+tag+".fsp";
+  write(resultdir+"/progress.txt",tag+" STARTED","overwrite");
+  ready=0; if(fileexists(fsp)){load(fsp); ready=havedata("budget_PR_bottom");}
+  if(ready==0){
+   duv_p2_build_gridlocked(p); duv_add_budget_monitors(p); save(fsp);
+   ts=now; run; elapsed=(now-ts)/1000; save(fsp);
+   if(havedata("budget_PR_bottom")==0){error("Missing solved budget data.");}
+   write(resultdir+"/"+tag+"_wall_s.txt",num2str(elapsed),"overwrite");
+  }
+  harm=duv_harmonics(p); met=duv_metrics(p); bud=duv_budget_vector(p);
+  duv_write_depth(resultdir+"/"+tag+"_depth.csv",met);
+  # All harmonics retain input/output complex amplitudes for auditing the floor.
+  hf=resultdir+"/"+tag+"_harmonics.csv";
+  write(hf,"order,kx,H_abs,H_phase,input_real,input_imag,output_real,output_imag,valid","overwrite");
+  for(hi7=1:length(harm.order)){
+   write(hf,num2str(harm.order(hi7))+","+num2str(harm.kx(hi7))+","+duv_value(abs(harm.H(hi7)),harm.valid(hi7))+","+duv_value(angle(harm.H(hi7)),harm.valid(hi7))+","+num2str(real(harm.input(hi7)))+","+num2str(imag(harm.input(hi7)))+","+num2str(real(harm.output(hi7)))+","+num2str(imag(harm.output(hi7)))+","+num2str(harm.valid(hi7)));
+  }
+  gx=pinch(getresult("FDTD","x")); gy=pinch(getresult("FDTD","y"));
+  if(ci7==1){ha=harm; ma=met; ba=bud; gxa=gx; gya=gy;}
+  else {hn=harm; mn=met; bn=bud;
+   if((length(gx)!=length(gxa))|(length(gy)!=length(gya))){error("Al/noAl grids have different lengths.");}
+   grid_delta=max([max(abs(gx-gxa)),max(abs(gy-gya))])/p.nm;
+   if(grid_delta>p.grid_tolerance/p.nm){error("Al/noAl actual grids differ.");}
+  }
+ }
+ ja=ha.first; jn=hn.first; gain=0; gv=0;
+ if(ha.valid(ja)&hn.valid(jn)&(abs(hn.H(jn))>p.H_control_min)){gain=abs(ha.H(ja))/abs(hn.H(jn)); gv=1;}
+ fa=max([p.harmonic_absolute_floor,p.input_spectrum_floor*max(abs(ha.input))]);
+ fn=max([p.harmonic_absolute_floor,p.input_spectrum_floor*max(abs(hn.input))]);
+ wave_class="evanescent"; if(p.lambda0/p.pitch<=1){wave_class="propagating";}
+ write(out,mode_name+","+num2str(period_nm)+","+num2str(p.cd/p.nm)+","+num2str(2*pi/p.pitch)+","+num2str(p.lambda0/p.pitch)+","+duv_value(abs(ha.H(ja)),ha.valid(ja))+","+duv_value(abs(hn.H(jn)),hn.valid(jn))+","+duv_value(gain,gv)+","+duv_value(angle(ha.H(ja)),ha.valid(ja))+","+duv_value(angle(hn.H(jn)),hn.valid(jn))+","+num2str(abs(ha.input(ja)))+","+num2str(abs(ha.output(ja)))+","+num2str(abs(hn.input(jn)))+","+num2str(abs(hn.output(jn)))+","+num2str(fa)+","+num2str(fn)+","+num2str(ha.valid(ja))+","+num2str(hn.valid(jn))+","+num2str(gv)+","+wave_class+","+num2str(duv_sample(ma.z,ma.C,p.compare_depth_nm))+","+num2str(duv_sample(mn.z,mn.C,p.compare_depth_nm))+","+num2str(ma.EED)+","+num2str(mn.EED)+","+num2str(ba(1))+","+num2str(ba(2))+","+num2str(bn(1))+","+num2str(bn(2))+","+num2str(ba(7))+","+num2str(bn(7))+","+num2str(bn(15))+",1,"+num2str(grid_delta)+","+num2str(getnamed("E_before_Al","y")/p.nm)+","+num2str(getnamed("E_after_Al","y")/p.nm));
+ write(resultdir+"/progress.txt","PAIRS "+num2str(pi7)+"/"+num2str(length(order))+" COMPLETE","overwrite");
+}
+write(resultdir+"/progress.txt","COMPLETE","overwrite");
+
+
+

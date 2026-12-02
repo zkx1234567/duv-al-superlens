@@ -1,0 +1,100 @@
+## Fig02_finite_contrast_v42.pdf
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+DNHEXF+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     17  0
+CSIITC+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     24  0
+
+## Fig04_center_edge_CD_v42.pdf
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+CZUQCS+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     18  0
+
+## Fig05_offset_contrast_v42.pdf
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+UPBQTP+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes     18  0
+GLHYOA+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     25  0
+EEZAWI+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     32  0
+
+## Fig06_Al_contrast_v42.pdf
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+DYHGGW+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes     18  0
+GOIIRM+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     25  0
+
+## Fig07_Al_tolerance_v42.pdf
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+GOZZYU+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes     16  0
+HJKJJC+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     23  0
+CCTFPB+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     30  0
+FBDVCJ+STIXGeneral-Italic            CID TrueType      Identity-H       yes yes yes     37  0
+
+## Fig07_offset_tolerance_v42.pdf
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+DYHGGW+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes     16  0
+FHEIZC+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     23  0
+EEZAWI+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     30  0
+CCTFPB+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     37  0
+FBDVCJ+STIXGeneral-Italic            CID TrueType      Identity-H       yes yes yes     44  0
+
+## Fig07_width_tolerance_v42.pdf
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+UPBQTP+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes     16  0
+HIMESI+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     23  0
+CCTFPB+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     30  0
+FBDVCJ+STIXGeneral-Italic            CID TrueType      Identity-H       yes yes yes     37  0
+
+## Figure01_structure.pdf
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+EWPBMS+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes     15  0
+CYXYOP+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     22  0
+CPUQYB+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     29  0
+CSIITC+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     36  0
+
+## Finite_F3_comparison_v42.pdf
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+DIVEWC+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     18  0
+CSIITC+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     25  0
+
+## P01_uniform_depth_v42.pdf
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+UPBQTP+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes     18  0
+DSFMFX+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     25  0
+CWYXQM+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     32  0
+DFEJWM+STIXGeneral-Italic            CID TrueType      Identity-H       yes yes yes     39  0
+
+## P02_transmission_v42.pdf
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+DYHGGW+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes     16  0
+EFIWUK+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     23  0
+CSIITC+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     30  0
+
+## P03_edge_width_v42.pdf
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+UPBQTP+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes     18  0
+GEAWAW+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     25  0
+
+## P04_edge_peak_v42.pdf
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+DYHGGW+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes     18  0
+BADHZJ+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     25  0
+DUMEUB+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     32  0
+EHANBK+STIXGeneral-Italic            CID TrueType      Identity-H       yes yes yes     39  0
+
+## Sensitivity_three_panel.pdf
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+BZWZEN+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes     18  0
+HCEIYL+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     25  0
+EEZAWI+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     32  0
+CCTFPB+STIXGeneral-Regular           CID TrueType      Identity-H       yes yes yes     39  0
+FBDVCJ+STIXGeneral-Italic            CID TrueType      Identity-H       yes yes yes     46  0

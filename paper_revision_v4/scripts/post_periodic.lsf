@@ -1,0 +1,49 @@
+feval("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/paper_revision_v4/scripts/00_evidence_config.lsf");feval(v4root+"/scripts/06_effective_exposure_depth.lsf");feval(v4root+"/scripts/07_harmonic_transfer.lsf");feval(v4root+"/scripts/08_absorption_helpers.lsf");feval(v4root+"/scripts/11_meta_metrics.lsf");feval(v4root+"/audit_20260926/p0_protocol/scripts/04_analysis_helpers.lsf");
+write(v4stage+"/periodic_results.csv","tag,n,C03_nm,C04_nm,C05_nm,C_top,CD_top_nm,C_avg20,R,T,time_fs,first_depth_nm,field_present","overwrite");
+write(v4stage+"/periodic_grid_audit.csv","tag,axis,interface_nm,nearest_error_nm","overwrite");
+load(v4root+"/models/p0_uniform_n_20260927_r01/F3.fsp");if(havedata("PR_field")==0){error("Missing field F3_ref");}
+mm=duv_metrics(p);bb=duv_budget_vector(p);
+row="F3_ref,1.675,"+num2str(p0_cross(mm.z,mm.C,0.3,p.t_PR/p.nm))+","+num2str(p0_cross(mm.z,mm.C,0.4,p.t_PR/p.nm))+","+num2str(p0_cross(mm.z,mm.C,0.5,p.t_PR/p.nm))+","+num2str(duv_sample(mm.z,mm.C,0.5))+","+p0_value(p0_cd_sample(mm.z,mm.CD,0.5))+","+num2str(meta_average(mm.z,mm.C,20))+","+num2str(bb(1))+","+num2str(bb(2))+","+num2str(getnamed("FDTD","simulation time")/1e-15)+","+num2str(mm.z(1))+",1";write(v4stage+"/periodic_results.csv",row);
+duv_write_depth(v4stage+"/F3_ref_depth.csv",mm);
+gy=pinch(getresult("FDTD","y"))/p.nm;gx=pinch(getresult("FDTD","x"))/p.nm;ys=[0,8,25,65];xs=[-20,-10,10,20];for(j=1:4){write(v4stage+"/periodic_grid_audit.csv","F3_ref,y,"+num2str(ys(j))+","+num2str(min(abs(gy-ys(j)))));write(v4stage+"/periodic_grid_audit.csv","F3_ref,x,"+num2str(xs(j))+","+num2str(min(abs(gx-xs(j)))));}
+load(v4root+"/models/p0_uniform_n_20260927_r01/F2.fsp");if(havedata("PR_field")==0){error("Missing field F2_ref");}
+mm=duv_metrics(p);bb=duv_budget_vector(p);
+row="F2_ref,1.65,"+num2str(p0_cross(mm.z,mm.C,0.3,p.t_PR/p.nm))+","+num2str(p0_cross(mm.z,mm.C,0.4,p.t_PR/p.nm))+","+num2str(p0_cross(mm.z,mm.C,0.5,p.t_PR/p.nm))+","+num2str(duv_sample(mm.z,mm.C,0.5))+","+p0_value(p0_cd_sample(mm.z,mm.CD,0.5))+","+num2str(meta_average(mm.z,mm.C,20))+","+num2str(bb(1))+","+num2str(bb(2))+","+num2str(getnamed("FDTD","simulation time")/1e-15)+","+num2str(mm.z(1))+",1";write(v4stage+"/periodic_results.csv",row);
+duv_write_depth(v4stage+"/F2_ref_depth.csv",mm);
+gy=pinch(getresult("FDTD","y"))/p.nm;gx=pinch(getresult("FDTD","x"))/p.nm;ys=[0,8,25,65];xs=[-20,-10,10,20];for(j=1:4){write(v4stage+"/periodic_grid_audit.csv","F2_ref,y,"+num2str(ys(j))+","+num2str(min(abs(gy-ys(j)))));write(v4stage+"/periodic_grid_audit.csv","F2_ref,x,"+num2str(xs(j))+","+num2str(min(abs(gx-xs(j)))));}
+load(v4root+"/models/p0_uniform_n_20260927_r01/U6.fsp");if(havedata("PR_field")==0){error("Missing field U6_ref");}
+mm=duv_metrics(p);bb=duv_budget_vector(p);
+row="U6_ref,1.7,"+num2str(p0_cross(mm.z,mm.C,0.3,p.t_PR/p.nm))+","+num2str(p0_cross(mm.z,mm.C,0.4,p.t_PR/p.nm))+","+num2str(p0_cross(mm.z,mm.C,0.5,p.t_PR/p.nm))+","+num2str(duv_sample(mm.z,mm.C,0.5))+","+p0_value(p0_cd_sample(mm.z,mm.CD,0.5))+","+num2str(meta_average(mm.z,mm.C,20))+","+num2str(bb(1))+","+num2str(bb(2))+","+num2str(getnamed("FDTD","simulation time")/1e-15)+","+num2str(mm.z(1))+",1";write(v4stage+"/periodic_results.csv",row);
+duv_write_depth(v4stage+"/U6_ref_depth.csv",mm);
+gy=pinch(getresult("FDTD","y"))/p.nm;gx=pinch(getresult("FDTD","x"))/p.nm;ys=[0,8,25,65];xs=[-20,-10,10,20];for(j=1:4){write(v4stage+"/periodic_grid_audit.csv","U6_ref,y,"+num2str(ys(j))+","+num2str(min(abs(gy-ys(j)))));write(v4stage+"/periodic_grid_audit.csv","U6_ref,x,"+num2str(xs(j))+","+num2str(min(abs(gx-xs(j)))));}
+load(v4root+"/models/meta_stage2/meta_final_mesh_20260924_r01_m3/g3.fsp");if(havedata("PR_field")==0){error("Missing field h16_ref");}
+mm=duv_metrics(p);bb=duv_budget_vector(p);
+row="h16_ref,1.5607,"+num2str(p0_cross(mm.z,mm.C,0.3,p.t_PR/p.nm))+","+num2str(p0_cross(mm.z,mm.C,0.4,p.t_PR/p.nm))+","+num2str(p0_cross(mm.z,mm.C,0.5,p.t_PR/p.nm))+","+num2str(duv_sample(mm.z,mm.C,0.5))+","+p0_value(p0_cd_sample(mm.z,mm.CD,0.5))+","+num2str(meta_average(mm.z,mm.C,20))+","+num2str(bb(1))+","+num2str(bb(2))+","+num2str(getnamed("FDTD","simulation time")/1e-15)+","+num2str(mm.z(1))+",1";write(v4stage+"/periodic_results.csv",row);
+duv_write_depth(v4stage+"/h16_ref_depth.csv",mm);
+gy=pinch(getresult("FDTD","y"))/p.nm;gx=pinch(getresult("FDTD","x"))/p.nm;ys=[0,8,25,65];xs=[-20,-10,10,20];for(j=1:4){write(v4stage+"/periodic_grid_audit.csv","h16_ref,y,"+num2str(ys(j))+","+num2str(min(abs(gy-ys(j)))));write(v4stage+"/periodic_grid_audit.csv","h16_ref,x,"+num2str(xs(j))+","+num2str(min(abs(gx-xs(j)))));}
+load(v4root+"/models/v4_evidence_20260927_r01/F3_m12.fsp");if(havedata("PR_field")==0){error("Missing field F3_m12");}
+mm=duv_metrics(p);bb=duv_budget_vector(p);
+row="F3_m12,1.675,"+num2str(p0_cross(mm.z,mm.C,0.3,p.t_PR/p.nm))+","+num2str(p0_cross(mm.z,mm.C,0.4,p.t_PR/p.nm))+","+num2str(p0_cross(mm.z,mm.C,0.5,p.t_PR/p.nm))+","+num2str(duv_sample(mm.z,mm.C,0.5))+","+p0_value(p0_cd_sample(mm.z,mm.CD,0.5))+","+num2str(meta_average(mm.z,mm.C,20))+","+num2str(bb(1))+","+num2str(bb(2))+","+num2str(getnamed("FDTD","simulation time")/1e-15)+","+num2str(mm.z(1))+",1";write(v4stage+"/periodic_results.csv",row);
+duv_write_depth(v4stage+"/F3_m12_depth.csv",mm);
+gy=pinch(getresult("FDTD","y"))/p.nm;gx=pinch(getresult("FDTD","x"))/p.nm;ys=[0,8,25,65];xs=[-20,-10,10,20];for(j=1:4){write(v4stage+"/periodic_grid_audit.csv","F3_m12,y,"+num2str(ys(j))+","+num2str(min(abs(gy-ys(j)))));write(v4stage+"/periodic_grid_audit.csv","F3_m12,x,"+num2str(xs(j))+","+num2str(min(abs(gx-xs(j)))));}
+load(v4root+"/models/v4_evidence_20260927_r01/F3_m16.fsp");if(havedata("PR_field")==0){error("Missing field F3_m16");}
+mm=duv_metrics(p);bb=duv_budget_vector(p);
+row="F3_m16,1.675,"+num2str(p0_cross(mm.z,mm.C,0.3,p.t_PR/p.nm))+","+num2str(p0_cross(mm.z,mm.C,0.4,p.t_PR/p.nm))+","+num2str(p0_cross(mm.z,mm.C,0.5,p.t_PR/p.nm))+","+num2str(duv_sample(mm.z,mm.C,0.5))+","+p0_value(p0_cd_sample(mm.z,mm.CD,0.5))+","+num2str(meta_average(mm.z,mm.C,20))+","+num2str(bb(1))+","+num2str(bb(2))+","+num2str(getnamed("FDTD","simulation time")/1e-15)+","+num2str(mm.z(1))+",1";write(v4stage+"/periodic_results.csv",row);
+duv_write_depth(v4stage+"/F3_m16_depth.csv",mm);
+gy=pinch(getresult("FDTD","y"))/p.nm;gx=pinch(getresult("FDTD","x"))/p.nm;ys=[0,8,25,65];xs=[-20,-10,10,20];for(j=1:4){write(v4stage+"/periodic_grid_audit.csv","F3_m16,y,"+num2str(ys(j))+","+num2str(min(abs(gy-ys(j)))));write(v4stage+"/periodic_grid_audit.csv","F3_m16,x,"+num2str(xs(j))+","+num2str(min(abs(gx-xs(j)))));}
+load(v4root+"/models/v4_evidence_20260927_r01/F3_t100.fsp");if(havedata("PR_field")==0){error("Missing field F3_t100");}
+mm=duv_metrics(p);bb=duv_budget_vector(p);
+row="F3_t100,1.675,"+num2str(p0_cross(mm.z,mm.C,0.3,p.t_PR/p.nm))+","+num2str(p0_cross(mm.z,mm.C,0.4,p.t_PR/p.nm))+","+num2str(p0_cross(mm.z,mm.C,0.5,p.t_PR/p.nm))+","+num2str(duv_sample(mm.z,mm.C,0.5))+","+p0_value(p0_cd_sample(mm.z,mm.CD,0.5))+","+num2str(meta_average(mm.z,mm.C,20))+","+num2str(bb(1))+","+num2str(bb(2))+","+num2str(getnamed("FDTD","simulation time")/1e-15)+","+num2str(mm.z(1))+",1";write(v4stage+"/periodic_results.csv",row);
+duv_write_depth(v4stage+"/F3_t100_depth.csv",mm);
+gy=pinch(getresult("FDTD","y"))/p.nm;gx=pinch(getresult("FDTD","x"))/p.nm;ys=[0,8,25,65];xs=[-20,-10,10,20];for(j=1:4){write(v4stage+"/periodic_grid_audit.csv","F3_t100,y,"+num2str(ys(j))+","+num2str(min(abs(gy-ys(j)))));write(v4stage+"/periodic_grid_audit.csv","F3_t100,x,"+num2str(xs(j))+","+num2str(min(abs(gx-xs(j)))));}
+load(v4root+"/models/v4_evidence_20260927_r01/F2_m16.fsp");if(havedata("PR_field")==0){error("Missing field F2_m16");}
+mm=duv_metrics(p);bb=duv_budget_vector(p);
+row="F2_m16,1.65,"+num2str(p0_cross(mm.z,mm.C,0.3,p.t_PR/p.nm))+","+num2str(p0_cross(mm.z,mm.C,0.4,p.t_PR/p.nm))+","+num2str(p0_cross(mm.z,mm.C,0.5,p.t_PR/p.nm))+","+num2str(duv_sample(mm.z,mm.C,0.5))+","+p0_value(p0_cd_sample(mm.z,mm.CD,0.5))+","+num2str(meta_average(mm.z,mm.C,20))+","+num2str(bb(1))+","+num2str(bb(2))+","+num2str(getnamed("FDTD","simulation time")/1e-15)+","+num2str(mm.z(1))+",1";write(v4stage+"/periodic_results.csv",row);
+duv_write_depth(v4stage+"/F2_m16_depth.csv",mm);
+gy=pinch(getresult("FDTD","y"))/p.nm;gx=pinch(getresult("FDTD","x"))/p.nm;ys=[0,8,25,65];xs=[-20,-10,10,20];for(j=1:4){write(v4stage+"/periodic_grid_audit.csv","F2_m16,y,"+num2str(ys(j))+","+num2str(min(abs(gy-ys(j)))));write(v4stage+"/periodic_grid_audit.csv","F2_m16,x,"+num2str(xs(j))+","+num2str(min(abs(gx-xs(j)))));}
+load(v4root+"/models/v4_evidence_20260927_r01/U6_m16.fsp");if(havedata("PR_field")==0){error("Missing field U6_m16");}
+mm=duv_metrics(p);bb=duv_budget_vector(p);
+row="U6_m16,1.7,"+num2str(p0_cross(mm.z,mm.C,0.3,p.t_PR/p.nm))+","+num2str(p0_cross(mm.z,mm.C,0.4,p.t_PR/p.nm))+","+num2str(p0_cross(mm.z,mm.C,0.5,p.t_PR/p.nm))+","+num2str(duv_sample(mm.z,mm.C,0.5))+","+p0_value(p0_cd_sample(mm.z,mm.CD,0.5))+","+num2str(meta_average(mm.z,mm.C,20))+","+num2str(bb(1))+","+num2str(bb(2))+","+num2str(getnamed("FDTD","simulation time")/1e-15)+","+num2str(mm.z(1))+",1";write(v4stage+"/periodic_results.csv",row);
+duv_write_depth(v4stage+"/U6_m16_depth.csv",mm);
+gy=pinch(getresult("FDTD","y"))/p.nm;gx=pinch(getresult("FDTD","x"))/p.nm;ys=[0,8,25,65];xs=[-20,-10,10,20];for(j=1:4){write(v4stage+"/periodic_grid_audit.csv","U6_m16,y,"+num2str(ys(j))+","+num2str(min(abs(gy-ys(j)))));write(v4stage+"/periodic_grid_audit.csv","U6_m16,x,"+num2str(xs(j))+","+num2str(min(abs(gx-xs(j)))));}
+write(v4stage+"/periodic_postprocess_status.txt","COMPLETE","overwrite");

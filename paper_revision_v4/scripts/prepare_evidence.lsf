@@ -1,0 +1,58 @@
+feval("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/paper_revision_v4/scripts/00_evidence_config.lsf");feval(v4root+"/scripts/00_case_builder.lsf");
+write(v4stage+"/preflight_status.txt","STARTED_LAYOUT_ONLY","overwrite");
+if(fileexists(v4models+"/F3_m12.fsp")){error("Refusing overwrite F3_m12");}
+load("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/models/p0_uniform_n_20260927_r01/F3.fsp");switchtolayout;
+setnamed("PR_top_mesh","dx",p.nm/12);setnamed("PR_top_mesh","dy",p.nm/12);
+setnamed("Al_interface_gridlocked","dx",p.nm/12);setnamed("Al_interface_gridlocked","dy",p.nm/12);
+setnamed("mask_left_edge_mesh","dx",p.nm/12);setnamed("mask_left_edge_mesh","dy",p.nm/12);
+setnamed("mask_right_edge_mesh","dx",p.nm/12);setnamed("mask_right_edge_mesh","dy",p.nm/12);
+setnamed("meta_matching_layer_mesh","dx",p.nm/12);setnamed("meta_matching_layer_mesh","dy",p.nm/12);
+setnamed("FDTD","min mesh step",p.nm/12/2);
+setnamed("FDTD","simulation time",50e-15);
+if(abs(getnamed("spacer_1","y span")-17*p.nm)>p.grid_tolerance){error("Upper thickness mismatch");}if(abs(getnamed("Al_superlens","y span")-8*p.nm)>p.grid_tolerance){error("Al thickness mismatch");}
+save(v4models+"/F3_m12.fsp");
+if(fileexists(v4models+"/F3_m16.fsp")){error("Refusing overwrite F3_m16");}
+load("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/models/p0_uniform_n_20260927_r01/F3.fsp");switchtolayout;
+setnamed("PR_top_mesh","dx",p.nm/16);setnamed("PR_top_mesh","dy",p.nm/16);
+setnamed("Al_interface_gridlocked","dx",p.nm/16);setnamed("Al_interface_gridlocked","dy",p.nm/16);
+setnamed("mask_left_edge_mesh","dx",p.nm/16);setnamed("mask_left_edge_mesh","dy",p.nm/16);
+setnamed("mask_right_edge_mesh","dx",p.nm/16);setnamed("mask_right_edge_mesh","dy",p.nm/16);
+setnamed("meta_matching_layer_mesh","dx",p.nm/16);setnamed("meta_matching_layer_mesh","dy",p.nm/16);
+setnamed("FDTD","min mesh step",p.nm/16/2);
+setnamed("FDTD","simulation time",50e-15);
+if(abs(getnamed("spacer_1","y span")-17*p.nm)>p.grid_tolerance){error("Upper thickness mismatch");}if(abs(getnamed("Al_superlens","y span")-8*p.nm)>p.grid_tolerance){error("Al thickness mismatch");}
+save(v4models+"/F3_m16.fsp");
+if(fileexists(v4models+"/F3_t100.fsp")){error("Refusing overwrite F3_t100");}
+load("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/models/p0_uniform_n_20260927_r01/F3.fsp");switchtolayout;
+setnamed("FDTD","simulation time",100e-15);
+if(abs(getnamed("spacer_1","y span")-17*p.nm)>p.grid_tolerance){error("Upper thickness mismatch");}if(abs(getnamed("Al_superlens","y span")-8*p.nm)>p.grid_tolerance){error("Al thickness mismatch");}
+save(v4models+"/F3_t100.fsp");
+if(fileexists(v4models+"/F2_m16.fsp")){error("Refusing overwrite F2_m16");}
+load("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/models/p0_uniform_n_20260927_r01/F2.fsp");switchtolayout;
+setnamed("PR_top_mesh","dx",p.nm/16);setnamed("PR_top_mesh","dy",p.nm/16);
+setnamed("Al_interface_gridlocked","dx",p.nm/16);setnamed("Al_interface_gridlocked","dy",p.nm/16);
+setnamed("mask_left_edge_mesh","dx",p.nm/16);setnamed("mask_left_edge_mesh","dy",p.nm/16);
+setnamed("mask_right_edge_mesh","dx",p.nm/16);setnamed("mask_right_edge_mesh","dy",p.nm/16);
+setnamed("meta_matching_layer_mesh","dx",p.nm/16);setnamed("meta_matching_layer_mesh","dy",p.nm/16);
+setnamed("FDTD","min mesh step",p.nm/16/2);
+setnamed("FDTD","simulation time",50e-15);
+if(abs(getnamed("spacer_1","y span")-17*p.nm)>p.grid_tolerance){error("Upper thickness mismatch");}if(abs(getnamed("Al_superlens","y span")-8*p.nm)>p.grid_tolerance){error("Al thickness mismatch");}
+save(v4models+"/F2_m16.fsp");
+if(fileexists(v4models+"/U6_m16.fsp")){error("Refusing overwrite U6_m16");}
+load("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/models/p0_uniform_n_20260927_r01/U6.fsp");switchtolayout;
+setnamed("PR_top_mesh","dx",p.nm/16);setnamed("PR_top_mesh","dy",p.nm/16);
+setnamed("Al_interface_gridlocked","dx",p.nm/16);setnamed("Al_interface_gridlocked","dy",p.nm/16);
+setnamed("mask_left_edge_mesh","dx",p.nm/16);setnamed("mask_left_edge_mesh","dy",p.nm/16);
+setnamed("mask_right_edge_mesh","dx",p.nm/16);setnamed("mask_right_edge_mesh","dy",p.nm/16);
+setnamed("meta_matching_layer_mesh","dx",p.nm/16);setnamed("meta_matching_layer_mesh","dy",p.nm/16);
+setnamed("FDTD","min mesh step",p.nm/16/2);
+setnamed("FDTD","simulation time",50e-15);
+if(abs(getnamed("spacer_1","y span")-17*p.nm)>p.grid_tolerance){error("Upper thickness mismatch");}if(abs(getnamed("Al_superlens","y span")-8*p.nm)>p.grid_tolerance){error("Al thickness mismatch");}
+save(v4models+"/U6_m16.fsp");
+if(fileexists(v4models+"/finite_F3.fsp")){error("Refusing overwrite finite_F3");}
+load("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/models/meta_finite/meta_finite9_mesh1over14_20260925_r01/homogeneous.fsp");switchtolayout;
+duv_set_nk("DUV_V4_F3",1.675,0);setnamed("spacer_1","material","DUV_V4_F3");
+setnamed("FDTD","simulation time",50e-15);
+if(abs(getnamed("spacer_1","y span")-17*p.nm)>p.grid_tolerance){error("Upper thickness mismatch");}if(abs(getnamed("Al_superlens","y span")-8*p.nm)>p.grid_tolerance){error("Al thickness mismatch");}
+save(v4models+"/finite_F3.fsp");
+write(v4stage+"/preflight_status.txt","COMPLETE_LAYOUT_ONLY","overwrite");

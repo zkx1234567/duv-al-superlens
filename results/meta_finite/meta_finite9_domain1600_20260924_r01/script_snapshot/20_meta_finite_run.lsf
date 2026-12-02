@@ -1,0 +1,26 @@
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf");
+p=duv_case("case_C_realistic_optimized");
+stage=p.project_root+"/results/meta_finite/"+p.meta_finite_domain_run_id;
+models=p.project_root+"/models/meta_finite/"+p.meta_finite_domain_run_id;
+tag="homogeneous";if(finite_meta_case==2){tag="patterned_h16";}
+fsp=models+"/"+tag+".fsp";ready=0;
+if(fileexists(fsp)){load(fsp);ready=havedata("PR_field");}
+if(ready==0){
+ load(p.project_root+"/models/meta_finite/"+p.meta_finite_run_id+"/"+tag+".fsp");switchtolayout;
+ halfdomain=p.finite_check_x_span_nm*p.nm/2;
+ setnamed("FDTD","x span",2*halfdomain);
+ setnamed("finite_TFSF","x span",p.finite_check_source_span_nm*p.nm);
+ setnamed("common_buffer_mesh","x span",2*halfdomain);
+ setnamed("PR_bulk","x min",-halfdomain);setnamed("PR_bulk","x max",halfdomain);
+ setnamed("substrate","x min",-halfdomain);setnamed("substrate","x max",halfdomain);
+ setnamed("photoresist","x min",-halfdomain);setnamed("photoresist","x max",halfdomain);
+ setnamed("Al_superlens","x min",-halfdomain);setnamed("Al_superlens","x max",halfdomain);
+ setnamed("mask_left","x min",-halfdomain);setnamed("mask_right","x max",halfdomain);
+ if(finite_meta_case==1){setnamed("spacer_1","x min",-halfdomain);setnamed("spacer_1","x max",halfdomain);}
+ if(finite_meta_case==2){setnamed("outer_SiO2_left","x min",-halfdomain);setnamed("outer_SiO2_right","x max",halfdomain);}
+ write(stage+"/"+tag+"_geometry_note.txt","Combined domain/TFSF boundary sensitivity. Domain nm="+num2str(getnamed("FDTD","x span")/p.nm)+"; source span nm="+num2str(getnamed("finite_TFSF","x span")/p.nm)+"; time fs="+num2str(getnamed("FDTD","simulation time")/1e-15)+". Central relief and all analysis monitors unchanged.","overwrite");
+ save(fsp);write(stage+"/"+tag+"_progress.txt","SOLVER_RUNNING","overwrite");run;save(fsp);
+}
+if(havedata("PR_field")==0){write(stage+"/"+tag+"_progress.txt","FAILED_NO_PR_FIELD","overwrite");break;}
+write(stage+"/"+tag+"_progress.txt","COMPLETE","overwrite");

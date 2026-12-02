@@ -1,0 +1,35 @@
+uniform control rows in CSV: 15 (controls=13)
+S4 F3_ref: tex step 1/14; CSV first_depth_nm=0.142857 (step=0.071429)
+S4 F2_ref: tex step 1/14; CSV first_depth_nm=0.142857 (step=0.071429)
+S4 U6_ref: tex step 1/14; CSV first_depth_nm=0.142857 (step=0.071429)
+S4 F3_m12: tex step 1/12; CSV first_depth_nm=0.083333 (step=0.083333)
+S4 F3_m16: tex step 1/16; CSV first_depth_nm=0.125000 (step=0.062500)
+S4 F3_t100: tex step 1/14; CSV first_depth_nm=0.142857 (step=0.071429)
+S4 F2_m16: tex step 1/16; CSV first_depth_nm=0.125000 (step=0.062500)
+S4 U6_m16: tex step 1/16; CSV first_depth_nm=0.125000 (step=0.062500)
+finite tags: ['finite_F3', 'finite_SiO2', 'finite_h16']; rows=162
+termination tags: ['T0', 'T2', 'T4', 'T6']; rows=216
+half-span -> tag (from p0_exact_numerical_table): {'260': 'T2', '340': 'T4', '420': 'T6'}
+  L=180 (T0) z=0.5 left peak x=-157.071; z=5: -158.000; z=10: -158.143; local half-peak CD=22.158
+  L=260 (T2) z=0.5 left peak x=-157.143; z=5: -157.571; z=10: -157.214; local half-peak CD=22.327
+  L=340 (T4) z=0.5 left peak x=-157.071; z=5: -157.500; z=10: -157.143; local half-peak CD=22.223
+  L=420 (T6) z=0.5 left peak x=-157.071; z=5: -157.500; z=10: -157.143; local half-peak CD=22.220
+termination increments: 180->260 = 4.576 (tex 4.576); 340->420 = 0.046 (tex 0.046)
+h16 vs SiO2 d0.3: +42.46% (tex 42.5%)
+h16 vs F3  d0.3: +21.01% (tex 21.0%)
+pre-Al Ex0: 0.44210 -> 0.39115 (tex 0.44210 -> 0.39115)
+pre-Al Ex1: 0.17961 -> 0.22858 (tex 0.17961 -> 0.22858)
+ratio Ex1/Ex0: 0.40626 -> 0.58439 (tex 0.40626 -> 0.58439)
+H1: 1.11292, 1.11292 (tex both ~1.11292)
+best sampled uniform control per metric: {'C03_depth_nm': 'F3', 'C1over3_depth_nm': 'F3', 'C04_depth_nm': 'F3', 'C05_depth_nm': 'F2', 'C_top': 'F2', 'C_avg20': 'F3', 'T': 'U7'}
+finite_F3_threshold_depths.csv: d0.3=11.382 (tex F3 11.382 / h16 14.027)
+finite_h16_threshold_depths.csv: d0.3=14.027 (tex F3 11.382 / h16 14.027)
+Al summary variants: ['Al7', 'Al9', 'nominal_h16']
+Fig05_offset_contrast.txt: 0.5000 0.9204 0.8866 0.8866; 5.0000 0.9230 0.8754 0.8754; 10.0000 0.5677 0.5315 0.5315; 15.0000 0.2512 0.2339 0.2339; 20.0000 0.0870 0.0806 0.0806; 30.0000 -0.0082 -0.0081 -0.0081
+Fig06_Al_contrast.txt: 0.5000 0.8155 0.9204 0.8317; 5.0000 0.9032 0.9230 0.6236; 10.0000 0.6320 0.5677 0.2749; 15.0000 0.3359 0.2512 0.0766; 20.0000 0.1553 0.0870 -0.0002; 30.0000 0.0185 -0.0082 -0.0237
+tolerance rows=24; by parameter={'width': 6, 'etch': 5, 'offset': 6, 'Al': 4, 'spacer': 3}; status={'success': 22, 'invalid': 2}; valid_tradeoff={'1': 22, '0': 2}
+  not valid: offset delta=-5 EED=10.673
+  not valid: offset delta=5 EED=10.673
+Q_reference values: ['2234.733322405644']
+
+TABLE CELLS CHECKED: 279; HARD MISMATCHES: 0

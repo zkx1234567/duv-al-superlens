@@ -1,0 +1,6 @@
+stage1_records=243
+unique_keys=243
+model_hashes_checked=264
+stage1_file_log_merge_issues=0
+stage2_solver_logs=12
+stage2_failed_logs=0

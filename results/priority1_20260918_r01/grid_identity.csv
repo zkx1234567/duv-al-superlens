@@ -1,0 +1,7 @@
+case,control,nx,ny,max_delta_x_nm,max_delta_y_nm,max_delta_geometry_nm,passed
+case_A_literature_simplified,TM,161,677,0,0,0,1
+case_A_literature_simplified,TE,161,677,0,0,0,1
+case_A_literature_simplified,noAl_TM,161,677,0,0,0,1
+case_B_same_geometry_real_material,TM,161,677,0,0,0,1
+case_B_same_geometry_real_material,TE,161,677,0,0,0,1
+case_B_same_geometry_real_material,noAl_TM,161,677,0,0,0,1

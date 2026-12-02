@@ -1,0 +1,37 @@
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/06_effective_exposure_depth.lsf");
+function audit_slice(depth,nm,amplitude) {
+ ax=pinch(getdata("PR_field","x")); ay=pinch(getdata("PR_field","y"));
+ ai=pinch(getelectric("PR_field"))/amplitude^2; av=matrix(length(ax));
+ pos=-depth*nm; found=0;
+ for(ak=1:length(ay)-1){
+  if((pos>=ay(ak))&(pos<=ay(ak+1))){av=pinch(ai(1:length(ax),ak))+(pinch(ai(1:length(ax),ak+1))-pinch(ai(1:length(ax),ak)))*(pos-ay(ak))/(ay(ak+1)-ay(ak)); found=1;}
+ }
+ if(found==0){error("Audit depth outside recorded field.");}
+ ar=struct; ar.x=ax; ar.v=av; return ar;
+}
+function audit_integral(ax,av) {
+ aq=0; for(ak=1:length(ax)-1){aq=aq+0.5*(av(ak)+av(ak+1))*(ax(ak+1)-ax(ak));} return aq;
+}
+p=duv_case("case_C_realistic_optimized");
+stage=p.project_root+"/results/"+p.finite_meshcheck_run_id;
+models=p.project_root+"/models/"+p.finite_meshcheck_run_id;
+basefile=p.project_root+"/models/"+p.finite_run_id+"/9_line_TM_Al.fsp";
+af=stage+"/profile_stability.csv";
+write(af,"variant,depth_nm,max_abs_I_delta,relative_max_I_delta,relative_L2_I_delta,delta_center_C,raw_x_grid_identical,base_peak_I","overwrite");
+tagsa=cell(1); tagsa{1}="9_line_mesh0p10";
+for(ad=1:length(p.finite_depths_nm)){
+ depth=p.finite_depths_nm(ad); load(basefile); br=audit_slice(depth,p.nm,p.incident_amplitude);
+ maska=find(abs(br.x)<=p.finite_analysis_halfspan_nm*p.nm); ax=br.x(maska); bv=br.v(maska);
+ bc=duv_sample(ax,bv,0); bd=(duv_sample(ax,bv,-p.pitch/2)+duv_sample(ax,bv,p.pitch/2))/2; bC=(bc-bd)/(bc+bd);
+ for(at=1:1){
+  load(models+"/"+tagsa{at}+".fsp"); nr=audit_slice(depth,p.nm,p.incident_amplitude);
+  samegrid=0; if(length(br.x)==length(nr.x)){samegrid=max(abs(br.x-nr.x))<p.grid_tolerance;}
+  if(samegrid){nv=nr.v(maska);} else {nv=interp(nr.v,nr.x,ax);}
+  nc=duv_sample(ax,nv,0); nd=(duv_sample(ax,nv,-p.pitch/2)+duv_sample(ax,nv,p.pitch/2))/2; nC=(nc-nd)/(nc+nd);
+  dif=nv-bv; maxdif=max(abs(dif)); relL2=sqrt(audit_integral(ax,dif^2)/audit_integral(ax,bv^2));
+  write(af,tagsa{at}+","+num2str(depth)+","+num2str(maxdif)+","+num2str(maxdif/max(bv))+","+num2str(relL2)+","+num2str(abs(nC-bC))+","+num2str(samegrid)+","+num2str(max(bv)));
+ }
+}
+
+write(stage+"/audit_status.txt","COMPLETE","overwrite");

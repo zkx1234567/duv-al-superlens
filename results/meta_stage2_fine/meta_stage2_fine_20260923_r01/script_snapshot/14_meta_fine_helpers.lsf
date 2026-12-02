@@ -1,0 +1,24 @@
+function meta_fine_plan(p){
+ seeds=p.meta2_fine_candidates;
+ fills=(min(seeds(1:size(seeds,1),1))-p.meta2_fill_radius):p.meta2_fill_step:(max(seeds(1:size(seeds,1),1))+p.meta2_fill_radius);
+ depths=max([0,min(seeds(1:size(seeds,1),2))-p.meta2_etch_radius_nm]):p.meta2_etch_step_nm:min([p.t_spacer1/p.nm,max(seeds(1:size(seeds,1),2))+p.meta2_etch_radius_nm]);
+ offsets=(min(seeds(1:size(seeds,1),3))-p.meta2_offset_radius_nm):p.meta2_offset_step_nm:(max(seeds(1:size(seeds,1),3))+p.meta2_offset_radius_nm);
+ vals=matrix(length(fills)*length(depths)*length(offsets),6); nn=0;
+ for(oi=1:length(offsets)){for(fi=1:length(fills)){for(di=1:length(depths)){
+  included=0;
+  for(si=1:size(seeds,1)){
+   if((abs(fills(fi)-seeds(si,1))<=p.meta2_fill_radius+1e-9)&(abs(depths(di)-seeds(si,2))<=p.meta2_etch_radius_nm+1e-9)&(abs(offsets(oi)-seeds(si,3))<=p.meta2_offset_radius_nm+1e-9)){included=1;}
+  }
+  if(included&(fills(fi)>0)&(fills(fi)<1)){
+   nn=nn+1; vals(nn,1)=oi;vals(nn,2)=fi;vals(nn,3)=di;vals(nn,4)=fills(fi);vals(nn,5)=depths(di);vals(nn,6)=offsets(oi);
+  }
+ }}}
+ return vals(1:nn,1:6);
+}
+function meta_fine_build(p,fill,etch,offset){
+ relative=meta_build(p,fill,etch,offset); locked=p.nm/ceil(p.nm/p.mesh);
+ lo=p.t_spacer2+p.t_Al-p.meta2_relief_padding_nm*p.nm;
+ hi=p.t_spacer2+p.t_Al+p.t_spacer1+p.meta2_relief_padding_nm*p.nm;
+ duv_local_mesh("meta_matching_layer_mesh",-p.pitch/2,p.pitch/2,lo,hi,locked,locked);
+ return relative;
+}

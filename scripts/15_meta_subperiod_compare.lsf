@@ -1,0 +1,16 @@
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");feval("scripts/00_parameters.lsf");feval("scripts/06_effective_exposure_depth.lsf");p=duv_case("case_C_realistic_optimized");stage=p.project_root+"/results/meta_subperiod";
+if(fileexists(stage+"/STOP.txt")){break;}
+report=stage+"/subperiod_report.md";
+write(report,"# Subperiod pilot: fixed mask cell"+endl+endl+"Mask period 40 nm, CD 20 nm, Al 8 nm, PR 60 nm, direct Al/PR contact. SiO2 fill 0.65 and etch 16 nm held fixed. Each subperiod has three relative offsets: 0, period/4, period/2. All extraction uses LSF, identical source amplitude and original Case C Q_reference."+endl+endl+"|Meta period nm|Offset nm|Ctop|EED nm|Cavg20|CDtop nm|Energy error|EED / homogeneous|EED / P40|Feasible|"+endl+"|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|","overwrite");
+write(stage+"/subperiod_summary.csv","period_nm,fill,etch_nm,offset_nm,Ctop,EED_nm,Cavg20,CDtop_nm,energy_error,EED_ratio_homogeneous,EED_ratio_P40,feasible","overwrite");
+for(si=1:length(p.meta_subperiods_nm)){
+ directory=stage+"/"+p.meta_subperiod_run_id+"_p"+num2str(p.meta_subperiods_nm(si));
+ if(replacestring(read(directory+"/progress.txt"),endl,"")!="COMPLETE"){break;}
+ for(oi=1:length(p.meta_subperiod_offset_fractions)){
+  vv=pinch(readdata(directory+"/offset"+num2str(oi)+"_numeric.txt"));line=num2str(vv(1));for(jj=2:12){if(jj==8){line=line+","+duv_value(vv(jj),vv(jj)>=0);}else{line=line+","+num2str(vv(jj));}}write(stage+"/subperiod_summary.csv",line);
+  line="|"+num2str(vv(1));for(jj=4:12){if(jj==8){line=line+"|"+duv_value(vv(jj),vv(jj)>=0);}else{line=line+"|"+num2str(vv(jj));}}write(report,line+"|");
+ }
+}
+write(report,endl+"## Scope and interpretation"+endl+"This is a pilot at the P40 working candidate fill and etch depth, not a complete optimization of P20 or P10. No improvement in this pilot does not prove those periods cannot work. Conversely, an apparent advantage requires local optimization and mesh confirmation before selection."+endl+"At P20 the trench width is 7 nm; at P10 it is 3.5 nm, below the preferred 5 nm feature size. All cells keep the original 40 nm mask. Three-dimensional fabrication and roughness effects are not modeled. Spatial harmonics remain referenced to the 40 nm mask cell. Nominal mesh 0.075 nm is locked to 1/14 nm; finer-period corner placement needs separate convergence if shortlisted. No material replacement, full H(kx) or finite-mask jobs launched.");
+write(stage+"/comparison_complete.txt","COMPLETE","overwrite");
+

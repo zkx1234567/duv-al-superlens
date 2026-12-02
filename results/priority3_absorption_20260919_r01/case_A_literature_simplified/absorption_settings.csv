@@ -1,0 +1,9 @@
+setting,value,unit
+method,net_Poynting_flux_difference,text
+normalization,Lumerical_transmission_source_power,text
+flux_plane_offset,0.5000000000000000,nm
+mesh_refinement,conformal variant 0,text
+mesh_target,0.1500000000000000,nm
+mesh_actual,0.1428571428571428,nm
+time_window,100,fs
+auto_shutoff,0,fraction

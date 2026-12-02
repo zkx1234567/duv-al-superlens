@@ -1,0 +1,15 @@
+# Candidate 17 nm convergence extension: 0.10 nm grid versus 0.125 nm.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/00_case_builder.lsf"); feval("scripts/02_local_mesh_functions.lsf");
+feval("scripts/06_effective_exposure_depth.lsf"); feval("scripts/07_harmonic_transfer.lsf"); feval("scripts/08_absorption_helpers.lsf");
+p=duv_p2(duv_case("case_B_same_geometry_real_material")); p.run_id="priority5_spacer_sweep_20260920_r01"; p.t_Al=8*p.nm; p.t_spacer2=0; p.t_spacer1=17*p.nm;
+p.mesh=0.10*p.nm; p.mesh_refinement="conformal variant 0"; p.simulation_time=50e-15; p.auto_shutoff=0; p.absorption_flux_offset=0.5*p.nm;
+p.model_dir=p.project_root+"/models/"+p.run_id+"/"+p.case_name; p.result_dir=p.project_root+"/results/"+p.run_id+"/"+p.case_name; stage=p.project_root+"/results/"+p.run_id;
+fsp=p.model_dir+"/Al_8nm_lower_0nm_upper_17nm_mesh_0p10nm.fsp"; ready=0; if(fileexists(fsp)){load(fsp); ready=havedata("budget_PR_bottom");}
+if(ready==0){duv_p2_build_gridlocked(p); duv_add_budget_monitors(p); save(fsp); ts=now; run; wall=(now-ts)/1000; save(fsp); write(p.result_dir+"/Al_8nm_lower_0nm_upper_17nm_mesh_0p10nm_wall_s.txt",num2str(wall),"overwrite");}
+m10=duv_metrics(p); h10=duv_harmonics(p); b10=duv_budget_vector(p); c10=duv_sample(m10.z,m10.C,p.compare_depth_nm);
+load(p.model_dir+"/Al_8nm_lower_0nm_upper_refined_17nm.fsp"); m125=duv_metrics(p); h125=duv_harmonics(p); b125=duv_budget_vector(p); c125=duv_sample(m125.z,m125.C,p.compare_depth_nm);
+f=stage+"/candidate_17_fine_convergence.csv"; write(f,"upper_spacer_nm,mesh_1_nm,mesh_2_nm,C_mesh_1,C_mesh_2,delta_C,C_pass,C_avg_mesh_2,EED_mesh_1_nm,EED_mesh_2_nm,delta_EED_nm,CD_optical_top_mesh_2_nm,CD_top_valid_mesh_2,CD_full_depth_valid_mesh_2,H1_mesh_1,H1_mesh_2,delta_H1,R_mesh_2,T_mesh_1,T_mesh_2,delta_T,A_Cr_mesh_2,A_Al_mesh_2,A_PR_mesh_2,energy_error_mesh_1,energy_error_mesh_2","overwrite");
+write(f,"17,0.125,0.10,"+num2str(c125)+","+num2str(c10)+","+num2str(abs(c10-c125))+","+num2str(abs(c10-c125)<0.005)+","+num2str(m10.C_avg)+","+num2str(m125.EED)+","+num2str(m10.EED)+","+num2str(abs(m10.EED-m125.EED))+","+duv_value(m10.CD(1),m10.CD(1)>=0)+","+num2str(m10.CD(1)>=0)+","+num2str(min(m10.CD)>=0)+","+num2str(abs(h125.H(h125.first)))+","+num2str(abs(h10.H(h10.first)))+","+num2str(abs(abs(h10.H(h10.first))-abs(h125.H(h125.first))))+","+num2str(b10(1))+","+num2str(b125(2))+","+num2str(b10(2))+","+num2str(abs(b10(2)-b125(2)))+","+num2str(b10(3))+","+num2str(b10(4))+","+num2str(b10(5))+","+num2str(b125(7))+","+num2str(b10(7)));
+duv_write_depth(stage+"/preferred_candidate_depth_profile_mesh_0p10nm.csv",m10);
+write(stage+"/progress.txt","PRIORITY 5 CANDIDATE 17 NM 0P10 NM CONVERGENCE COMPLETE","overwrite");

@@ -1,0 +1,6 @@
+p9_meshpost_error="";
+try {
+ feval("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/10_finite_mesh_postprocess.lsf");
+ feval("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/10_finite_mesh_audit.lsf");
+} catch(p9_meshpost_error);
+write("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/results/priority9_mesh_20260921_r01/postprocess_error.txt",p9_meshpost_error,"overwrite");

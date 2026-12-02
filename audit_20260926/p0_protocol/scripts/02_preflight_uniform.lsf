@@ -1,0 +1,17 @@
+# Layout preparation only, coarse grid fixed in 00_p0_config.lsf.
+feval("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/audit_20260926/p0_protocol/scripts/00_p0_config.lsf");
+feval(root+"/scripts/00_case_builder.lsf");
+write(uniformout+"/preflight_status.txt","BUILDING_LAYOUTS_NO_SOLVE","overwrite");
+write(uniformout+"/coarse_manifest.csv","tag,n,k,fsp,thickness_nm,source_amplitude,polarization_angle,lambda_nm,Al_nm,mesh_dx_nm,mesh_dy_nm","overwrite");
+for(ui=1:length(coarsen)){
+ load(uniformref);switchtolayout;
+ tag="U"+num2str(ui);fsp=uniformmodels+"/"+tag+".fsp";
+ if(fileexists(fsp)){write(uniformout+"/preflight_status.txt","FAILED_OUTPUT_EXISTS","overwrite");break;}
+ duv_set_nk("DUV_P0_uniform",coarsen(ui),uniform_k);setnamed("spacer_1","material","DUV_P0_uniform");
+ ok=(abs(getnamed("spacer_1","y span")-p.t_spacer1)<p.grid_tolerance)&(abs(getnamed("Al_superlens","y span")-p.t_Al)<p.grid_tolerance)&(getnamed("DUV_plane_wave","polarization angle")==0);
+ if(ok==0){write(uniformout+"/preflight_status.txt","FAILED_GEOMETRY","overwrite");break;}
+ save(fsp);
+ write(uniformout+"/coarse_manifest.csv",tag+","+num2str(coarsen(ui))+","+num2str(uniform_k)+","+fsp+","+num2str(getnamed("spacer_1","y span")/p.nm)+","+num2str(getnamed("DUV_plane_wave","amplitude"))+","+num2str(getnamed("DUV_plane_wave","polarization angle"))+","+num2str(getnamed("DUV_plane_wave","wavelength start")/p.nm)+","+num2str(getnamed("Al_superlens","y span")/p.nm)+","+num2str(getnamed("meta_matching_layer_mesh","dx")/p.nm)+","+num2str(getnamed("meta_matching_layer_mesh","dy")/p.nm));
+ nf=getfdtdindex("DUV_P0_uniform",c/p.lambda0,c/p.lambda0,c/p.lambda0);write(uniformout+"/"+tag+"_material_check.txt","n_fit="+num2str(real(nf))+"; k_fit="+num2str(imag(nf))+"; only spacer_1 material changed; original mesh objects/source/Al/PR/mask/monitors inherited from g1","overwrite");
+}
+write(uniformout+"/preflight_status.txt","PASS_LAYOUT_ONLY","overwrite");

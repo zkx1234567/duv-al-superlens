@@ -1,0 +1,43 @@
+# Shared Priority 6 single-run driver. Wrapper must define p6_tag,
+# p6_mesh_nm, p6_time_fs, p6_polarization and p6_include_Al.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/00_case_builder.lsf");
+feval("scripts/02_local_mesh_functions.lsf"); feval("scripts/06_effective_exposure_depth.lsf");
+feval("scripts/07_harmonic_transfer.lsf"); feval("scripts/08_absorption_helpers.lsf");
+p=duv_p2(duv_case("case_C_realistic_optimized")); p.run_id="priority6_case_C_20260920_r01";
+p.mesh=p6_mesh_nm*p.nm; p.mesh_refinement="conformal variant 0";
+p.simulation_time=p6_time_fs*1e-15; p.auto_shutoff=0; p.absorption_flux_offset=0.5*p.nm;
+p.polarization=p6_polarization; p.include_Al=p6_include_Al;
+p.model_dir=p.project_root+"/models/"+p.run_id+"/"+p.case_name;
+p.result_dir=p.project_root+"/results/"+p.run_id+"/"+p.case_name;
+stage=p.project_root+"/results/"+p.run_id;
+write(stage+"/progress_"+p6_tag+".txt",p6_tag+" PARAMETERS READY","overwrite");
+fsp=p.model_dir+"/"+p6_tag+".fsp"; ready=0;
+if(fileexists(fsp)){load(fsp); ready=havedata("budget_PR_bottom");}
+wall=0;
+if(ready==0){
+ duv_p2_build_gridlocked(p); duv_add_budget_monitors(p); save(fsp);
+ write(stage+"/progress_"+p6_tag+".txt",p6_tag+" SOLVER STARTED","overwrite");
+ ts=now; run; wall=(now-ts)/1000; save(fsp);
+ write(p.result_dir+"/"+p6_tag+"_wall_s.txt",num2str(wall),"overwrite");
+} else {wall=readdata(p.result_dir+"/"+p6_tag+"_wall_s.txt");}
+m=duv_metrics(p); write(stage+"/progress_"+p6_tag+".txt",p6_tag+" METRICS READY","overwrite");
+xh=pinch(getdata("E_before_Al","x")); xho=pinch(getdata("E_after_Al","x"));
+if((length(xh)!=length(xho))|(max(abs(xh-xho))>p.grid_tolerance)){error("H1 monitor grids differ.");}
+hcomp="Ex"; if(p.polarization=="TE"){hcomp="Ez";}
+hvi=pinch(getdata("E_before_Al",hcomp)); hvo=pinch(getdata("E_after_Al",hcomp)); hkx=2*pi/p.pitch;
+hfi=hvi*exp(-1i*hkx*xh); hfo=hvo*exp(-1i*hkx*xh); hai=0; hao=0;
+for(hj=1:length(xh)-1){hai=hai+0.5*(hfi(hj)+hfi(hj+1))*(xh(hj+1)-xh(hj)); hao=hao+0.5*(hfo(hj)+hfo(hj+1))*(xh(hj+1)-xh(hj));}
+h1=abs(hao/hai); write(stage+"/progress_"+p6_tag+".txt",p6_tag+" H1 READY","overwrite");
+b=duv_budget_vector(p); write(stage+"/progress_"+p6_tag+".txt",p6_tag+" BUDGET READY","overwrite");
+ct=duv_sample(m.z,m.C,p.compare_depth_nm); cdv=duv_sample(m.z,m.CD,p.compare_depth_nm);
+write(stage+"/progress_"+p6_tag+".txt",p6_tag+" SAMPLES READY","overwrite");
+out=p.result_dir+"/"+p6_tag+"_metrics.csv";
+write(out,"case,polarization,control,include_Al,material_profile,period_nm,mask_CD_nm,Al_slot_nm,upper_spacer_nm,lower_spacer_nm,mesh_target_nm,time_window_fs,C_target_at_0p5nm,C_target_avg,EED_nm,CD_optical_at_0p5nm,CD_top_valid,CD_full_depth_valid,H1_abs,R,T,A_Cr,A_Al,A_PR,A_other,energy_sum,energy_error,wall_s","overwrite");
+write(stage+"/progress_"+p6_tag+".txt",p6_tag+" HEADER READY","overwrite");
+row=p.case_name+","+p.polarization+","+p6_tag+","+num2str(p.include_Al)+","+p.material_profile+","+num2str(p.pitch/p.nm)+","+num2str(p.cd/p.nm)+","+num2str(p.t_Al/p.nm)+","+num2str(p.t_spacer1/p.nm)+","+num2str(p.t_spacer2/p.nm)+","+num2str(p.mesh/p.nm)+","+num2str(p.simulation_time/1e-15);
+row=row+","+num2str(ct)+","+num2str(m.C_avg)+","+num2str(m.EED)+","+duv_value(cdv,cdv>=0)+","+num2str(cdv>=0)+","+num2str(min(m.CD)>=0)+","+num2str(h1)+","+num2str(b(1))+","+num2str(b(2))+","+num2str(b(3))+","+num2str(b(4))+","+num2str(b(5))+","+num2str(b(6))+","+num2str(1-b(7))+","+num2str(b(7))+","+num2str(wall);
+write(stage+"/progress_"+p6_tag+".txt",p6_tag+" ROW READY","overwrite");
+write(out,row); duv_write_depth(p.result_dir+"/"+p6_tag+"_depth.csv",m);
+write(stage+"/progress_"+p6_tag+".txt",p6_tag+" COMPLETE","overwrite");
+?p6_tag+" COMPLETE";

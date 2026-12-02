@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites testcount="1" failures="0" errors="1">
+    <testsuite name="14_meta_mesh_compare_driver" tests="1">
+        <testcase name="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/14_meta_mesh_compare_driver.lsf" failures="0" errors="1">
+            <error result="error" message="Error: E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/14_meta_mesh_compare.lsf line 38: syntax error, variables cannot be assigned to built-in script functions. 'dir' is a built-in script function.&#10;" buffer="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/14_meta_mesh_compare.lsf" file="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/14_meta_mesh_compare.lsf" line="2"/>
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,45 @@
+# Set meta2_mesh_id=1..3 in independent wrapper. All science remains in LSF.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/00_case_builder.lsf");
+feval("scripts/02_local_mesh_functions.lsf"); feval("scripts/06_effective_exposure_depth.lsf");
+feval("scripts/07_harmonic_transfer.lsf"); feval("scripts/08_absorption_helpers.lsf");
+feval("scripts/11_meta_builder.lsf"); feval("scripts/11_meta_metrics.lsf");
+p=duv_p2(duv_case("case_C_realistic_optimized"));
+p.run_id=p.meta2_mesh_run_id+"_m"+num2str(meta2_mesh_id);
+p.result_dir=p.project_root+"/results/meta_stage2_fine/"+p.run_id;
+p.model_dir=p.project_root+"/models/meta_stage2/"+p.run_id;
+p.mesh=p.meta2_mesh_levels_nm(meta2_mesh_id)*p.nm; p.mesh_refinement="conformal variant 0";
+p.simulation_time=p.meta_time_fs*1e-15; p.auto_shutoff=0;
+locked=p.nm/ceil(p.nm/p.mesh);
+write(p.result_dir+"/progress.txt","READ_REFERENCE","overwrite");
+load(p.meta_baseline_fsp); reference=meta_measure(p,0,p.result_dir+"/original_Case_C");
+write(p.result_dir+"/metrics.csv","requested_mesh_nm,locked_override_nm,"+meta_header(),"overwrite");
+for(geo_id=1:size(p.meta2_mesh_geometries,1)){
+ fill=p.meta2_mesh_geometries(geo_id,1); etch=p.meta2_mesh_geometries(geo_id,2); offset=p.meta2_mesh_geometries(geo_id,3);
+ tag="g"+num2str(geo_id); prefix=p.result_dir+"/"+tag; fsp=p.model_dir+"/"+tag+".fsp";
+ write(p.result_dir+"/progress.txt",tag+" RUNNING","overwrite"); ready=0;
+ if(fileexists(fsp)){load(fsp); ready=havedata("budget_PR_bottom");}
+ if(ready==0){
+  actualoffset=meta_build(p,fill,etch,offset);
+  # Same override box for homogeneous control and all relief candidates.
+  upper_start=p.t_spacer2+p.t_Al; upper_end=upper_start+p.t_spacer1;
+  padding=p.meta2_relief_padding_nm*p.nm;
+  duv_local_mesh("meta_matching_layer_mesh",-p.pitch/2,p.pitch/2,upper_start-padding,upper_end+padding,locked,locked);
+  geometry="fill="+num2str(fill)+"; etch_nm="+num2str(etch)+"; actual_relative_offset_nm="+num2str(actualoffset/p.nm)+"; nominal_mesh_nm="+num2str(p.mesh/p.nm)+"; locked_step_nm="+num2str(locked/p.nm)+"; refinement="+p.mesh_refinement+"; time_fs="+num2str(p.simulation_time/1e-15);
+  ?geometry; write(prefix+"_geometry_mesh.txt",geometry,"overwrite");
+  save(fsp); run; save(fsp);
+ }
+ measured=meta_measure(p,reference.qref,prefix);
+ write(p.result_dir+"/metrics.csv",num2str(p.mesh/p.nm)+","+num2str(locked/p.nm)+","+meta_row(p,tag,fill,etch,offset,measured,reference,0));
+ gx=pinch(getresult("FDTD","x")); gy=pinch(getresult("FDTD","y"));
+ write(prefix+"_grid.csv","axis,coordinate_nm","overwrite");
+ for(gi=1:length(gx)){write(prefix+"_grid.csv","x,"+num2str(gx(gi)/p.nm));}
+ for(gi=1:length(gy)){write(prefix+"_grid.csv","y,"+num2str(gy(gi)/p.nm));}
+ numeric=[measured.Ctop,measured.EED,measured.CDtop,measured.Cavg20,measured.Cavg30,measured.H1*cos(measured.Hphase),measured.H1*sin(measured.Hphase),measured.energy_error,measured.R,measured.T];
+ for(jj=1:size(measured.probes,1)){numeric=[numeric,measured.probes(jj,2),measured.probes(jj,3),measured.probes(jj,4)];}
+ write(prefix+"_numeric.txt",num2str(numeric,"%.16g"),"overwrite");
+ write(prefix+"_validation.txt","numeric_valid="+num2str(measured.numeric_valid)+"; status="+measured.status+"; energy_error="+num2str(measured.energy_error)+"; Qref="+num2str(reference.qref)+"; fixed time; compare levels before claiming spatial convergence","overwrite");
+ if(measured.numeric_valid==0){write(p.result_dir+"/progress.txt","INVALID_NUMERIC_STOP","overwrite"); break;}
+}
+write(p.result_dir+"/validation_note.txt","Uniform and patterned cases share matching-layer override. Original Case C is re-extracted for the common Qref and baseline ratios. Local nominal settings are snapped by the existing grid-lock rule; actual axes exported. Compare same-grid baseline ratios and contrast/CD/harmonic changes. No fine scan automatically launched.","overwrite");
+write(p.result_dir+"/progress.txt","COMPLETE","overwrite");

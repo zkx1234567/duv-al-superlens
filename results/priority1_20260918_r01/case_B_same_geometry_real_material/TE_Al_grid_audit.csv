@@ -1,0 +1,2 @@
+requested_lens_slot_nm,CAD_lens_slot_nm,nearest_grid_boundary_span_nm,bottom_grid_offset_nm,top_grid_offset_nm,effective_material_tensor_thickness_status,Al_present
+13,12.99999999999998,12.99999999999999,-1.340032592335905e-13,-1.455837878093329e-13,pending_priority2_index_tensor_audit,1

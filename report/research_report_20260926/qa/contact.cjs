@@ -1,0 +1,3 @@
+const fs=require('fs'),path=require('path');const sharp=require('C:/Users/sefaf/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp');
+const qa=path.resolve('outputs/DUV_MetaSuperlens/report/research_report_20260926/qa');
+(async()=>{for(const [dir,count,cols]of [['report',15,3],['figures',10,2]]){let images=[];for(let i=1;i<=count;i++)images.push({input:await sharp(path.join(qa,dir,'page-'+i+'.png')).resize(408,528).png().toBuffer(),left:((i-1)%cols)*408,top:Math.floor((i-1)/cols)*528});await sharp({create:{width:cols*408,height:Math.ceil(count/cols)*528,channels:3,background:'white'}}).composite(images).png().toFile(path.join(qa,dir+'_contact.png'));}})();

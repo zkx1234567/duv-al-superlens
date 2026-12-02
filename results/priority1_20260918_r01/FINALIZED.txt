@@ -1,0 +1,4 @@
+FINALIZED 2026-09-19
+Priority 1 only. Preserve this stage; use a new run_id for subsequent physics or extraction changes.
+Six solved FSP files retained. Scientific extraction and plots generated in FDTD/LSF.
+Mesh/time convergence and independent absorption closure remain pending.

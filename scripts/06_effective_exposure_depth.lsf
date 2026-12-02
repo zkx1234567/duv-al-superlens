@@ -1,0 +1,78 @@
+# Functions only. Called by Priority 1; no independent solver launch.
+function duv_sample(x,v,pos) {
+    if (pos<=x(1)) {return v(1);}
+    if (pos>=x(length(x))) {return v(length(x));}
+    for (ii=1:length(x)-1) {
+        if ((pos>=x(ii))&(pos<=x(ii+1))) {
+            return v(ii)+(v(ii+1)-v(ii))*(pos-x(ii))/(x(ii+1)-x(ii));
+        }
+    }
+    return 0;
+}
+function duv_value(v,valid) {
+    if (valid==0) {return "NaN";}
+    return num2str(v);
+}
+function duv_metrics(p) {
+    x=pinch(getdata("PR_field","x"));
+    yy=pinch(getdata("PR_field","y"));
+    raw=pinch(getelectric("PR_field"))/p.incident_amplitude^2;
+    # Use only samples strictly inside the PR: no dielectric-interface mixed samples.
+    # Exclude nominal interface nodes even when roundoff makes y=-1e-22 m.
+    inds=find((yy<(-p.grid_tolerance))&(yy>(-p.t_PR+p.grid_tolerance)));
+    ny=length(inds); nx=length(x);
+    if ((ny<3)|(nx<8)) {error("Insufficient PR samples.");}
+    m=struct;
+    m.z=matrix(ny); m.C=matrix(ny); m.bright=matrix(ny); m.dark=matrix(ny);
+    m.CD=matrix(ny)-1; m.I=matrix(nx,ny); m.x=x;
+    ic=find(x,0);
+    for (jj=1:ny) {
+        j=inds(ny-jj+1);
+        v=raw(1:nx,j); m.I(1:nx,jj)=v;
+        m.z(jj)=-yy(j)/p.nm;
+        # Center of aperture and centers of opaque bars at periodic cell boundaries.
+        m.bright(jj)=duv_sample(x,v,0);
+        m.dark(jj)=(duv_sample(x,v,-p.pitch/2)+duv_sample(x,v,p.pitch/2))/2;
+        den=m.bright(jj)+m.dark(jj);
+        if (den>0) {m.C(jj)=(m.bright(jj)-m.dark(jj))/den;}
+        # Optical CD: central connected interval above 0.5*max(I(x,z)).
+        # This is independent of the contrast acceptance threshold.
+        th=p.cd_threshold_fraction*max(v);
+        left=ic; right=ic;
+        for (0;(left>1)&(v(left)>=th);0) {left=left-1;}
+        for (0;(right<nx)&(v(right)>=th);0) {right=right+1;}
+        if ((v(ic)>=th)&(v(left)<th)&(v(right)<th)&(right>left)&(th>0)) {
+            xl=x(left)+(th-v(left))*(x(left+1)-x(left))/(v(left+1)-v(left));
+            xr=x(right-1)+(th-v(right-1))*(x(right)-x(right-1))/(v(right)-v(right-1));
+            m.CD(jj)=(xr-xl)/p.nm;
+        }
+    }
+    m.C_top=m.C(1);
+    # Mean over physical PR depth, trapezoids; nearest interior values extend over
+    # the explicitly recorded top and bottom half-cell gaps.
+    cint=m.C(1)*m.z(1)+m.C(ny)*(p.t_PR/p.nm-m.z(ny));
+    for (j=1:ny-1) {cint=cint+0.5*(m.C(j)+m.C(j+1))*(m.z(j+1)-m.z(j));}
+    m.C_avg=cint/(p.t_PR/p.nm);
+    m.EED=0;
+    if (m.C(1)>=p.contrast_threshold) {
+        m.EED=p.t_PR/p.nm;
+        active=1;
+        for (j=2:ny) {
+            if ((m.C(j)<p.contrast_threshold)&(active==1)) {
+                m.EED=m.z(j-1)+(p.contrast_threshold-m.C(j-1))*(m.z(j)-m.z(j-1))/(m.C(j)-m.C(j-1));
+                active=0;
+            }
+        }
+    }
+    m.R=1+transmission("R_monitor");
+    m.T=-transmission("T_monitor");
+    m.A_residual=1-m.R-m.T;
+    return m;
+}
+function duv_write_depth(file,m) {
+    write(file,"z_nm,I_bright_norm,I_dark_norm,C_target,CD_optical_nm,CD_optical_valid","overwrite");
+    for (j=1:length(m.z)) {
+        write(file,num2str(m.z(j))+","+num2str(m.bright(j))+","+num2str(m.dark(j))+","+num2str(m.C(j))+","+duv_value(m.CD(j),m.CD(j)>=0)+","+num2str(m.CD(j)>=0));
+    }
+}
+

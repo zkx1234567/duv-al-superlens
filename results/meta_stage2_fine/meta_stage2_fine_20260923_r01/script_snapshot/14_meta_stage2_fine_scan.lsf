@@ -1,0 +1,51 @@
+# Independent offset lane selected by fine_offset_id; all extraction in LSF.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/00_case_builder.lsf"); feval("scripts/02_local_mesh_functions.lsf");
+feval("scripts/06_effective_exposure_depth.lsf"); feval("scripts/07_harmonic_transfer.lsf"); feval("scripts/08_absorption_helpers.lsf");
+feval("scripts/11_meta_builder.lsf"); feval("scripts/11_meta_metrics.lsf"); feval("scripts/14_meta_fine_helpers.lsf");
+p=duv_p2(duv_case("case_C_realistic_optimized")); p.mesh=p.meta2_fine_mesh_nm*p.nm; p.mesh_refinement="conformal variant 0";
+p.simulation_time=p.meta_time_fs*1e-15; p.auto_shutoff=0;
+plan=meta_fine_plan(p); selected=find(plan(1:size(plan,1),1)==fine_offset_id); offset=plan(selected(1),6);
+p.run_id=p.meta2_fine_run_id+"_o"+num2str(fine_offset_id);
+stage=p.project_root+"/results/meta_stage2_fine/"+p.meta2_fine_run_id;
+p.result_dir=stage+"/o"+num2str(fine_offset_id);p.model_dir=p.project_root+"/models/meta_stage2/"+p.run_id;
+if(fileexists(stage+"/STOP.txt")){write(p.result_dir+"/progress.txt","STOP_REQUESTED","overwrite");break;}
+write(p.result_dir+"/progress.txt","CONTROLS","overwrite");
+load(p.meta_baseline_fsp); original=meta_measure(p,0,p.result_dir+"/original_Case_C");
+load(p.project_root+"/models/meta_stage2/"+p.meta2_mesh_run_id+"_m2/g1.fsp"); save(p.model_dir+"/Control_A.fsp");
+reference=meta_measure(p,original.qref,p.result_dir+"/Control_A"); ax=getdata("PR_field","x");ay=getdata("PR_field","y");
+bfsp=p.model_dir+"/Control_B.fsp";ready=0;
+if(fileexists(bfsp)){load(bfsp);ready=havedata("budget_PR_bottom");}
+if(ready==0){meta_fine_build(p,0.5,0,offset);save(bfsp);run;save(bfsp);}
+control=meta_measure(p,original.qref,p.result_dir+"/Control_B");bx=getdata("PR_field","x");by=getdata("PR_field","y");gridok=0;
+if((length(ax)==length(bx))&(length(ay)==length(by))){gridok=(max(abs(ax-bx))<=p.grid_tolerance)&(max(abs(ay-by))<=p.grid_tolerance);}
+gate=gridok&meta_gate(p,reference,control);
+write(p.result_dir+"/controls.csv",meta_header(),"overwrite");
+write(p.result_dir+"/controls.csv",meta_row(p,"Control_A",0.5,0,offset,reference,reference,0));
+write(p.result_dir+"/controls.csv",meta_row(p,"Control_B",0.5,0,offset,control,reference,0));
+write(p.result_dir+"/validation_note.txt","h0_gate="+num2str(gate)+"; source/material unchanged. Matched homogeneous reference includes same relief mesh box. Qref="+num2str(original.qref)+" from original Case C. Metric EED_ratio uses matched homogeneous; extra EED_ratio_original_Case_C uses original. FOM weights and thresholds unchanged.","overwrite");
+if(gate==0){write(stage+"/STOP.txt","H0_FAILED "+p.run_id,"overwrite");write(p.result_dir+"/progress.txt","H0_FAILED","overwrite");break;}
+header=meta_header()+",EED_ratio_original_Case_C,mesh_nm";write(p.result_dir+"/points.csv",header,"overwrite");
+for(pi2=1:length(selected)){
+ ii=selected(pi2);fill=plan(ii,4);etch=plan(ii,5);offset=plan(ii,6);tag="f"+num2str(plan(ii,2))+"_h"+num2str(etch);prefix=p.result_dir+"/"+tag;fsp=p.model_dir+"/"+tag+".fsp";
+ if(fileexists(stage+"/STOP.txt")){write(p.result_dir+"/progress.txt","GLOBAL_STOP","overwrite");break;}
+ write(p.result_dir+"/progress.txt",tag+" RUNNING","overwrite");point_error="";rankv=matrix(1,9);
+ try {
+  ready=0;if(fileexists(fsp)){load(fsp);ready=havedata("budget_PR_bottom");}
+  if(ready==0){
+   relative=meta_fine_build(p,fill,etch,offset);
+   geometry="fill="+num2str(fill)+"; etch_nm="+num2str(etch)+"; ridge_minus_opening_nm="+num2str(relative/p.nm)+"; relief_max_nm="+num2str(p.t_spacer1/p.nm)+"; mesh_nm="+num2str(p.mesh/p.nm)+"; time_fs="+num2str(p.simulation_time/1e-15);
+   ?geometry;write(prefix+"_geometry_mesh.txt",geometry,"overwrite");save(fsp);run;save(fsp);
+  }
+  measured=meta_measure(p,original.qref,prefix);
+  record=meta_row(p,tag,fill,etch,offset,measured,reference,0)+","+num2str(measured.EED/original.EED)+","+num2str(p.mesh/p.nm);
+  rankv=[measured.valid,measured.EED,measured.Cavg20,meta_fom(p,measured,reference),measured.EED/reference.EED,measured.Ctop,measured.CDtop,measured.energy_error,measured.Cavg30];
+  write(prefix+"_validation.txt","numeric_valid="+num2str(measured.numeric_valid)+"; status="+measured.status+"; energy_error="+num2str(measured.energy_error)+"; final candidates require finer mesh confirmation","overwrite");
+ } catch(point_error);
+ if(length(point_error)>0){
+  rankv=matrix(1,9);record=p.run_id+","+tag+","+num2str(p.meta_period_nm)+","+num2str(fill)+","+num2str(fill*p.meta_period_nm)+","+num2str(etch)+","+num2str(offset);
+  for(jj=8:35){record=record+",NaN";}record=record+",0,failed";for(jj=38:52){record=record+",NaN";}write(prefix+"_error.txt",point_error,"overwrite");
+ }
+ write(prefix+"_row.csv",record,"overwrite");write(p.result_dir+"/points.csv",record);write(prefix+"_rank.txt",num2str(rankv,"%.16g"),"overwrite");
+}
+write(p.result_dir+"/progress.txt","COMPLETE","overwrite");

@@ -1,0 +1,3 @@
+meta_error="";
+try {feval("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/13_meta_stage1_merge.lsf");} catch(meta_error);
+write("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/results/meta_stage1_coarse/merge_error.txt",meta_error,"overwrite");

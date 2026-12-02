@@ -1,0 +1,84 @@
+# Baseline v2. Only this file defines material constants and run settings.
+# Geometry and material selection are independent. Physical depth z=-solver y.
+format long;
+function duv_material_profile(p,profile) {
+    p.material_profile=profile;
+    if (profile=="literature_simplified") {
+        p.n_Al=0.09966; p.k_Al=2.1071;
+        p.n_SiO2=1.55; p.k_SiO2=0;
+        p.n_PR=1.70; p.k_PR=0;
+        p.n_Cr=0; p.k_Cr=0;
+        p.n_spacer=p.n_PR; p.k_spacer=p.k_PR;
+        p.mask_material="DUV_Al";
+        p.PR_name="literature_lossless_resist";
+    } else {
+        if (profile=="realistic_baseline") {
+            p.n_Al=0.115; p.k_Al=2.24;
+            p.n_Cr=0.842; p.k_Cr=1.647;
+            p.n_SiO2=1.5607; p.k_SiO2=0;
+            p.n_PR=1.70; p.k_PR=0.03;
+            p.n_spacer=p.n_SiO2; p.k_spacer=p.k_SiO2;
+            p.mask_material="DUV_Cr";
+            p.PR_name="AZ_AX2110P";
+        } else {error("Unknown material profile; no fallback is permitted.");}
+    }
+    return p;
+}
+function duv_parameters() {
+    p=struct;
+    material_profile="realistic_baseline";
+    p.nm=1e-9;
+    p.project_root="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens";
+    p.run_id="priority1_20260918_r01";
+    p.lambda0=193*p.nm;
+    # Common geometry for BOTH cases: no material-branch geometry overrides.
+    p.pitch=40*p.nm; p.cd=20*p.nm;
+    p.t_mask=40*p.nm; p.t_Al=13*p.nm;
+    p.t_spacer1=20*p.nm; p.t_spacer2=8*p.nm; p.t_PR=60*p.nm;
+    p.include_Al=1; p.polarization="TM";
+    p.mesh=0.25*p.nm; p.solver_mesh_floor=0.25*p.nm;
+    p.buffer_mesh=4*p.nm;
+    p.mesh_refinement="conformal variant 0";
+    p.simulation_time=1000e-15; p.auto_shutoff=1e-6;
+    p.dt_stability=0.99;
+    p.pml_buffer=170*p.nm;
+    p.source_distance=75*p.nm;
+    p.flux_monitor_distance=45*p.nm;
+    p.interface_monitor_offset=0.125*p.nm;
+    p.mesh_padding=2*p.nm;
+    p.incident_amplitude=1;
+    p.contrast_threshold=0.3;
+    p.cd_threshold_fraction=0.5;
+    p.input_spectrum_floor=1e-3;
+    p.harmonic_absolute_floor=1e-10;
+    p.H_control_min=1e-6;
+    p.harmonic_orders=(-5:1:5);
+    p.grid_tolerance=1e-15;
+    p.dose_threshold=0.5; # Reserved normalized threshold; not yet evaluated.
+    p.local_mesh_sweep_nm=[0.50,0.35,0.25,0.20,0.15]; # Priority 2, NOT run here.
+    p=duv_material_profile(p,material_profile);
+    return p;
+}
+function duv_case(case_name) {
+    p=duv_parameters();
+    p.case_name=case_name;
+    if (case_name=="case_A_literature_simplified") {
+        p=duv_material_profile(p,"literature_simplified");
+        p.case_label="Literature-inspired simplified benchmark";
+    } else {
+        if (case_name=="case_B_same_geometry_real_material") {
+            p=duv_material_profile(p,"realistic_baseline");
+            p.case_label="Same geometry with realistic material package";
+        } else {error("Only Priority 1 Case A/B are implemented. Exact reference parameters require sources.");}
+    }
+    p.model_dir=p.project_root+"/models/"+p.run_id+"/"+case_name;
+    p.result_dir=p.project_root+"/results/"+p.run_id+"/"+case_name;
+    return p;
+}
+function duv_check(p) {
+    if ((p.n_Al<=0)|(p.k_Al<0)|(p.n_PR<=0)|(p.k_PR<0)|(p.n_spacer<=0)|(p.k_spacer<0)) {error("Invalid material constants.");}
+    if ((p.pitch<=0)|(p.cd<=0)|(p.cd>=p.pitch)|(p.t_Al<=0)|(p.mesh<=0)) {error("Invalid geometry.");}
+    return 1;
+}
+
+# case_reference_exact: parameter_unavailable_from_source for unverified MgO matching layer, full stack thicknesses, mask and resist; user input required. No guessed exact case is constructed.

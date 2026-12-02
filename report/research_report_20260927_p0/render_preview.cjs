@@ -1,0 +1,13 @@
+const fs=require('fs'),path=require('path'),http=require('http');
+const lib='C:/Users/sefaf/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules';
+const {chromium}=require(lib+'/playwright'); const out=path.resolve('outputs/DUV_MetaSuperlens/report/research_report_20260927_p0'),qa=path.join(out,'qa');
+const html='<!doctype html><meta charset="utf-8"><style>body{margin:0} .docx-wrapper{padding:0!important;background:white!important} section.docx{margin:0!important;box-shadow:none!important}</style><div id="target"></div><script>'+fs.readFileSync(lib+'/jszip/dist/jszip.min.js','utf8')+'</script><script>'+fs.readFileSync(path.join(qa,'docx-preview.min.js'),'utf8')+'</script>';
+const server=http.createServer((req,res)=>{if(req.url==='/'){res.setHeader('Content-Type','text/html;charset=utf-8');return res.end(html);}const file=path.join(out,decodeURIComponent(req.url.slice(1)));if(!file.startsWith(out)){res.statusCode=403;return res.end();}if(!fs.existsSync(file)){res.statusCode=404;return res.end();}res.end(fs.readFileSync(file));});
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const port=server.address().port;
+const browser=await chromium.launch({headless:true,channel:'chrome'});const page=await browser.newPage({viewport:{width:1100,height:1200},deviceScaleFactor:1});
+let report={renderer:'docx-preview 0.3.6 in local headless Chrome; not Microsoft Word/LibreOffice',documents:[]};
+for(const file of ['193nm_Al_superlens_研究报告_P0修订版_v2.docx','193nm_Al_superlens_论文图表初稿_P0修订版_v2.docx']){
+await page.goto('http://127.0.0.1:'+port+'/');await page.evaluate(async file=>{const b=await (await fetch('/'+encodeURIComponent(file))).arrayBuffer();await docx.renderAsync(b,document.getElementById('target'),null,{inWrapper:true,breakPages:true,ignoreLastRenderedPageBreak:true,experimental:true});await document.fonts.ready;},file);
+const pages=page.locator('section.docx');const count=await pages.count();const dir=path.join(qa,file.includes('研究报告')?'report':'figures');fs.mkdirSync(dir,{recursive:true});
+let dimensions=[];for(let i=0;i<count;i++){await pages.nth(i).screenshot({path:path.join(dir,'page-'+(i+1)+'.png')});dimensions.push(await pages.nth(i).evaluate(el=>({height:el.getBoundingClientRect().height,scrollHeight:el.scrollHeight,width:el.getBoundingClientRect().width,scrollWidth:el.scrollWidth,textLength:el.innerText.length})));}report.documents.push({file,count,dimensions});
+}fs.writeFileSync(path.join(qa,'render_audit.json'),JSON.stringify(report,null,2));await browser.close();server.close();console.log(JSON.stringify(report));})().catch(e=>{console.error(e);server.close();process.exitCode=1});

@@ -1,0 +1,167 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\usepackage{graphicx,booktabs,longtable,array,amsmath,amssymb,caption,placeins,float}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\sio}{SiO$_2$}
+\newcommand{\nan}{NaN}
+\newcommand{\fig}[3]{\begin{figure}[htbp]\centering\includegraphics[width=.94\linewidth]{figures/#1}\caption{#2}\label{#3}\end{figure}}
+\begin{document}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\title{Supplement 1: Contrast-depth persistence and edge-uniformity trade-offs in a 193~nm aluminum superlens with a structured dielectric matching layer}
+\author{}\date{}\maketitle
+\section{Complete homogeneous-control data}
+The refractive index column denotes only the homogeneous upper-layer index. The h16 ridge index is 1.5607 and its homogeneous-index entry is not applicable. All 13 new homogeneous controls completed successfully; screening failures remain in the tables. The control family is discrete and does not establish a continuous optimum. The historical CSV field \texttt{EED\_nm} denotes $d_{0.3}$, not chemically developed resist depth.
+\begin{table}[htbp]\centering\caption{All sampled homogeneous controls and reused references. Contrast-decay depths are in nm.}\label{tab:all-depths}
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr\linewidth/6-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/6-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/6-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/6-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/6-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/6-2\tabcolsep\relax}}
+\toprule
+Structure & Uniform n & $d_{0.3}$ (nm) & $d_{1/3}$ (nm) & $d_{0.4}$ (nm) & $d_{0.5}$ (nm) \\ \midrule
+SiO$_2$ & 1.5607 & 9.677 & 9.120 & 8.111 & 6.748 \\
+U1 & 1.2000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+U2 & 1.3000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+U3 & 1.4000 & 0.861 & 0.179 & 0.000 & 0.000 \\
+U4 & 1.5000 & 7.161 & 6.647 & 5.662 & 4.234 \\
+U5 & 1.6000 & 10.688 & 10.098 & 9.043 & 7.653 \\
+F1 & 1.6250 & 11.078 & 10.487 & 9.399 & 7.960 \\
+F2 & 1.6500 & 11.315 & 10.691 & 9.571 & 8.097 \\
+F3 & 1.6750 & 11.392 & 10.744 & 9.590 & 8.075 \\
+U6 & 1.7000 & 11.335 & 10.670 & 9.479 & 7.920 \\
+F4 & 1.7250 & 11.163 & 10.484 & 9.253 & 7.657 \\
+F5 & 1.7500 & 10.901 & 10.199 & 8.930 & 7.291 \\
+F6 & 1.7750 & 10.574 & 9.841 & 8.545 & 6.842 \\
+U7 & 1.8000 & 10.167 & 9.426 & 8.078 & 6.331 \\
+h16 & N/A & 13.786 & 13.196 & 12.127 & 10.717 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\begin{table}[htbp]\centering\caption{Top-plane metrics at 0.5~nm, transmission, and screening flags. CDs are in nm; mean contrast is averaged from 0.5 to 20~nm. NaN is not zero.}\label{tab:all-metrics}
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr\linewidth/7-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/7-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/7-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/7-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/7-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/7-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/7-2\tabcolsep\relax}}
+\toprule
+Structure & Uniform n & $C_{\mathrm{top}}$ & $C_{\mathrm{avg},20}$ & $T$ & $\mathrm{CD}_{\mathrm{top}}$ (nm) & Pass \\ \midrule
+SiO$_2$ & 1.5607 & 0.877 & 0.349 & 0.17494 & 21.975 & 1 \\
+U1 & 1.2000 & -0.270 & -0.206 & 0.13717 & \multicolumn{1}{c}{NaN} & 0 \\
+U2 & 1.3000 & -0.031 & -0.146 & 0.14344 & \multicolumn{1}{c}{NaN} & 0 \\
+U3 & 1.4000 & 0.318 & -0.002 & 0.15302 & \multicolumn{1}{c}{NaN} & 0 \\
+U4 & 1.5000 & 0.697 & 0.222 & 0.16598 & 24.090 & 0 \\
+U5 & 1.6000 & 0.952 & 0.404 & 0.18099 & 21.282 & 1 \\
+F1 & 1.6250 & 0.980 & 0.425 & 0.18494 & 21.023 & 1 \\
+F2 & 1.6500 & 0.993 & 0.435 & 0.18900 & 20.878 & 1 \\
+F3 & 1.6750 & 0.993 & 0.436 & 0.19317 & 20.831 & 1 \\
+U6 & 1.7000 & 0.979 & 0.430 & 0.19748 & 20.873 & 1 \\
+F4 & 1.7250 & 0.956 & 0.417 & 0.20193 & 20.995 & 1 \\
+F5 & 1.7500 & 0.923 & 0.400 & 0.20653 & 21.194 & 1 \\
+F6 & 1.7750 & 0.884 & 0.380 & 0.21127 & 21.466 & 1 \\
+U7 & 1.8000 & 0.841 & 0.359 & 0.21613 & 21.811 & 1 \\
+h16 & N/A & 0.916 & 0.547 & 0.13694 & 21.816 & 1 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\FloatBarrier
+\section{Numerical settings and stability}
+The periodic source is at $y=140$~nm, with reflection/transmission monitors at $y=110/-105$~nm. Pre-/post-Al monitors lie at $y=8.125/-0.125$~nm; the latter is inside the resist. The PR field-monitor request spans $y=-59.875$ to $-0.125$~nm and $x=\pm20$~nm (periodic) or $\pm400$~nm (finite). Extraction uses saved mesh coordinates, not requested positions. Pre-Al fields have already interacted with the mask and matching layer. The h17 pre-Al monitor may intersect a different material environment from that of h16 and is not assumed equivalent.
+
+The minimum mesh limits are 0.0375~nm (periodic) and $1/28$~nm (finite); these limits are not the spacing of all cells. The matching override expands with the patterned region. Full saved settings are retained with the numerical records.
+\begin{table}[htbp]\centering\caption{Nominal local mesh overrides. Coordinate ranges and maximum steps are in nm.}\label{tab:mesh}
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr\linewidth/5-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/5-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/5-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/5-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/5-2\tabcolsep\relax}}
+\toprule
+Region & Periodic $x$ range (nm) & Finite $x$ range (nm) & $y$ range (nm) & Maximum step (nm) \\ \midrule
+common\_\allowbreak{}buffer\_\allowbreak{}mesh & $-$20 to 20 & $-$600 to 600 & $-$230 to 235 & 4 \\
+PR\_\allowbreak{}bulk & $-$20 to 20 & $-$600 to 600 & $-$62 to 0 & 1 \\
+PR\_\allowbreak{}top\_\allowbreak{}mesh & $-$20 to 20 & $-$400 to 400 & $-$2 to 2 & 1/14 \\
+Al interface & $-$20 to 20 & $-$400 to 400 & $-$2 to 10 & 1/14 \\
+matching layer mesh & $-$20 to 20 & Nominal $-$182 to 182 & 6 to 27 & 1/14 \\
+mask edge mesh & Each edge $\pm$2 & Each aperture edge $\pm$2 & 23 to 67 & 1/14 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\begin{table}[htbp]\centering\caption{F3 local mesh/time checks and second-grid F2/U6 controls. Transmission is a periodic flux ratio.}\label{tab:stability}
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr\linewidth/6-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/6-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/6-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/6-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/6-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/6-2\tabcolsep\relax}}
+\toprule
+Model & Local step (nm) & Duration (fs) & $d_{0.3}$ (nm) & $d_{0.5}$ (nm) & $T$ \\ \midrule
+F3\_\allowbreak{}ref & 1/14 & 50 & 11.392215 & 8.075094 & 0.193172 \\
+F2\_\allowbreak{}ref & 1/14 & 50 & 11.315145 & 8.097112 & 0.188998 \\
+U6\_\allowbreak{}ref & 1/14 & 50 & 11.335492 & 7.919646 & 0.197481 \\
+F3\_\allowbreak{}m12 & 1/12 & 50 & 11.406849 & 8.090466 & 0.193054 \\
+F3\_\allowbreak{}m16 & 1/16 & 50 & 11.382087 & 8.064359 & 0.193263 \\
+F3\_\allowbreak{}t100 & 1/14 & 100 & 11.392216 & 8.075093 & 0.193172 \\
+F2\_\allowbreak{}m16 & 1/16 & 50 & 11.305212 & 8.086426 & 0.189084 \\
+U6\_\allowbreak{}m16 & 1/16 & 50 & 11.325712 & 7.910236 & 0.197576 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Additional local stability calculations were performed for F3 and neighboring sampled controls as listed in Table~\ref{tab:stability}. The extra digits in this table and the following stability comparisons are retained to resolve numerical changes and do not imply physical accuracy. The PR bulk and buffer remain at 1 and 4~nm during the local refinements. F3 spans 11.382087--11.406849~nm in $d_{0.3}$ from local steps $1/16$ to $1/12$~nm. Its 50/100~fs values are 11.392215012 and 11.392215570~nm. Tested principal-interface/actual-grid coordinate differences are below $10^{-12}$~nm. The $d_{0.3}$ ordering remains F3, U6, F2 on the second grid, whereas F2 slightly exceeds F3 under $d_{0.5}$. This supports local stability without proving full-domain convergence or continuous-index optimality. Finite F3 has no separate mesh/time series.
+
+The 13 homogeneous-control FSP files were checked for materials, source settings, observation grids, and threshold depths. The observation coordinates for matching-layer half-spans of 260 and 340~nm equal those at 180~nm; the 420~nm case differs laterally by at most approximately $3.10\times10^{-12}$~nm and has identical vertical coordinates. Energy closure is diagnostic: absorption inferred from flux differences is not independent volume-absorption validation.
+\FloatBarrier
+\section{Finite-pattern metrics and field maps}
+Each structure shares half its central-aperture peak across all nine lines at each depth; the absolute threshold is not identical across structures. Missing bounded intervals are retained as NaN with their reasons in \texttt{finite\_results.csv}. The following table retains absolute left-edge peak coordinates; the main manuscript instead reports displacement from $-160$~nm.
+\begin{table}[htbp]\centering\caption{Finite nine-line comparison at selected depths. CDs and absolute peak coordinates are in nm.}\label{tab:finite-detail}
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr\linewidth/6-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/6-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/6-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/6-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/6-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/6-2\tabcolsep\relax}}
+\toprule
+Structure & Depth (nm) & Center C & Center CD (nm) & Left-edge CD (nm) & Left peak $x$ (nm) \\ \midrule
+SiO$_2$ & 0.5 & 0.877 & 21.826 & 13.834 & -159.714 \\
+SiO$_2$ & 10 & 0.278 & \multicolumn{1}{c}{NaN} & 26.863 & -159.429 \\
+SiO$_2$ & 15 & 0.086 & \multicolumn{1}{c}{NaN} & \multicolumn{1}{c}{NaN} & -156.643 \\
+h16 & 0.5 & 0.920 & 21.441 & 10.007 & -157.071 \\
+h16 & 10 & 0.568 & 24.794 & 18.017 & -158.143 \\
+h16 & 15 & 0.251 & \multicolumn{1}{c}{NaN} & \multicolumn{1}{c}{NaN} & -156.857 \\
+F3 & 0.5 & 0.989 & 20.463 & 12.635 & -158.429 \\
+F3 & 10 & 0.374 & 32.157 & 24.101 & -158.429 \\
+F3 & 15 & 0.158 & \multicolumn{1}{c}{NaN} & \multicolumn{1}{c}{NaN} & -156.214 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+At 0.5~nm, h16 has a larger inward left-peak displacement (+2.929~nm) than F3 (+1.571~nm); at 10~nm, h16 has higher central contrast and a central CD closer to 20~nm. At 15~nm both central CDs are invalid. Finite $d_{0.3}$ is 11.382~nm for F3 and 14.027~nm for h16, distinct from the periodic series. F3 changes the entire 17~nm upper layer through the TFSF reference background, whereas h16 keeps exterior SiO$_2$. These are complete-structure comparisons.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\linewidth]{figures/Fig03a_homogeneous_field.jpg}\par
+\includegraphics[width=.94\linewidth]{figures/Fig03b_patterned_field.jpg}
+\caption{Saved finite-pattern intensity maps for (a) homogeneous SiO$_2$ and (b) h16. Both use the same incident normalization and shared color range, 0--0.684. Color represents $|E|^2/|E_{\mathrm{inc}}|^2$; coordinates are $x$ and resist depth in nm. The maps are not separately normalized. F3 is included in the quantitative comparison in the main manuscript, but no F3 field map is presented here.}\label{fig:fields}
+\end{figure}
+\fig{Fig04_center_edge_CD_v42.pdf}{Finite h16 central and edge CDs under the common central threshold. Valid plotted depths are 0.5, 5, and 10~nm. The two edge curves nearly coincide; different symbols distinguish them. Deeper NaNs are neither set to zero nor interpolated. A local half-peak threshold is not used.}{fig:edge}
+\FloatBarrier
+\section{Sensitivity and optical interpretation}
+Periodic single-parameter variations cover ridge width, relief depth, lateral offset, Al thickness, and total upper-layer thickness. Of 26 conditions, 24 are geometrically feasible and solved, including two $\pm5$~nm offsets that fail screening. No combined-error or roughness distribution is modeled. The three plotted subsets are retained in Fig.~\ref{fig:tolerance}; the underlying records for all 24 feasible conditions are available upon reasonable request.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/Sensitivity_three_panel.pdf}
+\caption{Periodic sensitivity of $d_{0.3}$ to (a) ridge-width error relative to 26~nm, (b) lateral offset, and (c) Al-thickness error relative to 8~nm. Markers are single-parameter calculations. Connecting segments are guides to the eye. The $\pm5$~nm offsets fail screening despite having nonzero depth. These samples do not define a complete manufacturing window.}\label{fig:tolerance}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\linewidth]{figures/Fig05_offset_contrast_v42.pdf}
+\includegraphics[width=.94\linewidth]{figures/Fig06_Al_contrast_v42.pdf}
+\caption{Finite central contrast for (a) nominal h16 and $\pm2$~nm ridge offsets, with mask, residual layer, and exterior termination fixed; and (b) Al thicknesses of 7, 8, and 9~nm within h16. Positive/negative offset curves nearly coincide. Central contrast does not certify edge validity. Thickness controls are not paired with homogeneous layers at the same thickness.}\label{fig:finite-sensitivity}
+\end{figure}
+\begin{table}[htbp]\centering\caption{Finite h16 thickness sensitivity. CDs are in nm; the 7~nm Al case at 15~nm does not retain a 20~nm linewidth.}\label{tab:thickness}
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr\linewidth/5-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/5-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/5-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/5-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr\linewidth/5-2\tabcolsep\relax}}
+\toprule
+Al (nm) & $C$ at 10~nm & CD at 10~nm (nm) & $C$ at 15~nm & CD at 15~nm (nm) \\ \midrule
+7 & 0.632 & 23.367 & 0.336 & 37.079 \\
+8 & 0.568 & 24.794 & 0.251 & \multicolumn{1}{c}{NaN} \\
+9 & 0.275 & \multicolumn{1}{c}{NaN} & 0.077 & \multicolumn{1}{c}{NaN} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+For finite $\pm2$~nm offsets, a shallow edge can have mask-center intensity/common-threshold ratio approximately 0.978 while its local-peak ratio is approximately 1.073. The mask-centered bounded CD is then invalid despite a remaining local peak. Periodic offset screening cannot establish finite-edge robustness.
+
+The absorbed-power-density reference is $Q_{\mathrm{ref}}=2234.73$ W m$^{-3}$ with a nominal threshold $0.5Q_{\mathrm{ref}}$ and historical sensitivity levels 0.3--0.7. Without exposure time, physical incident-intensity calibration, or development kinetics, this is neither energy density nor dose. At the nominal level, last-valid/next-invalid samples are 5/6~nm for SiO$_2$ and 6/7~nm for h16; at $0.3Q_{\mathrm{ref}}$ both are 11/12~nm. These optical thresholds must not be equated with contrast-decay depths or developed profiles.
+\FloatBarrier
+\section{Data organization}
+The underlying numerical records and simulation scripts are retained by the authors and are available from the corresponding author upon reasonable request. These records include the homogeneous-index controls, finite-pattern and termination results, sensitivity conditions, model settings, and invalid-interval reasons.
+\end{document}

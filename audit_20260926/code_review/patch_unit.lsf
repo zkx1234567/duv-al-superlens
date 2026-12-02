@@ -1,0 +1,15 @@
+# Preserve valid interpolation; never interpolate the -1 invalid-CD sentinel.
+function meta_valid_cd_sample(zaxis,cdvalues,pos) {
+ if(pos<=zaxis(1)){return cdvalues(1);}
+ if(pos>=zaxis(length(zaxis))){return cdvalues(length(zaxis));}
+ for(ij=2:length(zaxis)){
+  if(pos<=zaxis(ij)){
+   if((cdvalues(ij-1)<0)|(cdvalues(ij)<0)){return -1;}
+   return cdvalues(ij-1)+(cdvalues(ij)-cdvalues(ij-1))*(pos-zaxis(ij-1))/(zaxis(ij)-zaxis(ij-1));
+  }
+ }
+ return -1;
+}format long;
+z=[0.4,0.6];valid=[20,22];mixed=[-1,22];
+a=meta_valid_cd_sample(z,valid,0.5);b=meta_valid_cd_sample(z,mixed,0.5);
+write("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/audit_20260926/code_review/patch_unit_result.txt","valid_mid="+num2str(a)+"; mixed_mid="+num2str(b)+"; passed="+num2str((abs(a-21)<1e-12)&(b==-1)),"overwrite");

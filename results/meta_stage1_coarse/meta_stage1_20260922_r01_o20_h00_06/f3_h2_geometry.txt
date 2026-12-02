@@ -1,0 +1,1 @@
+fill=0.3000000000000000; etch_nm=2; actual_ridge_minus_opening_center_nm=20; mask_opening_center_nm=5.790264287871194e-15; residual_SiO2_nm=15

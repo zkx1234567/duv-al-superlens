@@ -1,0 +1,1 @@
+Sealed 2026-09-21. Priority 7 sampled scan dataset only. Do not overwrite. See validation_note.md for outstanding scientific validation and subsequent priorities.

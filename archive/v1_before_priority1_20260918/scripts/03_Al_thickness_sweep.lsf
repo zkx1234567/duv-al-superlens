@@ -1,0 +1,13 @@
+feval("scripts/00_parameters.lsf");
+p=duv_parameters();
+if (duv_check(p)==0) {break;}
+write(p.result_dir+"/Al_thickness_sweep.csv","t_Al_nm,t_spacer1_nm,t_spacer2_nm,contrast,CD_nm,sidelobe_ratio,peak_intensity,DOF_nm,R,T,A","overwrite");
+for (tal=10:2:60) {
+    p.t_Al=tal*p.nm;
+    duv_build(p);
+    save(p.model_dir+"/03_Al_"+num2str(tal)+"nm.fsp");
+    run;
+    m=duv_metrics(p);
+    write(p.result_dir+"/Al_thickness_sweep.csv",num2str(tal)+","+num2str(p.t_spacer1/p.nm)+","+num2str(p.t_spacer2/p.nm)+","+num2str(m.contrast_top)+","+num2str(m.cd_top_nm)+","+num2str(m.sidelobe_top)+","+num2str(m.peak(length(m.peak)))+","+num2str(m.dof_nm)+","+num2str(m.R)+","+num2str(m.T)+","+num2str(m.A));
+    duv_log("TM Al thickness sweep",p,m);
+}

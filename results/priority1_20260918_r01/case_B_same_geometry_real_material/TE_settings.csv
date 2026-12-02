@@ -1,0 +1,31 @@
+setting,value,unit
+case,case_B_same_geometry_real_material,text
+case_label,Same geometry with realistic material package,text
+material_profile,realistic_baseline,text
+period,40,nm
+mask_CD,20,nm
+mask_thickness,40,nm
+Al_requested_thickness,13,nm
+upper_spacer,20,nm
+lower_spacer,8,nm
+PR_thickness,60.00000000000001,nm
+mesh_refinement,conformal variant 0,text
+active_mesh_dx_dy,0.2500000000000000,nm
+active_mesh_ymin,-61.99999999999999,nm
+active_mesh_ymax,82.99999999999999,nm
+buffer_mesh_dx_dy,4,nm
+solver_min_mesh_step,0.2500000000000000,nm
+simulation_time_max,999.9999999999999,fs
+auto_shutoff_min,1.000000000000000e-06,dimensionless
+dt_stability_factor,0.9900000000000000,dimensionless
+source_distance_from_mask_top,75,nm
+source_amplitude,1,V_per_m_CWnormalized
+PML_buffer_nominal,170,nm
+flux_monitor_distance,45,nm
+harmonic_monitor_interface_offset,0.1250000000000000,nm
+PR_name,AZ_AX2110P,text
+C_target_sampling,aperture_center_and_mean_of_both_period_edges,text
+EED_threshold,0.3000000000000000,dimensionless
+CD_optical_threshold_local_max_fraction,0.5000000000000000,dimensionless
+periodic_sidelobe,not_applicable,text
+mesh_convergence,pending_priority2,text

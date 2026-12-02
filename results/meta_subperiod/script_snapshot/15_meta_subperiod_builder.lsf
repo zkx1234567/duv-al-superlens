@@ -1,0 +1,24 @@
+# Dependencies loaded by runner. Coordinates verified from existing mask objects.
+# Etch from spacer top; vacuum background fills trenches; mask remains fixed.
+function meta_build(p,fill,etch_nm,offset_nm) {
+ if((etch_nm<0)|(etch_nm>p.t_spacer1/p.nm)|(fill<=0)|(fill>=1)){error("Invalid relief geometry.");}
+ period_count=p.pitch/(p.meta_period_nm*p.nm); if((p.meta_period_nm<=0)|(abs(period_count-round(period_count))>1e-9)){error("Matching-layer period must divide mask cell.");}
+ duv_p2_build_gridlocked(p); duv_add_budget_monitors(p);
+ opening_center=(getnamed("mask_left","x max")+getnamed("mask_right","x min"))/2;
+ ridge_center=opening_center+offset_nm*p.nm;
+ if(etch_nm>0){
+  select("spacer_1"); delete;
+  bottom=p.t_spacer2+p.t_Al; top=bottom+p.t_spacer1;
+  residual=p.t_spacer1-etch_nm*p.nm;
+  if(residual>0){duv_rect("meta_residual_SiO2",-p.pitch/2,p.pitch/2,bottom,bottom+residual,"DUV_spacer");}
+  ridge_width=fill*p.meta_period_nm*p.nm; piece=0;
+  replica_limit=ceil(period_count)+2; for(replica=-replica_limit:replica_limit){
+   center=ridge_center+replica*p.meta_period_nm*p.nm;
+   lo=max([-p.pitch/2,center-ridge_width/2]); hi=min([p.pitch/2,center+ridge_width/2]);
+   if(hi-lo>p.grid_tolerance){piece=piece+1; duv_rect("meta_ridge_"+num2str(piece),lo,hi,bottom+residual,top,"DUV_spacer");}
+  }
+ }
+ # h=0 retains the original spacer object exactly, with no zero-volume objects.
+ return ridge_center-opening_center;
+}
+

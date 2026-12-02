@@ -1,0 +1,3 @@
+feval("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/00_parameters.lsf");
+p=duv_case("case_C_realistic_optimized");
+v4root="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens";v4stage="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/results/v4_evidence_20260927_r01";v4models="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/models/v4_evidence_20260927_r01";

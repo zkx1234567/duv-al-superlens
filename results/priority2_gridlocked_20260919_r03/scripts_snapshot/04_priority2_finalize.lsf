@@ -1,0 +1,76 @@
+# Finalize Priority 2 from solved FSP files. No solver launch.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/00_case_builder.lsf");
+feval("scripts/06_effective_exposure_depth.lsf"); feval("scripts/07_harmonic_transfer.lsf");
+feval("scripts/02_local_mesh_functions.lsf");
+base=duv_p2(duv_case("case_A_literature_simplified"));
+stage=base.project_root+"/results/"+base.run_id;
+
+audit=stage+"/effective_Al_thickness_audit.csv";
+write(audit,"case,tag,mesh_nm,CAD_Al_nm,nearest_grid_span_nm,epsx_imag_integral_equivalent_nm,epsy_imag_integral_equivalent_nm,epsz_imag_integral_equivalent_nm,epsx_real_integral_equivalent_nm,bottom_grid_offset_nm,top_grid_offset_nm","overwrite");
+assess=stage+"/mesh_convergence_assessment.csv";
+write(assess,"case,mesh_nm,previous_mesh_nm,delta_C,delta_CD_nm,delta_R,delta_T,C_pass,CD_pass,R_pass,T_pass,full_pass,status","overwrite");
+
+meshvals=[0.50,0.35,0.25,0.20,0.15];
+for(ci=1:2) {
+ cn="case_A_literature_simplified"; if(ci==2){cn="case_B_same_geometry_real_material";}
+ oldq=matrix(8); haveold=0;
+ cplot=matrix(length(meshvals)); rplot=matrix(length(meshvals)); tplot=matrix(length(meshvals));
+ for(mi=1:length(meshvals)) {
+  p=duv_p2(duv_case(cn)); p.mesh=meshvals(mi)*p.nm; tag="mesh_"+num2str(meshvals(mi));
+  load(p.model_dir+"/"+tag+".fsp");
+  m=duv_metrics(p); harm=duv_harmonics(p); q=duv_p2_vector(p,m,harm);
+  cplot(mi)=q(1); rplot(mi)=q(5); tplot(mi)=q(6);
+  duv_p2_tensor(p,tag,audit);
+  if(haveold==1) {
+   dc=abs(q(1)-oldq(1)); dr=abs(q(5)-oldq(5)); dtv=abs(q(6)-oldq(6));
+   cdok=0; dcd=-1;
+   if((q(4)>=0)&(oldq(4)>=0)){dcd=abs(q(4)-oldq(4)); cdok=dcd<0.5;}
+   cpass=dc<0.005; rpass=dr<0.01; tpass=dtv<0.01; full=cpass&cdok&rpass&tpass;
+   status="partial_or_failed"; if(full){status="passes_increment_criteria";}
+   write(assess,cn+","+num2str(meshvals(mi))+","+num2str(meshvals(mi-1))+","+num2str(dc)+","+duv_value(dcd,dcd>=0)+","+num2str(dr)+","+num2str(dtv)+","+num2str(cpass)+","+num2str(cdok)+","+num2str(rpass)+","+num2str(tpass)+","+num2str(full)+","+status);
+  }
+  oldq=q; haveold=1;
+ }
+ if(ci==1){cA=cplot; rA=rplot; tA=tplot;} else {cB=cplot; rB=rplot; tB=tplot;}
+}
+
+variantfile=stage+"/conformal_variant_comparison.csv";
+write(variantfile,"case,mesh_nm,variant,C_target_at_0p5nm,C_target_avg,EED_nm,CD_optical_at_0p5nm,R,T,A_residual,H1_abs","overwrite");
+for(ci=1:2) {
+ cn="case_A_literature_simplified"; if(ci==2){cn="case_B_same_geometry_real_material";}
+ for(vi=1:2) {
+  meshv=0.25; tag="variant0_0p25"; if(vi==2){meshv=0.15; tag="variant0_0p15";}
+  p=duv_p2(duv_case(cn)); p.mesh=meshv*p.nm; p.mesh_refinement="conformal variant 0";
+  load(p.model_dir+"/"+tag+".fsp"); m=duv_metrics(p); harm=duv_harmonics(p); q=duv_p2_vector(p,m,harm);
+  write(variantfile,cn+","+num2str(meshv)+",variant_0,"+num2str(q(1))+","+num2str(q(2))+","+num2str(q(3))+","+duv_value(q(4),q(4)>=0)+","+num2str(q(5))+","+num2str(q(6))+","+num2str(q(7))+","+num2str(q(8)));
+  duv_p2_tensor(p,tag,audit);
+  tag1="mesh_0.2500000000000000"; if(vi==2){tag1="mesh_0.1500000000000000";}
+  p.mesh_refinement="conformal variant 1";
+  load(p.model_dir+"/"+tag1+".fsp"); m=duv_metrics(p); harm=duv_harmonics(p); q=duv_p2_vector(p,m,harm);
+  write(variantfile,cn+","+num2str(meshv)+",variant_1,"+num2str(q(1))+","+num2str(q(2))+","+num2str(q(3))+","+duv_value(q(4),q(4)>=0)+","+num2str(q(5))+","+num2str(q(6))+","+num2str(q(7))+","+num2str(q(8)));
+ }
+}
+
+timefile=stage+"/time_convergence.csv";
+write(timefile,"case,time_window_fs,C_target_at_0p5nm,C_target_avg,EED_nm,CD_optical_at_0p5nm,R,T,A_residual,H1_abs,delta_C_from_previous,delta_R_from_previous,delta_T_from_previous,increment_pass","overwrite");
+times=[25,50,100];
+for(ci=1:2) {
+ cn="case_A_literature_simplified"; if(ci==2){cn="case_B_same_geometry_real_material";}
+ oldq=matrix(8); haveold=0;
+ for(ti=1:3) {
+  tag="time_short"; if(ti==2){tag="time_medium";} if(ti==3){tag="time_long";}
+  p=duv_p2(duv_case(cn)); p.mesh=0.15*p.nm; p.simulation_time=times(ti)*1e-15; p.auto_shutoff=0;
+  load(p.model_dir+"/"+tag+".fsp"); m=duv_metrics(p); harm=duv_harmonics(p); q=duv_p2_vector(p,m,harm);
+  dc=-1; dr=-1; dtv=-1; pass=0;
+  if(haveold){dc=abs(q(1)-oldq(1)); dr=abs(q(5)-oldq(5)); dtv=abs(q(6)-oldq(6)); pass=(dc<0.005)&(dr<0.01)&(dtv<0.01);}
+  line=cn+","+num2str(times(ti))+","+num2str(q(1))+","+num2str(q(2))+","+num2str(q(3))+","+duv_value(q(4),q(4)>=0)+","+num2str(q(5))+","+num2str(q(6))+","+num2str(q(7))+","+num2str(q(8))+","+duv_value(dc,dc>=0)+","+duv_value(dr,dr>=0)+","+duv_value(dtv,dtv>=0)+","+num2str(pass);
+  write(timefile,line); oldq=q; haveold=1;
+ }
+}
+
+plot(meshvals,cA,cB,"local mesh (nm)","C_target at z=0.5 nm","Conformal variant 1 mesh sensitivity");
+legend("Case A","Case B"); exportfigure(stage+"/mesh_convergence_C.jpg",1200,800);
+plot(meshvals,rA,rB,"local mesh (nm)","R","Reflectance convergence");
+legend("Case A","Case B"); exportfigure(stage+"/mesh_convergence_R.jpg",1200,800);
+write(stage+"/finalize_status.txt","PRIORITY 2 TABLES AND PLOTS COMPLETE","overwrite");

@@ -1,0 +1,125 @@
+function duv_local_mesh(name,xlo,xhi,ylo,yhi,dx,dy) {
+ addmesh; set("name",name);
+ set("x min",xlo); set("x max",xhi);
+ set("y min",ylo); set("y max",yhi);
+ set("override x mesh",1); set("dx",dx);
+ set("override y mesh",1); set("dy",dy);
+}
+function duv_p2_build(p) {
+ duv_build(p);
+ select("active_mesh"); delete;
+ setnamed("FDTD","min mesh step",p.mesh/2);
+ pad=p.local_padding; half=p.pitch/2;
+ yb=p.t_spacer2; yt=yb+p.t_Al; mb=yt+p.t_spacer1; mt=mb+p.t_mask;
+ duv_local_mesh("PR_bulk",-half,half,-p.t_PR-pad,0,p.PR_bulk_mesh,p.PR_bulk_mesh);
+ duv_local_mesh("PR_top_mesh",-half,half,-pad,pad,p.mesh,p.mesh);
+ duv_local_mesh("Al_interface_mesh",-half,half,yb-pad,yt+pad,p.mesh,p.mesh);
+ duv_local_mesh("mask_left_edge_mesh",-p.cd/2-pad,-p.cd/2+pad,mb-pad,mt+pad,p.mesh,p.mesh);
+ duv_local_mesh("mask_right_edge_mesh",p.cd/2-pad,p.cd/2+pad,mb-pad,mt+pad,p.mesh,p.mesh);
+ addindex; set("name","Al_index");
+ set("monitor type","2D Z-normal");
+ set("x",0); set("x span",p.pitch);
+ set("y min",yb-pad); set("y max",yt+pad);
+ set("override global monitor settings",1); set("frequency points",1);
+ set("spatial interpolation","none");
+}
+function duv_p2_build_gridlocked(p) {
+ duv_build(p);
+ select("active_mesh"); delete;
+ setnamed("FDTD","min mesh step",p.mesh/2);
+ pad=p.local_padding; half=p.pitch/2;
+ yb=p.t_spacer2; yt=yb+p.t_Al; mb=yt+p.t_spacer1; mt=mb+p.t_mask;
+ locked_step=p.nm/ceil(p.nm/p.mesh);
+ duv_local_mesh("PR_bulk",-half,half,-p.t_PR-pad,0,p.PR_bulk_mesh,p.PR_bulk_mesh);
+ duv_local_mesh("PR_top_mesh",-half,half,-pad,pad,locked_step,locked_step);
+ # All relevant coordinates are integer nm, so this step pins every interface.
+ duv_local_mesh("Al_interface_gridlocked",-half,half,yb-pad,yt+pad,locked_step,locked_step);
+ duv_local_mesh("mask_left_edge_mesh",-p.cd/2-pad,-p.cd/2+pad,mb-pad,mt+pad,locked_step,locked_step);
+ duv_local_mesh("mask_right_edge_mesh",p.cd/2-pad,p.cd/2+pad,mb-pad,mt+pad,locked_step,locked_step);
+ addindex; set("name","Al_index");
+ set("monitor type","2D Z-normal"); set("x",0); set("x span",p.pitch);
+ set("y min",yb-pad); set("y max",yt+pad);
+ set("override global monitor settings",1); set("frequency points",1);
+ set("spatial interpolation","none");
+}
+function duv_p2_row(f,p,tag,m,harm,wall) {
+ ct=duv_sample(m.z,m.C,p.compare_depth_nm);
+ cdtop=-1;
+ ind=find(m.z,p.compare_depth_nm);
+ if ((ind>1)&(ind<length(m.z))) {
+  if ((m.CD(ind-1)>=0)&(m.CD(ind)>=0)&(m.CD(ind+1)>=0)) {cdtop=duv_sample(m.z,m.CD,p.compare_depth_nm);}
+ }
+ line=p.case_name+","+tag+","+num2str(p.mesh/p.nm)+","+num2str(ct)+","+num2str(m.C_avg)+","+num2str(m.EED)+","+duv_value(cdtop,cdtop>=0)+","+num2str(m.R)+","+num2str(m.T)+","+num2str(m.A_residual)+","+num2str(abs(harm.H(harm.first)))+","+num2str(p.simulation_time/1e-15)+","+num2str(p.auto_shutoff)+","+num2str(wall)+","+num2str(m.z(1))+","+num2str(p.compare_depth_nm)+","+p.mesh_refinement;
+ write(f,line);
+}
+function duv_p2_audit(p,tag) {
+ gx=pinch(getresult("FDTD","x")); gy=pinch(getresult("FDTD","y"));
+ f=p.result_dir+"/"+tag+"_grid.csv";
+ write(f,"axis,coordinate_nm","overwrite");
+ for(j=1:length(gx)){write(f,"x,"+num2str(gx(j)/p.nm));}
+ for(j=1:length(gy)){write(f,"y,"+num2str(gy(j)/p.nm));}
+ f=p.result_dir+"/"+tag+"_geometry.csv";
+ write(f,"object,xmin_nm,xmax_nm,ymin_nm,ymax_nm","overwrite");
+ names=cell(7); names{1}="substrate"; names{2}="photoresist"; names{3}="spacer_2"; names{4}="Al_superlens"; names{5}="spacer_1"; names{6}="mask_left"; names{7}="mask_right";
+ for(j=1:7) {ob=names{j}; write(f,ob+","+num2str(getnamed(ob,"x min")/p.nm)+","+num2str(getnamed(ob,"x max")/p.nm)+","+num2str(getnamed(ob,"y min")/p.nm)+","+num2str(getnamed(ob,"y max")/p.nm));}
+ # Export conformal diagonal index at the aperture center, with native coordinates.
+ ix=pinch(getdata("Al_index","x")); iy=pinch(getdata("Al_index","y"));
+ nxv=pinch(getdata("Al_index","index_x")); nyv=pinch(getdata("Al_index","index_y")); nzv=pinch(getdata("Al_index","index_z"));
+ center=find(ix,0); ex=pinch(nxv(center,1:length(iy)))^2; ey=pinch(nyv(center,1:length(iy)))^2; ez=pinch(nzv(center,1:length(iy)))^2;
+ f=p.result_dir+"/"+tag+"_Al_epsilon.csv";
+ write(f,"y_nm,eps_x_real,eps_x_imag,eps_y_real,eps_y_imag,eps_z_real,eps_z_imag","overwrite");
+ for(j=1:length(iy)){write(f,num2str(iy(j)/p.nm)+","+num2str(real(ex(j)))+","+num2str(imag(ex(j)))+","+num2str(real(ey(j)))+","+num2str(imag(ey(j)))+","+num2str(real(ez(j)))+","+num2str(imag(ez(j))));}
+}
+function duv_p2_vector(p,m,harm) {
+ q=matrix(8); q(1)=duv_sample(m.z,m.C,p.compare_depth_nm);
+ q(2)=m.C_avg; q(3)=m.EED; q(4)=-1;
+ for(j=1:length(m.z)-1) {
+  if((m.z(j)<=p.compare_depth_nm+p.grid_tolerance/p.nm)&(m.z(j+1)>=p.compare_depth_nm-p.grid_tolerance/p.nm)) {
+   if((m.CD(j)>=0)&(m.CD(j+1)>=0)){q(4)=duv_sample(m.z,m.CD,p.compare_depth_nm);}
+  }
+ }
+ q(5)=m.R; q(6)=m.T; q(7)=m.A_residual; q(8)=abs(harm.H(harm.first));
+ return q;
+}
+function duv_p2_tensor(p,tag,file) {
+ ix=pinch(getdata("Al_index","x")); iy=pinch(getdata("Al_index","y"));
+ nxv=pinch(getdata("Al_index","index_x")); nyv=pinch(getdata("Al_index","index_y")); nzv=pinch(getdata("Al_index","index_z"));
+ center=find(ix,0); ex=pinch(nxv(center,1:length(iy)))^2; ey=pinch(nyv(center,1:length(iy)))^2; ez=pinch(nzv(center,1:length(iy)))^2;
+ epmetal=(p.n_Al+1i*p.k_Al)^2; epspacer=(p.n_spacer+1i*p.k_spacer)^2;
+ tx=0; ty=0; tz=0; trx=0;
+ for(j=1:length(iy)-1) {
+  dy=iy(j+1)-iy(j);
+  tx=tx+dy*(imag(ex(j)+ex(j+1))/2-imag(epspacer))/(imag(epmetal)-imag(epspacer));
+  ty=ty+dy*(imag(ey(j)+ey(j+1))/2-imag(epspacer))/(imag(epmetal)-imag(epspacer));
+  tz=tz+dy*(imag(ez(j)+ez(j+1))/2-imag(epspacer))/(imag(epmetal)-imag(epspacer));
+  trx=trx+dy*(real(ex(j)+ex(j+1))/2-real(epspacer))/(real(epmetal)-real(epspacer));
+ }
+ gy=pinch(getresult("FDTD","y")); ib=find(gy,p.t_spacer2); it=find(gy,p.t_spacer2+p.t_Al);
+ write(file,p.case_name+","+tag+","+num2str(p.mesh/p.nm)+","+num2str(getnamed("Al_superlens","y span")/p.nm)+","+num2str((gy(it)-gy(ib))/p.nm)+","+num2str(tx/p.nm)+","+num2str(ty/p.nm)+","+num2str(tz/p.nm)+","+num2str(trx/p.nm)+","+num2str((gy(ib)-p.t_spacer2)/p.nm)+","+num2str((gy(it)-p.t_spacer2-p.t_Al)/p.nm));
+ f=p.result_dir+"/"+tag+"_settings.csv";
+ write(f,"setting,value,unit","overwrite");
+ write(f,"mesh_refinement,"+getnamed("FDTD","mesh refinement")+",text");
+ write(f,"index_spatial_interpolation,"+getnamed("Al_index","spatial interpolation")+",text");
+ write(f,"source_y,"+num2str(getnamed("DUV_plane_wave","y")/p.nm)+",nm");
+ write(f,"R_y,"+num2str(getnamed("R_monitor","y")/p.nm)+",nm");
+ write(f,"T_y,"+num2str(getnamed("T_monitor","y")/p.nm)+",nm");
+ write(f,"solver_ymin,"+num2str(getnamed("FDTD","y min")/p.nm)+",nm");
+ write(f,"solver_ymax,"+num2str(getnamed("FDTD","y max")/p.nm)+",nm");
+ write(f,"max_time,"+num2str(getnamed("FDTD","simulation time")/1e-15)+",fs");
+ write(f,"auto_shutoff,"+num2str(getnamed("FDTD","auto shutoff min"))+",fraction");
+ write(f,"dt_stability,"+num2str(getnamed("FDTD","dt stability factor"))+",fraction");
+ names=cell(6); names{1}="common_buffer_mesh"; names{2}="PR_bulk"; names{3}="PR_top_mesh"; names{4}="Al_interface_mesh"; names{5}="mask_left_edge_mesh"; names{6}="mask_right_edge_mesh";
+ if(getnamednumber("Al_interface_gridlocked")>0) {
+  names=cell(6); names{1}="common_buffer_mesh"; names{2}="PR_bulk"; names{3}="PR_top_mesh"; names{4}="Al_interface_gridlocked"; names{5}="mask_left_edge_mesh"; names{6}="mask_right_edge_mesh";
+ } else {
+ if(getnamednumber("Al_core_mesh")>0) {
+  names=cell(8); names{1}="common_buffer_mesh"; names{2}="PR_bulk"; names{3}="PR_top_mesh"; names{4}="Al_core_mesh"; names{5}="Al_lower_interface_mesh"; names{6}="Al_upper_interface_mesh"; names{7}="mask_left_edge_mesh"; names{8}="mask_right_edge_mesh";
+ }
+ }
+ f=p.result_dir+"/"+tag+"_mesh_overrides.csv";
+ write(f,"name,xmin_nm,xmax_nm,ymin_nm,ymax_nm,dx_nm,dy_nm","overwrite");
+ for(j=1:length(names)) {
+ ob=names{j};
+ write(f,ob+","+num2str(getnamed(ob,"x min")/p.nm)+","+num2str(getnamed(ob,"x max")/p.nm)+","+num2str(getnamed(ob,"y min")/p.nm)+","+num2str(getnamed(ob,"y max")/p.nm)+","+num2str(getnamed(ob,"dx")/p.nm)+","+num2str(getnamed(ob,"dy")/p.nm));
+ }
+}

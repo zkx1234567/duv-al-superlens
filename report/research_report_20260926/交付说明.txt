@@ -1,0 +1,20 @@
+﻿193 nm Al superlens 研究报告与论文图表初稿
+版本日期 2026-09-26
+
+交付内容
+1. 193nm_Al_superlens_研究报告_v1.docx
+2. 193nm_Al_superlens_论文图表初稿_v1.docx
+3. figures：9幅独立JPG，均由Lumerical导出；两张场图保留原共用色标。
+4. source_data：用于表格和绘图的原LSF结果副本及逐列转写的绘图输入。
+5. source_manifest.csv：报告主要来源的完整路径与SHA256。
+6. figure_manifest.json与figure_captions.md：曲线来源、列名与图注。
+7. render_figures.lsf：仅绘图，不运行新的电磁求解。
+
+科学范围
+本报告整理二维193 nm真实材料Case C及匹配层工作候选。不是实验验证、精确文献复现验收或完整制造工艺认证。化学显影未标定。中断r01不计入有效结果，Al厚度结果采用完成的r02。NaN含义与局部阈值诊断均在正文说明。
+9幅图是初稿；离散探针连线不代表额外连续仿真。最终期刊格式和文献材料出处仍需核验。
+
+版式核验
+已对实际DOCX进行本地docx-preview 0.3.6兼容渲染并检查：报告15页，图表册10页，无明显裁切与表格溢出。
+Microsoft Word COM接口返回0x80070520（登录会话不存在），未完成Word/LibreOffice原生分页核验。本机无LibreOffice；遵循项目不使用Python的约束，未运行Python渲染脚本。
+兼容预览不能保证Word字体替代、页码字段与分页完全一致。建议在Word打开后检查页码字段与分页；当前文件可编辑，尚不应标记为投稿版式封版。

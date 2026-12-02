@@ -1,0 +1,8 @@
+Restart recovery audit: 2026-09-23
+Manifest files checked: 264
+Missing/changed model files: 0
+Batch h0 validation notes: 9
+All nine progress markers: COMPLETE
+Summary CSV: 243 records; 102 success (includes 27 reused h0), 141 invalid, 0 failed
+Existing solver log audit: 226 successful solves (216 patterned + 9 batch controls + 1 preflight control)
+No restart required: existing Stage 1 computation completed. No Stage 2 dispatched.

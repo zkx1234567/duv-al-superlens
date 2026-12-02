@@ -1,0 +1,3 @@
+tolerance_lane=2; tolerance_error="";
+try {feval("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/25_meta_tolerance_run.lsf");} catch(tolerance_error);
+write("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/results/meta_tolerance/meta_tolerance_20260925_r01/lane2_error.txt",tolerance_error,"overwrite");

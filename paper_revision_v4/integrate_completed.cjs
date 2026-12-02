@@ -1,0 +1,23 @@
+const fs=require('fs'),path=require('path');
+const v=__dirname,r=path.resolve(v,'../results/v4_evidence_20260927_r01');
+const csv=f=>{let a=fs.readFileSync(path.join(r,f),'utf8').trim().split(/\r?\n/),h=a.shift().split(',');return a.map(l=>Object.fromEntries(l.split(',').map((x,i)=>[h[i],x])))};
+const p=csv('periodic_results.csv'),f=csv('finite_results.csv');
+if(p.length!==9||f.length!==162)throw Error('Incomplete data');
+const table=(h,rows)=>'|'+h.join('|')+'|\n|'+h.map(()=>'---').join('|')+'|\n'+rows.map(a=>'|'+a.join('|')+'|').join('\n');
+const fmt=x=>x==='NaN'?x:Number(x).toFixed(6);
+let md=fs.readFileSync(path.join(v,'manuscript_source.md'),'utf8');
+fs.mkdirSync(path.join(v,'archive_before_completed_evidence'),{recursive:true});
+for(const n of ['manuscript_source.md','build_v4.cjs','193nm_Al_superlens_论文正文_v4.docx','193nm_Al_superlens_论文图表_v4.docx'])fs.copyFileSync(path.join(v,n),path.join(v,'archive_before_completed_evidence',n));
+md=md.replaceAll('数据截止2026年9月27日','数据截止2026年9月28日');
+md=md.replace('尚未测试最佳均匀F3的有限九线配对，因此不宣称其边缘表现被h16超过。','新增有限F3配对（表S5、图12）支持h16在10 nm深度的中心对比度优势，但浅层边缘CD及峰位并非全面优于F3。F3的整个17 nm均匀上层延伸至TFSF侧壁，h16外侧仍为SiO₂；因此该结果是完整结构比较，不能把差异全部归因于局部图案化。');
+md += '\n<!-- PAGE -->\n\n### S4 F3 local mesh and time stability\n\n'+table(['模型','局部步长 nm','时长 fs','C0.3深度 nm','C0.5深度 nm','T'],p.filter(x=>x.tag!=='h16_ref').map(x=>[x.tag,x.tag.includes('m12')?'1/12':x.tag.includes('m16')?'1/16':'1/14',x.time_fs,fmt(x.C03_nm),fmt(x.C05_nm),fmt(x.T)]))+'\n\n表S4 PR顶部、Al界面、掩模边缘与匹配层局部网格检查。PR bulk与buffer仍为1和4 nm，不能把本检查称为全域网格收敛。F3从1/12到1/16 nm的C0.3深度范围为11.382087–11.406849 nm，且50与100 fs结果在所报六位小数上相同。所查主要界面与实际网格坐标之差均小于10⁻¹² nm。\n\n在第二网格上，C0.3排序仍为F3、U6、F2；C0.5仍由F2略高于F3。因此“最佳采样”必须附带阈值。检查支持当前F3局部网格与时间稳定性，不证明折射率连续全局最优。有限F3本轮只用1/14 nm与50 fs，未单独完成其网格及时间收敛。\n';
+md += '\n<!-- PAGE -->\n\n### S5 Finite nine-line F3 comparison\n\n'+table(['结构','深度 nm','中心C','中心CD nm','左边CD nm','左峰x nm'],f.filter(x=>['0.5000000000000000','10','15'].includes(x.depth_nm)&&x.line_index==='1').map(x=>[x.tag,Number(x.depth_nm),fmt(x.center_contrast),fmt(x.center_shared_CD_nm),fmt(x.shared_threshold_CD_nm),fmt(x.peak_x_nm)]))+'\n\n表S5 共用各结构该深度中央开口峰值一半作为全九线CD阈值；源幅度相同，不是跨结构共同绝对剂量阈值。NaN表示没有有效有界区间，不能替换为0。两侧逐线结果及原因保存在finite_results.csv。\n\n10 nm处，F3中心C为0.373669、中心CD为32.156524 nm，h16对应0.567694及24.794057 nm；两者均不能称为保持20 nm线宽。0.5 nm处F3中心C更高，h16左边CD更窄，且h16左峰偏移约+2.929 nm，大于F3约+1.571 nm。15 nm时二者中心CD均无有效区间。有限中心C0.3深度为F3 11.382421 nm、h16 14.026879 nm，不能与周期值混为同一数据系列。\n\n固定九线掩模、几何厚度、源幅度和名义局部网格；F3均匀上层同时改变TFSF参考堆栈，h16保留外侧SiO₂。这是完整结构配对，尚不足以单独隔离局部图案因果效应。\n\n<!-- PAGE -->\n\n### S6 Finite paired contrast\n\n{{FINITE_F3_PLOT}}\n\n图12 有限九线SiO₂、F3和h16中心对比度。离散深度为0.5、5、10、15、20、30 nm；连接线仅引导视线。浅层F3高于h16，而5–20 nm处h16较高。详见表S5的线宽及边缘负结果。\n';
+fs.writeFileSync(path.join(v,'manuscript_source.md'),md);
+let b=fs.readFileSync(path.join(v,'build_v4.cjs'),'utf8');
+b=b.replace('captions.sort(',"captions.push(['FINITE_F3_PLOT','Finite_F3_comparison.jpg','图12 有限九线F3配对中心对比度','同源幅度、相同名义局部网格。F3在浅层中心C更高，h16在5–20 nm较高；共享阈值CD、峰位及TFSF参考堆栈差异见表S5。标记为实际离散样本，连接线只引导视线。']);\ncaptions.sort(").replaceAll('数据截止2026年9月27日','数据截止2026年9月28日');
+fs.writeFileSync(path.join(v,'build_v4.cjs'),b);
+for(const n of ['periodic_results.csv','periodic_grid_audit.csv','finite_results.csv','finite_F3_threshold_depths.csv','finite_h16_threshold_depths.csv','independent_completion_check.csv'])fs.copyFileSync(path.join(r,n),path.join(v,'source_data',n));
+let lsf='';for(let i=0;i<3;i++){const tag=['finite_SiO2','finite_F3','finite_h16'][i],rows=f.filter(x=>x.tag===tag&&x.line_index==='5');lsf+=`plot([${rows.map(x=>x.depth_nm).join(';')}],[${rows.map(x=>x.center_contrast).join(';')}],"PR depth (nm)","Center contrast","Finite nine-line F3 comparison","plot type=line, linewidth=2, marker style=${['o','s','d'][i]}, marker size=12");\n`;if(i===0)lsf+='holdon;\n';}
+lsf+=`legend("SiO2 baseline","F3 n=1.675","h16");holdoff;exportfigure("${v.replaceAll('\\','/')}/figures/Finite_F3_comparison.jpg",1200,750);closeall;write("${v.replaceAll('\\','/')}/completed_plot_status.txt","COMPLETE_PLOT_ONLY","overwrite");\n`;
+fs.writeFileSync(path.join(v,'scripts/plot_completed.lsf'),lsf);
+console.log('Integrated completed evidence, pending plot and render');

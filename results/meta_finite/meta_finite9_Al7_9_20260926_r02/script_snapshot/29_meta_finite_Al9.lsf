@@ -1,0 +1,3 @@
+finite_meta_case=2; finite_error="";
+try {feval("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/29_meta_finite_run.lsf");} catch(finite_error);
+write("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/results/meta_finite/meta_finite9_Al7_9_20260926_r02/Al9_error.txt",finite_error,"overwrite");

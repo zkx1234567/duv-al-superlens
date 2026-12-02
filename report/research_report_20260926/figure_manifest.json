@@ -1,0 +1,90 @@
+[
+  {
+    "name": "Fig02_finite_contrast",
+    "source": "results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv",
+    "tags": [
+      "homogeneous",
+      "patterned_h16"
+    ],
+    "col": "center_contrast",
+    "xlabel": "PR depth (nm)",
+    "ylabel": "Center contrast",
+    "title": "Finite nine-line contrast",
+    "legend": [
+      "Homogeneous",
+      "Patterned h16"
+    ]
+  },
+  {
+    "name": "Fig05_offset_contrast",
+    "source": "results/meta_finite/meta_finite9_offset2_20260925_r01/finite_summary.csv",
+    "tags": [
+      "nominal_h16",
+      "offset_minus2",
+      "offset_plus2"
+    ],
+    "col": "center_contrast",
+    "xlabel": "PR depth (nm)",
+    "ylabel": "Center contrast",
+    "title": "Finite offset sensitivity",
+    "legend": [
+      "Offset 0 nm",
+      "Offset -2 nm",
+      "Offset +2 nm"
+    ]
+  },
+  {
+    "name": "Fig06_Al_contrast",
+    "source": "results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv",
+    "tags": [
+      "Al7",
+      "nominal_h16",
+      "Al9"
+    ],
+    "col": "center_contrast",
+    "xlabel": "PR depth (nm)",
+    "ylabel": "Center contrast",
+    "title": "Finite Al thickness sensitivity",
+    "legend": [
+      "Al 7 nm",
+      "Al 8 nm",
+      "Al 9 nm"
+    ]
+  },
+  {
+    "name": "Fig04_center_edge_CD",
+    "source": "results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv",
+    "xlabel": "PR depth (nm)",
+    "ylabel": "Optical CD (nm)",
+    "title": "Shared-threshold linewidth",
+    "legend": [
+      "Center",
+      "Left edge",
+      "Right edge"
+    ]
+  },
+  {
+    "name": "Fig07_width_tolerance",
+    "source": "results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv",
+    "xlabel": "Ridge width error (nm)",
+    "ylabel": "Contrast EED (nm)",
+    "title": "Periodic single-parameter tolerance",
+    "legend": []
+  },
+  {
+    "name": "Fig07_offset_tolerance",
+    "source": "results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv",
+    "xlabel": "Offset error (nm)",
+    "ylabel": "Contrast EED (nm)",
+    "title": "Periodic single-parameter tolerance",
+    "legend": []
+  },
+  {
+    "name": "Fig07_Al_tolerance",
+    "source": "results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv",
+    "xlabel": "Al thickness error (nm)",
+    "ylabel": "Contrast EED (nm)",
+    "title": "Periodic single-parameter tolerance",
+    "legend": []
+  }
+]

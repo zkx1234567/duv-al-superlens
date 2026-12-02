@@ -1,0 +1,32 @@
+feval("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/audit_20260926/p0_protocol/scripts/00_p0_config.lsf");feval(audit+"/p0_protocol/scripts/04_analysis_helpers.lsf");termout="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/results/v4_evidence_20260927_r01";
+tags=cell(3);tags{1}="finite_SiO2";tags{2}="finite_h16";tags{3}="finite_F3";files=cell(3);files{1}=root+"/models/meta_finite/meta_finite9_mesh1over14_20260925_r01/homogeneous.fsp";files{2}=termref;files{3}=root+"/models/v4_evidence_20260927_r01/finite_F3.fsp";ncase=3;outcsv=termout+"/finite_results.csv";
+write(outcsv,"run_id,tag,depth_nm,line_index,mask_center_nm,contrast,shared_threshold_CD_nm,NaN_reason,local_peak_I_norm,peak_over_center_peak,peak_x_nm,mask_center_over_threshold,local_half_peak_CD_nm,delta_C_vs_T0,delta_CD_vs_T0_nm,delta_peak_x_vs_T0_nm,delta_peak_ratio_vs_T0,center_contrast,center_shared_CD_nm,center_peak_I_norm","overwrite");
+reference=matrix(length(probe_depths),9,4);
+summary=matrix(ncase,length(probe_depths),7);
+for(tc=1:ncase){
+ load(files{tc});if(havedata("PR_field")==0){write(termout+"/postprocess_status.txt","FAILED_MISSING_FIELD "+tags{tc},"overwrite");break;}
+ xx=pinch(getdata("PR_field","x"));yy=pinch(getdata("PR_field","y"));raw=pinch(getelectric("PR_field"))/p.incident_amplitude^2;
+ inside=find((yy<-p.grid_tolerance)&(yy>-p.t_PR+p.grid_tolerance));zz=matrix(length(inside));cv=matrix(length(inside));
+ write(termout+"/"+tags{tc}+"_continuous_depth.csv","depth_nm,center_contrast","overwrite");
+ for(j=1:length(inside)){iy=inside(length(inside)-j+1);v=raw(1:length(xx),iy);zz(j)=-yy(iy)/p.nm;ib=p0_interp(xx,v,0);idark=(p0_interp(xx,v,-p.pitch/2)+p0_interp(xx,v,p.pitch/2))/2;cv(j)=(ib-idark)/(ib+idark);write(termout+"/"+tags{tc}+"_continuous_depth.csv",num2str(zz(j))+","+num2str(cv(j)));}
+ write(termout+"/"+tags{tc}+"_threshold_depths.csv","threshold,first_interior_depth_nm,crossing_nm","overwrite");
+ for(j=1:length(contrast_thresholds)){write(termout+"/"+tags{tc}+"_threshold_depths.csv",num2str(contrast_thresholds(j))+","+num2str(zz(1))+","+p0_value(p0_cross(zz,cv,contrast_thresholds(j),p.t_PR/p.nm)));}
+ for(di=1:length(probe_depths)){
+  depth=probe_depths(di);vv=matrix(length(xx));for(ix=1:length(xx)){vv(ix)=p0_interp(yy,pinch(raw(ix,1:length(yy))),-depth*p.nm);}
+  centralpeak=max(vv(find(abs(xx)<=p.cd/2)));threshold=p.cd_threshold_fraction*centralpeak;
+  ib=p0_interp(xx,vv,0);idark=(p0_interp(xx,vv,-p.pitch/2)+p0_interp(xx,vv,p.pitch/2))/2;cc=(ib-idark)/(ib+idark);central=p0_line(xx,vv,0,p.pitch,threshold,0);
+  write(termout+"/"+tags{tc}+"_depth_"+num2str(depth)+"nm_profile.txt",num2str([xx/p.nm,vv,vv/centralpeak],"%.16g"),"overwrite");
+  summary(tc,di,1)=cc;summary(tc,di,2)=central.width;
+  for(li=1:9){
+   xc=(li-5)*p.pitch;bright=p0_interp(xx,vv,xc);dark=(p0_interp(xx,vv,xc-p.pitch/2)+p0_interp(xx,vv,xc+p.pitch/2))/2;lc=(bright-dark)/(bright+dark);
+   selected=find(abs(xx-xc)<=p.cd/2);localv=vv(selected);localx=xx(selected);pk=max(localv);ip=find(localv,pk);px=localx(ip);ratio=pk/centralpeak;
+   line=p0_line(xx,vv,xc,p.pitch,threshold,xc);local=p0_line(xx,vv,xc,p.pitch,pk/2,px);
+   if(tc==1){reference(di,li,1)=lc;reference(di,li,2)=line.width;reference(di,li,3)=px/p.nm;reference(di,li,4)=ratio;}
+   deltacd="NaN";if((line.width>=0)&(reference(di,li,2)>=0)){deltacd=num2str(line.width-reference(di,li,2));}
+   row="v4_finite_F3_20260927_r01,"+tags{tc}+","+num2str(depth)+","+num2str(li)+","+num2str(xc/p.nm)+","+num2str(lc)+","+p0_value(line.width)+","+line.reason+","+num2str(pk)+","+num2str(ratio)+","+num2str(px/p.nm)+","+num2str(bright/threshold)+","+p0_value(local.width);
+   row=row+","+num2str(lc-reference(di,li,1))+","+deltacd+","+num2str(px/p.nm-reference(di,li,3))+","+num2str(ratio-reference(di,li,4))+","+num2str(cc)+","+p0_value(central.width)+","+num2str(centralpeak);write(outcsv,row);
+   if(li==1){summary(tc,di,3)=lc;summary(tc,di,4)=line.width;summary(tc,di,5)=ratio;summary(tc,di,6)=px/p.nm;summary(tc,di,7)=local.width;}
+  }
+ }
+}
+write(termout+"/finite_postprocess_status.txt","COMPLETE","overwrite");

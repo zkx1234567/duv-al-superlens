@@ -1,0 +1,86 @@
+# Priority 2 grid-locked batch: integer-nm interfaces share a 1 nm divisor step.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/00_case_builder.lsf");
+feval("scripts/06_effective_exposure_depth.lsf"); feval("scripts/07_harmonic_transfer.lsf");
+feval("scripts/02_local_mesh_functions.lsf");
+base=duv_p2(duv_case("case_A_literature_simplified")); base.run_id="priority2_gridlocked_20260919_r03";
+stage=base.project_root+"/results/"+base.run_id;
+meshvals=[0.50,0.35,0.25,0.20,0.15];
+out=stage+"/mesh_convergence_local.csv";
+write(out,"case,mesh_target_nm,Al_dy_actual_nm,C_target_at_0p5nm,C_target_avg,EED_nm,CD_optical_at_0p5nm,R,T,A_residual,H1_abs,wall_s,mesh_refinement","overwrite");
+audit=stage+"/effective_Al_thickness_audit.csv";
+write(audit,"case,tag,mesh_nm,CAD_Al_nm,nearest_grid_span_nm,epsx_imag_integral_equivalent_nm,epsy_imag_integral_equivalent_nm,epsz_imag_integral_equivalent_nm,epsx_real_integral_equivalent_nm,bottom_grid_offset_nm,top_grid_offset_nm","overwrite");
+gridfile=stage+"/grid_identity.csv";
+write(gridfile,"mesh_target_nm,nx,ny,max_A_B_x_delta_nm,max_A_B_y_delta_nm,passed","overwrite");
+qA=matrix(length(meshvals),8); qB=matrix(length(meshvals),8);
+for(mi=1:length(meshvals)) {
+ for(ci=1:2) {
+  cn="case_A_literature_simplified"; if(ci==2){cn="case_B_same_geometry_real_material";}
+  p=duv_p2(duv_case(cn)); p.run_id=base.run_id; p.mesh=meshvals(mi)*p.nm; p.mesh_refinement="conformal variant 0";
+  p.model_dir=p.project_root+"/models/"+p.run_id+"/"+cn; p.result_dir=p.project_root+"/results/"+p.run_id+"/"+cn;
+  tag="gridlocked_v0_"+num2str(meshvals(mi)); fsp=p.model_dir+"/"+tag+".fsp";
+  ready=0; if(fileexists(fsp)){load(fsp); ready=havedata("PR_field");}
+  wall=0; if(ready==0){duv_p2_build_gridlocked(p); save(fsp); ts=now; run; wall=(now-ts)/1000; write(p.result_dir+"/"+tag+"_wall.txt",num2str(wall),"overwrite");} else {wall=readdata(p.result_dir+"/"+tag+"_wall.txt");}
+  m=duv_metrics(p); harm=duv_harmonics(p); q=duv_p2_vector(p,m,harm);
+  aldy=getnamed("Al_interface_gridlocked","dy")/p.nm;
+  write(out,cn+","+num2str(meshvals(mi))+","+num2str(aldy)+","+num2str(q(1))+","+num2str(q(2))+","+num2str(q(3))+","+duv_value(q(4),q(4)>=0)+","+num2str(q(5))+","+num2str(q(6))+","+num2str(q(7))+","+num2str(q(8))+","+num2str(wall)+","+p.mesh_refinement);
+  duv_write_depth(p.result_dir+"/"+tag+"_depth.csv",m); duv_p2_tensor(p,tag,audit);
+  gx=pinch(getresult("FDTD","x")); gy=pinch(getresult("FDTD","y"));
+  if(ci==1){gxa=gx; gya=gy; qA(mi,1:8)=q;} else {
+   if((length(gx)!=length(gxa))|(length(gy)!=length(gya))){error("Aligned A/B grid size mismatch.");}
+   dx=max(abs(gx-gxa))/p.nm; dy=max(abs(gy-gya))/p.nm; pass=(dx<1e-6)&(dy<1e-6);
+   write(gridfile,num2str(meshvals(mi))+","+num2str(length(gx))+","+num2str(length(gy))+","+num2str(dx)+","+num2str(dy)+","+num2str(pass));
+   if(pass==0){error("Aligned A/B coordinates differ.");}
+   qB(mi,1:8)=q;
+  }
+  write(stage+"/progress.txt",cn+" "+tag+" complete.");
+ }
+}
+assess=stage+"/mesh_convergence_assessment.csv";
+write(assess,"case,mesh_nm,previous_mesh_nm,delta_C,delta_CD_nm,delta_R,delta_T,C_pass,CD_pass,R_pass,T_pass,full_pass","overwrite");
+for(ci=1:2) {
+ qq=qA; cn="case_A_literature_simplified"; if(ci==2){qq=qB; cn="case_B_same_geometry_real_material";}
+ for(mi=2:length(meshvals)) {
+  dc=abs(qq(mi,1)-qq(mi-1,1)); dr=abs(qq(mi,5)-qq(mi-1,5)); dtv=abs(qq(mi,6)-qq(mi-1,6)); dcd=-1; cdpass=0;
+  if((qq(mi,4)>=0)&(qq(mi-1,4)>=0)){dcd=abs(qq(mi,4)-qq(mi-1,4)); cdpass=dcd<0.5;}
+  cpass=dc<0.005; rpass=dr<0.01; tpass=dtv<0.01; full=cpass&cdpass&rpass&tpass;
+  write(assess,cn+","+num2str(meshvals(mi))+","+num2str(meshvals(mi-1))+","+num2str(dc)+","+duv_value(dcd,dcd>=0)+","+num2str(dr)+","+num2str(dtv)+","+num2str(cpass)+","+num2str(cdpass)+","+num2str(rpass)+","+num2str(tpass)+","+num2str(full));
+ }
+}
+# Metal-interface conformal cross-check at 0.25 and 0.15 nm.
+variant=stage+"/conformal_variant_comparison.csv";
+write(variant,"case,mesh_target_nm,variant,C_target_at_0p5nm,C_target_avg,EED_nm,CD_optical_at_0p5nm,R,T,A_residual,H1_abs","overwrite");
+for(ci=1:2) {
+ cn="case_A_literature_simplified"; if(ci==2){cn="case_B_same_geometry_real_material";}
+ for(vi=1:2) {
+  meshcheck=0.25; if(vi==2){meshcheck=0.15;}
+  p=duv_p2(duv_case(cn)); p.run_id=base.run_id; p.mesh=meshcheck*p.nm; p.mesh_refinement="conformal variant 1";
+  p.model_dir=p.project_root+"/models/"+p.run_id+"/"+cn; p.result_dir=p.project_root+"/results/"+p.run_id+"/"+cn;
+  tag="gridlocked_v1_"+num2str(meshcheck); fsp=p.model_dir+"/"+tag+".fsp"; ready=0; if(fileexists(fsp)){load(fsp); ready=havedata("PR_field");}
+  if(ready==0){duv_p2_build_gridlocked(p); save(fsp); ts=now; run; wall=(now-ts)/1000; write(p.result_dir+"/"+tag+"_wall.txt",num2str(wall),"overwrite");}
+  m=duv_metrics(p); harm=duv_harmonics(p); q=duv_p2_vector(p,m,harm);
+  write(variant,cn+","+num2str(meshcheck)+",variant_1,"+num2str(q(1))+","+num2str(q(2))+","+num2str(q(3))+","+duv_value(q(4),q(4)>=0)+","+num2str(q(5))+","+num2str(q(6))+","+num2str(q(7))+","+num2str(q(8)));
+  duv_p2_tensor(p,tag,audit);
+ }
+}
+# Fixed-window time convergence at finest aligned variant 0.
+timefile=stage+"/time_convergence.csv";
+write(timefile,"case,time_window_fs,C_target_at_0p5nm,C_target_avg,EED_nm,CD_optical_at_0p5nm,R,T,A_residual,H1_abs,delta_C,delta_R,delta_T,increment_pass","overwrite");
+times=[25,50,100];
+for(ci=1:2) {
+ cn="case_A_literature_simplified"; if(ci==2){cn="case_B_same_geometry_real_material";}
+ haveold=0; oldq=matrix(8);
+ for(ti=1:3) {
+  p=duv_p2(duv_case(cn)); p.run_id=base.run_id; p.mesh=0.15*p.nm; p.mesh_refinement="conformal variant 0"; p.simulation_time=times(ti)*1e-15; p.auto_shutoff=0;
+  p.model_dir=p.project_root+"/models/"+p.run_id+"/"+cn; p.result_dir=p.project_root+"/results/"+p.run_id+"/"+cn;
+  tag="gridlocked_v0_time_"+num2str(times(ti)); fsp=p.model_dir+"/"+tag+".fsp"; ready=0; if(fileexists(fsp)){load(fsp); ready=havedata("PR_field");}
+  if(ready==0){duv_p2_build_gridlocked(p); save(fsp); ts=now; run; wall=(now-ts)/1000; write(p.result_dir+"/"+tag+"_wall.txt",num2str(wall),"overwrite");}
+  m=duv_metrics(p); harm=duv_harmonics(p); q=duv_p2_vector(p,m,harm); dc=-1; dr=-1; dtv=-1; ipass=0;
+  if(haveold){dc=abs(q(1)-oldq(1)); dr=abs(q(5)-oldq(5)); dtv=abs(q(6)-oldq(6)); ipass=(dc<0.005)&(dr<0.01)&(dtv<0.01);}
+  write(timefile,cn+","+num2str(times(ti))+","+num2str(q(1))+","+num2str(q(2))+","+num2str(q(3))+","+duv_value(q(4),q(4)>=0)+","+num2str(q(5))+","+num2str(q(6))+","+num2str(q(7))+","+num2str(q(8))+","+duv_value(dc,dc>=0)+","+duv_value(dr,dr>=0)+","+duv_value(dtv,dtv>=0)+","+num2str(ipass));
+  oldq=q; haveold=1;
+ }
+}
+plot(meshvals,qA(1:length(meshvals),1),qB(1:length(meshvals),1),"target local mesh (nm)","C_target at z=0.5 nm","Grid-locked variant 0 mesh convergence"); legend("Case A","Case B"); exportfigure(stage+"/mesh_convergence_C.jpg",1200,800);
+plot(meshvals,qA(1:length(meshvals),5),qB(1:length(meshvals),5),"target local mesh (nm)","R","Grid-locked variant 0 reflectance convergence"); legend("Case A","Case B"); exportfigure(stage+"/mesh_convergence_R.jpg",1200,800);
+write(stage+"/progress.txt","GRID-LOCKED PRIORITY 2 COMPLETE","overwrite");

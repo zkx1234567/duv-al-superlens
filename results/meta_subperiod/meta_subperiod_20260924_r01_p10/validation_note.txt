@@ -1,0 +1,1 @@
+h0_gate=1; mask cell remains 40nm. All results share source and original Qref. Fixed fill and h pilot, not fully optimized subperiod. Nominal mesh 0.075nm, locked 1/14nm; new small features require separate final convergence. p40 reference is final finest-grid h16 candidate.

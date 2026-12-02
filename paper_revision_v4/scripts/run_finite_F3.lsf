@@ -1,0 +1,1 @@
+v4tag="finite_F3";v4err="";try{feval("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/paper_revision_v4/scripts/solve_one.lsf");}catch(v4err);write("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/results/v4_evidence_20260927_r01/finite_F3_error.txt",v4err,"overwrite");

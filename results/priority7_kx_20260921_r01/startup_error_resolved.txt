@@ -1,0 +1,2 @@
+Error:  line 55: Error: E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/09_kx_scan.lsf line 55: syntax error, variables cannot be assigned to built-in script functions. 'cls' is a built-in script function.
+

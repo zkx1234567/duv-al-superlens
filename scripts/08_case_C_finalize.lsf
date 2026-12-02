@@ -1,0 +1,72 @@
+# Priority 6 postprocessing only. Loads solved FSP files; launches no solver.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/02_local_mesh_functions.lsf");
+feval("scripts/06_effective_exposure_depth.lsf"); feval("scripts/08_absorption_helpers.lsf");
+run_id="priority6_case_C_20260920_r01"; base=duv_parameters(); root=base.project_root; stage=root+"/results/"+run_id; model=root+"/models/"+run_id+"/case_C_realistic_optimized/";
+
+# TM 25 fs.
+p25=duv_p2(duv_case("case_C_realistic_optimized")); p25.mesh=0.10*p25.nm; p25.simulation_time=25e-15; p25.auto_shutoff=0;
+load(model+"TM_time_25fs_mesh_0p10nm.fsp"); m25=duv_metrics(p25); b25=duv_budget_vector(p25);
+xh=pinch(getdata("E_before_Al","x")); hv=pinch(getdata("E_before_Al","Ex")); ho=pinch(getdata("E_after_Al","Ex")); hf=hv*exp(-1i*2*pi*xh/p25.pitch); hfo=ho*exp(-1i*2*pi*xh/p25.pitch); hai=0; hao=0; for(hj=1:length(xh)-1){hai=hai+0.5*(hf(hj)+hf(hj+1))*(xh(hj+1)-xh(hj)); hao=hao+0.5*(hfo(hj)+hfo(hj+1))*(xh(hj+1)-xh(hj));} h25=abs(hao/hai);
+
+# TM 50 fs.
+p50=duv_p2(duv_case("case_C_realistic_optimized")); p50.mesh=0.10*p50.nm; p50.simulation_time=50e-15; p50.auto_shutoff=0;
+load(model+"TM_time_50fs_mesh_0p10nm.fsp"); m50=duv_metrics(p50); b50=duv_budget_vector(p50);
+xh=pinch(getdata("E_before_Al","x")); hv=pinch(getdata("E_before_Al","Ex")); ho=pinch(getdata("E_after_Al","Ex")); hf=hv*exp(-1i*2*pi*xh/p50.pitch); hfo=ho*exp(-1i*2*pi*xh/p50.pitch); hai=0; hao=0; for(hj=1:length(xh)-1){hai=hai+0.5*(hf(hj)+hf(hj+1))*(xh(hj+1)-xh(hj)); hao=hao+0.5*(hfo(hj)+hfo(hj+1))*(xh(hj+1)-xh(hj));} h50=abs(hao/hai);
+
+# TM 100 fs.
+p100=duv_p2(duv_case("case_C_realistic_optimized")); p100.mesh=0.10*p100.nm; p100.simulation_time=100e-15; p100.auto_shutoff=0;
+load(model+"TM_time_100fs_mesh_0p10nm.fsp"); m100=duv_metrics(p100); b100=duv_budget_vector(p100);
+xh=pinch(getdata("E_before_Al","x")); hv=pinch(getdata("E_before_Al","Ex")); ho=pinch(getdata("E_after_Al","Ex")); hf=hv*exp(-1i*2*pi*xh/p100.pitch); hfo=ho*exp(-1i*2*pi*xh/p100.pitch); hai=0; hao=0; for(hj=1:length(xh)-1){hai=hai+0.5*(hf(hj)+hf(hj+1))*(xh(hj+1)-xh(hj)); hao=hao+0.5*(hfo(hj)+hfo(hj+1))*(xh(hj+1)-xh(hj));} h100=abs(hao/hai);
+
+ct25=duv_sample(m25.z,m25.C,p25.compare_depth_nm); ct50=duv_sample(m50.z,m50.C,p50.compare_depth_nm); ct100=duv_sample(m100.z,m100.C,p100.compare_depth_nm);
+tc=stage+"/case_C_time_convergence.csv"; write(tc,"time_window_fs,C_target_at_0p5nm,C_target_avg,EED_nm,CD_optical_at_0p5nm,H1_abs,R,T,A_residual,delta_C,delta_R,delta_T,increment_pass","overwrite");
+write(tc,"25,"+num2str(ct25)+","+num2str(m25.C_avg)+","+num2str(m25.EED)+","+duv_value(duv_sample(m25.z,m25.CD,p25.compare_depth_nm),duv_sample(m25.z,m25.CD,p25.compare_depth_nm)>=0)+","+num2str(h25)+","+num2str(b25(1))+","+num2str(b25(2))+","+num2str(m25.A_residual)+",NaN,NaN,NaN,0");
+dcv=abs(ct50-ct25); drv=abs(b50(1)-b25(1)); dtv=abs(b50(2)-b25(2)); passv=(dcv<0.005)&(drv<0.01)&(dtv<0.01); write(tc,"50,"+num2str(ct50)+","+num2str(m50.C_avg)+","+num2str(m50.EED)+","+duv_value(duv_sample(m50.z,m50.CD,p50.compare_depth_nm),duv_sample(m50.z,m50.CD,p50.compare_depth_nm)>=0)+","+num2str(h50)+","+num2str(b50(1))+","+num2str(b50(2))+","+num2str(m50.A_residual)+","+num2str(dcv)+","+num2str(drv)+","+num2str(dtv)+","+num2str(passv));
+dcv=abs(ct100-ct50); drv=abs(b100(1)-b50(1)); dtv=abs(b100(2)-b50(2)); passv=(dcv<0.005)&(drv<0.01)&(dtv<0.01); write(tc,"100,"+num2str(ct100)+","+num2str(m100.C_avg)+","+num2str(m100.EED)+","+duv_value(duv_sample(m100.z,m100.CD,p100.compare_depth_nm),duv_sample(m100.z,m100.CD,p100.compare_depth_nm)>=0)+","+num2str(h100)+","+num2str(b100(1))+","+num2str(b100(2))+","+num2str(m100.A_residual)+","+num2str(dcv)+","+num2str(drv)+","+num2str(dtv)+","+num2str(passv));
+
+# TE 50 fs.
+pTE=duv_p2(duv_case("case_C_realistic_optimized")); pTE.mesh=0.10*pTE.nm; pTE.simulation_time=50e-15; pTE.auto_shutoff=0; pTE.polarization="TE";
+load(model+"TE_time_50fs_mesh_0p10nm.fsp"); mTE=duv_metrics(pTE); bTE=duv_budget_vector(pTE);
+xh=pinch(getdata("E_before_Al","x")); hv=pinch(getdata("E_before_Al","Ez")); ho=pinch(getdata("E_after_Al","Ez")); hf=hv*exp(-1i*2*pi*xh/pTE.pitch); hfo=ho*exp(-1i*2*pi*xh/pTE.pitch); hai=0; hao=0; for(hj=1:length(xh)-1){hai=hai+0.5*(hf(hj)+hf(hj+1))*(xh(hj+1)-xh(hj)); hao=hao+0.5*(hfo(hj)+hfo(hj+1))*(xh(hj+1)-xh(hj));} hTE=abs(hao/hai);
+
+# no-Al TM 50 fs.
+pNO=duv_p2(duv_case("case_C_realistic_optimized")); pNO.mesh=0.10*pNO.nm; pNO.simulation_time=50e-15; pNO.auto_shutoff=0; pNO.include_Al=0;
+load(model+"noAl_TM_time_50fs_mesh_0p10nm.fsp"); mNO=duv_metrics(pNO); bNO=duv_budget_vector(pNO);
+xh=pinch(getdata("E_before_Al","x")); hv=pinch(getdata("E_before_Al","Ex")); ho=pinch(getdata("E_after_Al","Ex")); hf=hv*exp(-1i*2*pi*xh/pNO.pitch); hfo=ho*exp(-1i*2*pi*xh/pNO.pitch); hai=0; hao=0; for(hj=1:length(xh)-1){hai=hai+0.5*(hf(hj)+hf(hj+1))*(xh(hj+1)-xh(hj)); hao=hao+0.5*(hfo(hj)+hfo(hj+1))*(xh(hj+1)-xh(hj));} hNO=abs(hao/hai);
+
+ctTE=duv_sample(mTE.z,mTE.C,pTE.compare_depth_nm); ctNO=duv_sample(mNO.z,mNO.C,pNO.compare_depth_nm);
+cf=stage+"/case_C_control_comparison.csv"; write(cf,"metric,TM,TE,noAl_TM,TE_minus_TM,noAl_minus_TM","overwrite");
+write(cf,"C_target_at_0p5nm,"+num2str(ct50)+","+num2str(ctTE)+","+num2str(ctNO)+","+num2str(ctTE-ct50)+","+num2str(ctNO-ct50));
+write(cf,"C_target_avg,"+num2str(m50.C_avg)+","+num2str(mTE.C_avg)+","+num2str(mNO.C_avg)+","+num2str(mTE.C_avg-m50.C_avg)+","+num2str(mNO.C_avg-m50.C_avg));
+write(cf,"EED_nm,"+num2str(m50.EED)+","+num2str(mTE.EED)+","+num2str(mNO.EED)+","+num2str(mTE.EED-m50.EED)+","+num2str(mNO.EED-m50.EED));
+write(cf,"H1_abs,"+num2str(h50)+","+num2str(hTE)+","+num2str(hNO)+","+num2str(hTE-h50)+","+num2str(hNO-h50));
+write(cf,"T,"+num2str(b50(2))+","+num2str(bTE(2))+","+num2str(bNO(2))+","+num2str(bTE(2)-b50(2))+","+num2str(bNO(2)-b50(2)));
+
+# Grid-matched C at 0.15 nm target and 50 fs.
+pC=duv_p2(duv_case("case_C_realistic_optimized")); pC.mesh=0.15*pC.nm; pC.simulation_time=50e-15; pC.auto_shutoff=0;
+load(model+"TM_time_50fs_mesh_0p15nm_matched.fsp"); mC=duv_metrics(pC);
+xh=pinch(getdata("E_before_Al","x")); hv=pinch(getdata("E_before_Al","Ex")); ho=pinch(getdata("E_after_Al","Ex")); hf=hv*exp(-1i*2*pi*xh/pC.pitch); hfo=ho*exp(-1i*2*pi*xh/pC.pitch); hai=0; hao=0; for(hj=1:length(xh)-1){hai=hai+0.5*(hf(hj)+hf(hj+1))*(xh(hj+1)-xh(hj)); hao=hao+0.5*(hfo(hj)+hfo(hj+1))*(xh(hj+1)-xh(hj));} hC=abs(hao/hai);
+
+pA=duv_p2(duv_case("case_A_literature_simplified")); pA.mesh=0.15*pA.nm; pA.simulation_time=50e-15; pA.auto_shutoff=0;
+load(root+"/models/priority2_gridlocked_20260919_r03/"+pA.case_name+"/gridlocked_v0_time_50.fsp"); mA=duv_metrics(pA);
+xh=pinch(getdata("E_before_Al","x")); hv=pinch(getdata("E_before_Al","Ex")); ho=pinch(getdata("E_after_Al","Ex")); hf=hv*exp(-1i*2*pi*xh/pA.pitch); hfo=ho*exp(-1i*2*pi*xh/pA.pitch); hai=0; hao=0; for(hj=1:length(xh)-1){hai=hai+0.5*(hf(hj)+hf(hj+1))*(xh(hj+1)-xh(hj)); hao=hao+0.5*(hfo(hj)+hfo(hj+1))*(xh(hj+1)-xh(hj));} hA=abs(hao/hai);
+
+pB=duv_p2(duv_case("case_B_same_geometry_real_material")); pB.mesh=0.15*pB.nm; pB.simulation_time=50e-15; pB.auto_shutoff=0;
+load(root+"/models/priority2_gridlocked_20260919_r03/"+pB.case_name+"/gridlocked_v0_time_50.fsp"); mB=duv_metrics(pB);
+xh=pinch(getdata("E_before_Al","x")); hv=pinch(getdata("E_before_Al","Ex")); ho=pinch(getdata("E_after_Al","Ex")); hf=hv*exp(-1i*2*pi*xh/pB.pitch); hfo=ho*exp(-1i*2*pi*xh/pB.pitch); hai=0; hao=0; for(hj=1:length(xh)-1){hai=hai+0.5*(hf(hj)+hf(hj+1))*(xh(hj+1)-xh(hj)); hao=hao+0.5*(hfo(hj)+hfo(hj+1))*(xh(hj+1)-xh(hj));} hB=abs(hao/hai);
+
+ctA=duv_sample(mA.z,mA.C,pA.compare_depth_nm); ctB=duv_sample(mB.z,mB.C,pB.compare_depth_nm); ctC=duv_sample(mC.z,mC.C,pC.compare_depth_nm);
+abc=stage+"/ABC_causal_summary.csv"; write(abc,"label,case,material_profile,Al_nm,upper_spacer_nm,lower_spacer_nm,mesh_target_nm,time_window_fs,C_target_at_0p5nm,C_target_avg,EED_nm,CD_optical_at_0p5nm,H1_abs,R,T,A_residual","overwrite");
+write(abc,"A_literature_simplified,"+pA.case_name+","+pA.material_profile+",13,20,8,0.15,50,"+num2str(ctA)+","+num2str(mA.C_avg)+","+num2str(mA.EED)+","+duv_value(duv_sample(mA.z,mA.CD,pA.compare_depth_nm),duv_sample(mA.z,mA.CD,pA.compare_depth_nm)>=0)+","+num2str(hA)+","+num2str(mA.R)+","+num2str(mA.T)+","+num2str(mA.A_residual));
+write(abc,"B_same_geometry_real_material,"+pB.case_name+","+pB.material_profile+",13,20,8,0.15,50,"+num2str(ctB)+","+num2str(mB.C_avg)+","+num2str(mB.EED)+","+duv_value(duv_sample(mB.z,mB.CD,pB.compare_depth_nm),duv_sample(mB.z,mB.CD,pB.compare_depth_nm)>=0)+","+num2str(hB)+","+num2str(mB.R)+","+num2str(mB.T)+","+num2str(mB.A_residual));
+write(abc,"C_realistic_optimized,"+pC.case_name+","+pC.material_profile+",8,17,0,0.15,50,"+num2str(ctC)+","+num2str(mC.C_avg)+","+num2str(mC.EED)+","+duv_value(duv_sample(mC.z,mC.CD,pC.compare_depth_nm),duv_sample(mC.z,mC.CD,pC.compare_depth_nm)>=0)+","+num2str(hC)+","+num2str(mC.R)+","+num2str(mC.T)+","+num2str(mC.A_residual));
+df=stage+"/ABC_causal_deltas.csv"; write(df,"transition,changed_factor,delta_C_target_at_0p5nm,delta_C_avg,delta_EED_nm,delta_H1,delta_R,delta_T","overwrite");
+write(df,"A_to_B,material_package,"+num2str(ctB-ctA)+","+num2str(mB.C_avg-mA.C_avg)+","+num2str(mB.EED-mA.EED)+","+num2str(hB-hA)+","+num2str(mB.R-mA.R)+","+num2str(mB.T-mA.T));
+write(df,"B_to_C,Al_and_spacer_geometry,"+num2str(ctC-ctB)+","+num2str(mC.C_avg-mB.C_avg)+","+num2str(mC.EED-mB.EED)+","+num2str(hC-hB)+","+num2str(mC.R-mB.R)+","+num2str(mC.T-mB.T));
+write(df,"A_to_C,total_material_and_geometry,"+num2str(ctC-ctA)+","+num2str(mC.C_avg-mA.C_avg)+","+num2str(mC.EED-mA.EED)+","+num2str(hC-hA)+","+num2str(mC.R-mA.R)+","+num2str(mC.T-mA.T));
+
+plot(m50.z,m50.C,mTE.C,mNO.C,"depth into PR (nm)","C_target","Case C controls at 50 fs"); legend("TM","TE","no Al TM"); exportfigure(stage+"/case_C_control_C_depth.jpg",1200,800);
+plot(mA.z,mA.C,mB.C,mC.C,"depth into PR (nm)","C_target","Grid-matched A/B/C at 50 fs"); legend("A","B","C"); exportfigure(stage+"/ABC_C_depth.jpg",1200,800);
+write(stage+"/progress.txt","PRIORITY 6 CASE C POSTPROCESSING COMPLETE","overwrite");
+?"PRIORITY 6 CASE C POSTPROCESSING COMPLETE";

@@ -1,0 +1,1 @@
+Fixed rule applied once: best coarse n=1.700000000000000; radius=0.1000000000000000; step=0.02500000000000000; clipped to original range; exact coarse points reused; new models=6. No second refinement permitted.

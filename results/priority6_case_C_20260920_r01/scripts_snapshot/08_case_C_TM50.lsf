@@ -1,0 +1,2 @@
+p6_tag="TM_time_50fs_mesh_0p10nm"; p6_mesh_nm=0.10; p6_time_fs=50; p6_polarization="TM"; p6_include_Al=1;
+feval("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/08_case_C_single_run.lsf");

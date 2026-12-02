@@ -1,0 +1,20 @@
+x min
+x max
+y min
+y max
+title
+x label
+y label
+legend position
+show title
+show legend
+draw axis at origin
+log10x
+log10y
+grid x
+grid y
+grey scale
+y1 min
+y1 max
+y2 min
+y2 max

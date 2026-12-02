@@ -1,0 +1,27 @@
+{
+  "status": "PASS_WITH_RENDERER_LIMITATION",
+  "documents": [
+    {
+      "file": "193nm_Al_superlens_研究报告_P0修订版_v2.docx",
+      "sha256": "4cec847c9f57b6acbf52737ea5364d644a29d17070242fc1a6c5ed95c200e8cb",
+      "imageRelationshipsValid": true,
+      "replacementCharacters": false,
+      "tables": 14,
+      "newTableNumericalCellsMatched": 21
+    },
+    {
+      "file": "193nm_Al_superlens_论文图表初稿_P0修订版_v2.docx",
+      "sha256": "6fb2bed2c43fc72c429f8689f275e79bf65f56c6f68f6248b05146b396e65015",
+      "imageRelationshipsValid": true,
+      "replacementCharacters": false,
+      "tables": 0
+    }
+  ],
+  "renderedPagesReviewed": {
+    "report": 21,
+    "figures": 14
+  },
+  "renderer": "docx-preview 0.3.6 in local headless Chrome; not Microsoft Word/LibreOffice",
+  "limitation": "Packaged render_docx.py failed: LibreOffice unavailable. All pages inspected using local DOCX preview. Native Word pagination unverified.",
+  "newElectromagneticSolves": 0
+}

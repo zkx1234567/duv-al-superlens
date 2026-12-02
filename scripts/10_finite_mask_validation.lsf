@@ -1,0 +1,65 @@
+# Finite apertures in a laterally extended Cr screen; PML in x and physical depth.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/00_case_builder.lsf");
+feval("scripts/02_local_mesh_functions.lsf");
+base=duv_p2(duv_case("case_C_realistic_optimized"));
+stage=base.project_root+"/results/"+base.finite_run_id;
+modeldir=base.project_root+"/models/"+base.finite_run_id;
+write(stage+"/progress.txt","STARTED","overwrite");
+for(fi9=1:length(base.finite_lines)){
+ p=base; p.run_id=p.finite_run_id; p.model_dir=modeldir; p.result_dir=stage;
+ p.mesh=p.finite_mesh_nm*p.nm; p.mesh_refinement="conformal variant 0";
+ p.simulation_time=p.finite_time_fs*1e-15; p.auto_shutoff=0;
+ nlines=p.finite_lines(fi9); tag=num2str(nlines)+"_line_TM_Al";
+ fsp=modeldir+"/"+tag+".fsp";
+ ready=0; if(fileexists(fsp)){load(fsp); ready=havedata("PR_field");}
+ if(ready==0){
+  buildp=p; buildp.pitch=p.finite_x_span_nm*p.nm;
+  duv_build(buildp);
+  setnamed("FDTD","x min bc","PML"); setnamed("FDTD","x max bc","PML");
+  setnamed("FDTD","min mesh step",p.mesh/2);
+  select("mask_left"); delete; select("mask_right"); delete;
+  select("DUV_plane_wave"); delete; select("active_mesh"); delete;
+  ym0=p.t_spacer2+p.t_Al+p.t_spacer1; ym1=ym0+p.t_mask;
+  halfbox=p.finite_x_span_nm*p.nm/2;
+  outercenter=(nlines-1)*p.pitch/2;
+  duv_rect("mask_left",-halfbox,-outercenter-p.cd/2,ym0,ym1,p.mask_material);
+  duv_rect("mask_right",outercenter+p.cd/2,halfbox,ym0,ym1,p.mask_material);
+  for(ib9=1:nlines-1){
+   xc9=-outercenter+(ib9-1)*p.pitch;
+   duv_rect("mask_bar_"+num2str(ib9),xc9+p.cd/2,xc9+p.pitch-p.cd/2,ym0,ym1,p.mask_material);
+  }
+  # Reference TFSF background is the identical layered stack on both lateral walls.
+  addtfsf; set("name","finite_TFSF"); set("injection axis","y"); set("direction","backward");
+  set("x",0); set("x span",p.finite_source_span_nm*p.nm);
+  set("y min",-p.t_PR-p.flux_monitor_distance); set("y max",ym1+p.source_distance);
+  set("amplitude",p.incident_amplitude); set("polarization angle",0);
+  set("wavelength start",p.lambda0); set("wavelength stop",p.lambda0);
+  fw=p.finite_monitor_span_nm*p.nm/2; pad=p.local_padding;
+  duv_local_mesh("PR_bulk",-halfbox,halfbox,-p.t_PR-pad,0,p.PR_bulk_mesh,p.PR_bulk_mesh);
+  duv_local_mesh("PR_top_mesh",-fw,fw,-pad,pad,p.mesh,p.mesh);
+  duv_local_mesh("Al_interface_mesh",-fw,fw,-pad,p.t_Al+pad,p.mesh,p.mesh);
+  for(ia9=1:nlines){
+   xc9=-outercenter+(ia9-1)*p.pitch;
+   duv_local_mesh("slit_left_"+num2str(ia9),xc9-p.cd/2-pad,xc9-p.cd/2+pad,ym0-pad,ym1+pad,p.mesh,p.mesh);
+   duv_local_mesh("slit_right_"+num2str(ia9),xc9+p.cd/2-pad,xc9+p.cd/2+pad,ym0-pad,ym1+pad,p.mesh,p.mesh);
+  }
+  setnamed("PR_field","x span",p.finite_monitor_span_nm*p.nm);
+  setnamed("Al_nearfield","x span",p.finite_monitor_span_nm*p.nm);
+  setnamed("PR_top","x span",p.finite_monitor_span_nm*p.nm);
+  setnamed("E_before_Al","x span",p.finite_monitor_span_nm*p.nm);
+  setnamed("E_after_Al","x span",p.finite_monitor_span_nm*p.nm);
+  # Periodic R/T formulas are not used for this finite TFSF model.
+  select("R_monitor"); delete; select("T_monitor"); delete;
+  geometry=stage+"/"+tag+"_apertures.csv";
+  write(geometry,"center_nm,left_nm,right_nm","overwrite");
+  for(ia9=1:nlines){xc9=-outercenter+(ia9-1)*p.pitch; write(geometry,num2str(xc9/p.nm)+","+num2str((xc9-p.cd/2)/p.nm)+","+num2str((xc9+p.cd/2)/p.nm));}
+  save(fsp);
+  write(stage+"/progress.txt",tag+" SOLVER_STARTED","overwrite");
+  ts9=now; run; elapsed9=(now-ts9)/1000; save(fsp);
+  if(havedata("PR_field")==0){error("Missing finite-mask solved field.");}
+  write(stage+"/"+tag+"_wall_s.txt",num2str(elapsed9),"overwrite");
+ }
+ write(stage+"/progress.txt",tag+" SOLVED","overwrite");
+}
+write(stage+"/progress.txt","SOLVES_COMPLETE: postprocessing and boundary/source validation pending","overwrite");

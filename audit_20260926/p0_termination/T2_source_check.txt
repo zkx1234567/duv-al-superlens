@@ -1,0 +1,1 @@
+amplitude=1; polarization=0; lambda_start=1.930000000000000e-07; lambda_stop=1.930000000000000e-07; time=5.000000000000000e-14; original_mask_Al_PR_source_domain_unchanged=1

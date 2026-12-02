@@ -1,0 +1,19 @@
+# Independent saved-field audit. No run, switchtolayout or save commands.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+format long;
+function audit_interp(ax,v,pos){
+ if(pos<=ax(1)){return v(1);} if(pos>=ax(length(ax))){return v(length(ax));}
+ for(ai=2:length(ax)){if(ax(ai)>=pos){return v(ai-1)+(v(ai)-v(ai-1))*(pos-ax(ai-1))/(ax(ai)-ax(ai-1));}}
+ return 0;
+}
+function audit_cross(zz,cv,th){
+ if(cv(1)<th){return 0;}
+ for(aj=2:length(zz)){if(cv(aj)<th){return zz(aj-1)+(th-cv(aj-1))*(zz(aj)-zz(aj-1))/(cv(aj)-cv(aj-1));}}
+ return -1;
+}
+refroot=pwd;
+load(refroot+"/models/priority6_case_C_20260920_r01/case_C_realistic_optimized/TM_time_50fs_mesh_0p10nm.fsp");
+x=pinch(getdata("PR_field","x"));y=pinch(getdata("PR_field","y"));raw=pinch(getelectric("PR_field"));top=matrix(length(x));for(j=1:length(x)){top(j)=audit_interp(y,pinch(raw(j,1:length(y))),-0.5e-9);}
+f=c/193e-9;nk=getfdtdindex("DUV_PR",f,f,f);qref=0.5*2*pi*f*eps0*imag(nk^2)*max(top);
+write(refroot+"/audit_20260926/metric_recalculation/reference_arithmetic.txt","Qreference_W_m3="+num2str(qref)+endl+"EED_ratio="+num2str(13.78564790255947/9.676763605962702)+endl+"h17_minus_h16_nm="+num2str(13.80144762119225-13.78564790255947),"overwrite");
+

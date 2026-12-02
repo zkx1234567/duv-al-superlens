@@ -1,0 +1,1 @@
+2026-09-21: time-window supplement complete, 4 successful solves, 4 LSF comparison rows. Scope and limitations in validation_note.md.

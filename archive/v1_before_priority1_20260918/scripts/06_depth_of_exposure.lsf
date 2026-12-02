@@ -1,0 +1,15 @@
+feval("scripts/00_parameters.lsf");
+p=duv_parameters();
+if (duv_check(p)==0) {break;}
+duv_build(p);
+save(p.model_dir+"/06_depth_of_exposure.fsp");
+run;
+m=duv_metrics(p);
+duv_write_depth(p.result_dir+"/depth_of_exposure.csv",m);
+write(p.result_dir+"/depth_of_exposure_summary.csv","contrast_threshold,DOF_nm,contrast_top,CD_top_nm,sidelobe_top,R,T,A","overwrite");
+write(p.result_dir+"/depth_of_exposure_summary.csv",num2str(p.contrast_threshold)+","+num2str(m.dof_nm)+","+num2str(m.contrast_top)+","+num2str(m.cd_top_nm)+","+num2str(m.sidelobe_top)+","+num2str(m.R)+","+num2str(m.T)+","+num2str(m.A));
+plot(m.depth_nm,m.contrast,"depth into PR (nm)","contrast","C(z) from PR top to bottom");
+exportfigure(p.result_dir+"/depth_contrast.jpg");
+plot(m.depth_nm,m.cd_nm,"depth into PR (nm)","threshold CD (nm)","CD(z)");
+exportfigure(p.result_dir+"/depth_cd.jpg");
+duv_log("TM PR depth analysis",p,m);

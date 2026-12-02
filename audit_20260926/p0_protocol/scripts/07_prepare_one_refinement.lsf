@@ -1,0 +1,22 @@
+# Only after seven coarse models have completed and been analyzed. Layout-only selection.
+feval("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/audit_20260926/p0_protocol/scripts/00_p0_config.lsf");
+feval(root+"/scripts/00_case_builder.lsf");
+d=readdata(uniformout+"/coarse_selection_numeric.txt");
+best=1;for(j=2:7){if(d(j,2)>d(best,2)+1e-9){best=j;}else{if(abs(d(j,2)-d(best,2))<=1e-9){if(abs(d(j,1)-p.n_spacer)<abs(d(best,1)-p.n_spacer)){best=j;}else{if((abs(d(j,1)-p.n_spacer)==abs(d(best,1)-p.n_spacer))&(d(j,1)<d(best,1))){best=j;}}}}}
+if(d(best,2)<=0){write(uniformout+"/refinement_status.txt","SKIPPED_ALL_C03_ZERO","overwrite");break;}
+chosen=d(best,1);candidate=(chosen-fine_radius):fine_step:(chosen+fine_radius);newn=matrix(length(candidate));nfine=0;
+for(j=1:length(candidate)){
+ nv=candidate(j);already=0;for(k=1:7){if(abs(nv-coarsen(k))<1e-10){already=1;}}
+ if((nv>=coarsen(1)-1e-10)&(nv<=coarsen(7)+1e-10)&(already==0)){nfine=nfine+1;newn(nfine)=nv;}
+}
+write(uniformout+"/fine_manifest.csv","tag,n,k,fsp","overwrite");
+vals=matrix(nfine,2);
+for(j=1:nfine){
+ tag="F"+num2str(j);fsp=uniformmodels+"/"+tag+".fsp";
+ if(fileexists(fsp)){write(uniformout+"/refinement_status.txt","FAILED_OUTPUT_EXISTS","overwrite");break;}
+ load(uniformref);switchtolayout;duv_set_nk("DUV_P0_uniform",newn(j),uniform_k);setnamed("spacer_1","material","DUV_P0_uniform");save(fsp);
+ vals(j,1)=j;vals(j,2)=newn(j);write(uniformout+"/fine_manifest.csv",tag+","+num2str(newn(j))+","+num2str(uniform_k)+","+fsp);
+}
+write(uniformout+"/fine_parameters.txt",num2str(vals,"%.16g"),"overwrite");
+write(uniformout+"/refinement_note.txt","Fixed rule applied once: best coarse n="+num2str(chosen)+"; radius="+num2str(fine_radius)+"; step="+num2str(fine_step)+"; clipped to original range; exact coarse points reused; new models="+num2str(nfine)+". No second refinement permitted.","overwrite");
+write(uniformout+"/refinement_status.txt","READY_LAYOUT_ONLY","overwrite");

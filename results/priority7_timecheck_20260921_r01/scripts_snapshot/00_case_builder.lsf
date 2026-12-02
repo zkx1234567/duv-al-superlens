@@ -1,0 +1,121 @@
+function duv_set_nk(name,n,k) {
+    if (materialexists(name)==0) {
+        m=addmaterial("(n,k) Material");
+        setmaterial(m,"name",name);
+    }
+    setmaterial(name,"Refractive Index",n);
+    setmaterial(name,"Imaginary Refractive Index",k);
+}
+
+function duv_rect(name,xmin,xmax,ymin,ymax,mat) {
+    addrect;
+    set("name",name);
+    set("x min",xmin); set("x max",xmax);
+    set("y min",ymin); set("y max",ymax);
+    set("material",mat);
+}
+
+function duv_line(name,ypos,pitch) {
+    adddftmonitor;
+    set("name",name);
+    set("monitor type","linear x");
+    set("x",0); set("x span",pitch);
+    set("y",ypos);
+    set("override global monitor settings",1);
+    set("frequency points",1);
+}
+
+function duv_build(p) {
+    switchtolayout;
+    deleteall;
+    duv_set_nk("DUV_Al",p.n_Al,p.k_Al);
+    if (p.mask_material=="DUV_Cr") {duv_set_nk("DUV_Cr",p.n_Cr,p.k_Cr);}
+    duv_set_nk("DUV_SiO2",p.n_SiO2,p.k_SiO2);
+    duv_set_nk("DUV_PR",p.n_PR,p.k_PR);
+    duv_set_nk("DUV_spacer",p.n_spacer,p.k_spacer);
+    materials_file=p.result_dir+"/materials_used.csv";
+    write(materials_file,"material,lambda_nm,n,k","overwrite");
+    write(materials_file,"Al,"+num2str(p.lambda0/p.nm)+","+num2str(p.n_Al)+","+num2str(p.k_Al));
+    if (p.mask_material=="DUV_Cr") {write(materials_file,"Cr,"+num2str(p.lambda0/p.nm)+","+num2str(p.n_Cr)+","+num2str(p.k_Cr));}
+    write(materials_file,"SiO2,"+num2str(p.lambda0/p.nm)+","+num2str(p.n_SiO2)+","+num2str(p.k_SiO2));
+    write(materials_file,"spacer,"+num2str(p.lambda0/p.nm)+","+num2str(p.n_spacer)+","+num2str(p.k_spacer));
+    write(materials_file,"PR,"+num2str(p.lambda0/p.nm)+","+num2str(p.n_PR)+","+num2str(p.k_PR));
+    half=p.pitch/2;
+    y_Al_bot=p.t_spacer2;
+    y_Al_top=y_Al_bot+p.t_Al;
+    y_mask_bot=y_Al_top+p.t_spacer1;
+    y_mask_top=y_mask_bot+p.t_mask;
+    y_top=y_mask_top+p.pml_buffer;
+    y_bottom=-p.t_PR-p.pml_buffer;
+
+    addfdtd;
+    set("dimension","2D");
+    if (p.mesh<p.solver_mesh_floor) { set("min mesh step",p.mesh/2); }
+    set("x",0); set("x span",p.pitch);
+    set("y min",y_bottom); set("y max",y_top);
+    set("x min bc","Periodic"); set("x max bc","Periodic");
+    set("y min bc","PML"); set("y max bc","PML");
+    set("mesh accuracy",2);
+    set("simulation time",p.simulation_time);
+    set("auto shutoff min",p.auto_shutoff);
+    set("mesh refinement",p.mesh_refinement);
+    set("dt stability factor",p.dt_stability);
+
+    duv_rect("substrate",-half,half,y_bottom,-p.t_PR,"DUV_SiO2");
+    duv_rect("photoresist",-half,half,-p.t_PR,0,"DUV_PR");
+    if (p.t_spacer2>0) { duv_rect("spacer_2",-half,half,0,y_Al_bot,"DUV_spacer"); }
+    if (p.include_Al==1) {
+        duv_rect("Al_superlens",-half,half,y_Al_bot,y_Al_top,"DUV_Al");
+    } else {
+        duv_rect("no_lens_fill",-half,half,y_Al_bot,y_Al_top,"DUV_spacer");
+    }
+    if (p.t_spacer1>0) { duv_rect("spacer_1",-half,half,y_Al_top,y_mask_bot,"DUV_spacer"); }
+    # Two bars leave a centered aperture of width CD in one periodic cell.
+    duv_rect("mask_left",-half,-p.cd/2,y_mask_bot,y_mask_top,p.mask_material);
+    duv_rect("mask_right",p.cd/2,half,y_mask_bot,y_mask_top,p.mask_material);
+
+    addplane;
+    set("name","DUV_plane_wave");
+    set("amplitude",p.incident_amplitude);
+    set("injection axis","y"); set("direction","backward");
+    set("x",0); set("x span",p.pitch);
+    set("y",y_mask_top+p.source_distance);
+    set("wavelength start",p.lambda0); set("wavelength stop",p.lambda0);
+    if (p.polarization=="TM") { set("polarization angle",0); }
+    if (p.polarization=="TE") { set("polarization angle",90); }
+
+    # Material-independent coarse upper/lower buffers; active fine override retained.
+    addmesh; set("name","common_buffer_mesh");
+    set("x",0); set("x span",p.pitch);
+    set("y min",y_bottom); set("y max",y_top);
+    set("override x mesh",1); set("dx",p.buffer_mesh);
+    set("override y mesh",1); set("dy",p.buffer_mesh);
+    # Priority 1 holds this same broad active override for A/B; P2 will localize it.
+    addmesh; set("name","active_mesh");
+    set("x",0); set("x span",p.pitch);
+    set("y min",-p.t_PR-p.mesh_padding); set("y max",y_mask_top+p.mesh_padding);
+    set("override x mesh",1); set("dx",p.mesh);
+    set("override y mesh",1); set("dy",p.mesh);
+
+    duv_line("E_before_Al",y_Al_top+p.interface_monitor_offset,p.pitch);
+    duv_line("E_after_Al",y_Al_bot-p.interface_monitor_offset,p.pitch);
+    duv_line("PR_top",-p.interface_monitor_offset,p.pitch);
+    duv_line("R_monitor",y_mask_top+p.flux_monitor_distance,p.pitch);
+    duv_line("T_monitor",-p.t_PR-p.flux_monitor_distance,p.pitch);
+    adddftmonitor;
+    set("name","PR_field"); set("monitor type","2D Z-normal");
+    set("x",0); set("x span",p.pitch);
+    set("y min",-p.t_PR+p.interface_monitor_offset);
+    set("y max",-p.interface_monitor_offset);
+    set("override global monitor settings",1); set("frequency points",1);
+    adddftmonitor;
+    set("name","Al_nearfield"); set("monitor type","2D Z-normal");
+    set("x",0); set("x span",p.pitch);
+    set("y min",y_Al_bot-10*p.nm);
+    set("y max",y_Al_top+10*p.nm);
+    set("override global monitor settings",1); set("frequency points",1);
+}
+
+
+
+

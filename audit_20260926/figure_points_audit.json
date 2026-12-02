@@ -1,0 +1,44 @@
+[
+  {
+    "figure": "Fig02_finite_contrast",
+    "source": "results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv",
+    "points_checked": 12,
+    "match": true
+  },
+  {
+    "figure": "Fig05_offset_contrast",
+    "source": "results/meta_finite/meta_finite9_offset2_20260925_r01/finite_summary.csv",
+    "points_checked": 18,
+    "match": true
+  },
+  {
+    "figure": "Fig06_Al_contrast",
+    "source": "results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv",
+    "points_checked": 18,
+    "match": true
+  },
+  {
+    "figure": "Fig04_center_edge_CD",
+    "source": "results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv",
+    "points_checked": 9,
+    "match": true
+  },
+  {
+    "figure": "Fig07_width_tolerance",
+    "source": "results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv",
+    "points_checked": 6,
+    "match": true
+  },
+  {
+    "figure": "Fig07_offset_tolerance",
+    "source": "results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv",
+    "points_checked": 6,
+    "match": true
+  },
+  {
+    "figure": "Fig07_Al_tolerance",
+    "source": "results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv",
+    "points_checked": 4,
+    "match": true
+  }
+]

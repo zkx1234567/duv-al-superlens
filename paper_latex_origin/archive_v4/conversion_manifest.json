@@ -1,0 +1,23 @@
+{
+  "source": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\paper_revision_v4\\manuscript_v4.md",
+  "references": 10,
+  "figures": [
+    "figures/Figure01_structure.jpg",
+    "figures/P01_uniform_depth_origin.pdf",
+    "figures/P02_transmission_origin.pdf",
+    "figures/Fig02_finite_contrast_origin.pdf",
+    "figures/P03_edge_width_origin.pdf",
+    "figures/P04_edge_peak_origin.pdf",
+    "figures/Finite_F3_comparison_origin.pdf",
+    "figures/Fig03a_homogeneous_field.jpg",
+    "figures/Fig03b_patterned_field.jpg",
+    "figures/Fig04_center_edge_CD_origin.pdf",
+    "figures/Fig07_width_tolerance_origin.pdf",
+    "figures/Fig07_offset_tolerance_origin.pdf",
+    "figures/Fig07_Al_tolerance_origin.pdf",
+    "figures/Fig05_offset_contrast_origin.pdf",
+    "figures/Fig06_Al_contrast_origin.pdf"
+  ],
+  "origin_status": "GENERATED_AND_VISUALLY_VERIFIED",
+  "note": "12 Origin 2026 vector plots embedded; 3 original schematic/field assets preserved; local XeLaTeX 32-page PDF verified"
+}

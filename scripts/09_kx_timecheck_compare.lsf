@@ -1,0 +1,26 @@
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/02_local_mesh_functions.lsf");
+feval("scripts/06_effective_exposure_depth.lsf"); feval("scripts/07_harmonic_transfer.lsf");
+feval("scripts/08_absorption_helpers.lsf");
+base=duv_p2(duv_case("case_C_realistic_optimized"));
+stage=base.project_root+"/results/"+base.kx_check_run_id;
+out=stage+"/time_comparison.csv";
+write(out,"period_nm,control,H_50,H_100,relative_delta_complex_H,delta_C,delta_EED_nm,delta_R,delta_T,C_100,EED_100_nm,valid_inputs","overwrite");
+for(jp=1:length(base.kx_check_periods_nm)){
+ for(jc=1:2){
+  p=base; p.pitch=base.kx_check_periods_nm(jp)*p.nm; p.cd=p.kx_duty_cycle*p.pitch;
+  p.include_Al=1; control="Al"; if(jc==2){p.include_Al=0; control="noAl";}
+  tag="P_"+num2str(base.kx_check_periods_nm(jp))+"nm_"+control+".fsp";
+  for(jt=1:2){
+   rid=base.kx_run_id; if(jt==2){rid=base.kx_check_run_id;}
+   load(base.project_root+"/models/"+rid+"/fixed_duty_cycle/"+tag);
+   harm=duv_harmonics(p); met=duv_metrics(p); bud=duv_budget_vector(p);
+   if(jt==1){hv50=harm.H(harm.first); valid50=harm.valid(harm.first); cv50=duv_sample(met.z,met.C,p.compare_depth_nm); ev50=met.EED; bv50=bud;}
+   else {hv100=harm.H(harm.first); valid100=harm.valid(harm.first); cv100=duv_sample(met.z,met.C,p.compare_depth_nm); ev100=met.EED; bv100=bud;}
+  }
+  validv=valid50&valid100&(abs(hv50)>p.H_control_min);
+  dhv=0; if(validv){dhv=abs(hv100-hv50)/abs(hv50);}
+  write(out,num2str(base.kx_check_periods_nm(jp))+","+control+","+num2str(abs(hv50))+","+num2str(abs(hv100))+","+duv_value(dhv,validv)+","+num2str(abs(cv100-cv50))+","+num2str(abs(ev100-ev50))+","+num2str(abs(bv100(1)-bv50(1)))+","+num2str(abs(bv100(2)-bv50(2)))+","+num2str(cv100)+","+num2str(ev100)+","+num2str(validv));
+ }
+}
+write(stage+"/comparison_status.txt","COMPLETE","overwrite");

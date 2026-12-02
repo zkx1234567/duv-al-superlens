@@ -1,0 +1,8 @@
+Verified at 2026-09-24T04:22:45.8052826+08:00
+All 11 batches COMPLETE; global COMPUTATION_COMPLETE; merge COMPLETE.
+649 unique geometry records; no failed/unknown status.
+660 unique successful solver logs: 649 points and 11 Control_B solves.
+Driver/merge errors empty; STOP absent; report, shortlist, manifest exist.
+671 model files present.
+All shutdown conditions passed. Next: pause automation, then normal shutdown.exe /s /t 0 without /f.
+Shutdown command attempted: shutdown.exe /s /t 0. FAILED: Access is denied (5), exit code 1. No shutdown submitted. Automation remains PAUSED. No forced termination or privilege bypass attempted.

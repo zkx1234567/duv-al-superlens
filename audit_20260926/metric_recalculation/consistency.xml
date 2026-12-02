@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites testcount="1" failures="0" errors="1">
+    <testsuite name="consistency" tests="1">
+        <testcase name="E:\codex\2026-09-18\files-pasted-by-the-user-ansys\outputs\DUV_MetaSuperlens\audit_20260926\metric_recalculation\consistency.lsf" failures="0" errors="1">
+            <error result="error" message="Error: E:\codex\2026-09-18\files-pasted-by-the-user-ansys\outputs\DUV_MetaSuperlens\audit_20260926\metric_recalculation\consistency.lsf line 4: syntax error&#10;" buffer="E:\codex\2026-09-18\files-pasted-by-the-user-ansys\outputs\DUV_MetaSuperlens\audit_20260926\metric_recalculation\consistency.lsf" file="E:\codex\2026-09-18\files-pasted-by-the-user-ansys\outputs\DUV_MetaSuperlens\audit_20260926\metric_recalculation\consistency.lsf" line="0"/>
+        </testcase>
+    </testsuite>
+</testsuites>

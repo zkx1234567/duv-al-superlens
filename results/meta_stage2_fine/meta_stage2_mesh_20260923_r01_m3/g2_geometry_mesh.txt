@@ -1,0 +1,1 @@
+fill=0.7000000000000000; etch_nm=16; actual_relative_offset_nm=0; nominal_mesh_nm=0.07500000000000000; locked_step_nm=0.07142857142857142; refinement=conformal variant 0; time_fs=50

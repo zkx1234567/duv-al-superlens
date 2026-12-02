@@ -1,0 +1,230 @@
+[
+  [
+    "main",
+    "The Cartesian field-component subscript $z$ is distinct from the resist-depth coordinate $z$ used below.",
+    "The subscript $z$ in $H_z$ denotes the out-of-plane field component and should not be confused with the scalar resist-depth coordinate defined along $-y$.",
+    "NOTATION"
+  ],
+  [
+    "main",
+    "A working candidate with a 16~nm relief",
+    "A working candidate, h16, with a 16~nm relief",
+    "LANGUAGE"
+  ],
+  [
+    "main",
+    "This is approximately 21.0\\% greater than the best point among 13 sampled lossless homogeneous-index controls ($n=1.675$, $d_{0.3}=11.392$~nm)",
+    "The resulting $d_{0.3}$ is approximately 21.0\\% greater than that of the best sampled point among the 13 lossless homogeneous-index controls (F3, $n=1.675$, $d_{0.3}=11.392$~nm)",
+    "LANGUAGE"
+  ],
+  [
+    "main",
+    "This complete-structure comparison includes different exterior dielectric backgrounds and does not isolate local patterning.",
+    "Because the finite F3 and h16 models have different exterior dielectric backgrounds, this comparison is between complete structures and does not isolate the effect of local patterning.",
+    "LANGUAGE"
+  ],
+  [
+    "main",
+    "Its wider top CD is not intrinsically an improvement.",
+    "A larger $\\mathrm{CD}_{\\mathrm{top}}$ is not inherently preferable because the nominal target linewidth is 20~nm.",
+    "LANGUAGE"
+  ],
+  [
+    "main",
+    "No-Al and TE controls fail to retain the nominal TM/Al depth in the tested configurations",
+    "Neither the no-Al nor the TE control reproduces the nominal TM/Al $d_{0.3}$ in the tested configuration",
+    "LANGUAGE"
+  ],
+  [
+    "main",
+    "Matching-layer termination is an important, partly recoverable contribution, but the remaining mask and termination effects cannot be assigned unique causal percentages from these controls.",
+    "Matching-layer termination is an important, partly recoverable contributor. These controls do not permit the separate contributions of mask finiteness and matching-layer termination to be quantitatively isolated.",
+    "LANGUAGE"
+  ],
+  [
+    "main",
+    "A mask-synchronous structured SiO$_2$ matching layer increases",
+    "In the tested configuration, the mask-synchronous structured SiO$_2$ candidate h16 increases",
+    "LANGUAGE"
+  ],
+  [
+    "main",
+    "Curves and all feasible records are supplied in Supplement 1.",
+    "Selected curves are provided in Supplement 1; the underlying records for all feasible conditions are available upon reasonable request.",
+    "DATA_AVAILABILITY"
+  ],
+  [
+    "main",
+    "Supplement 1 provides the complete homogeneous-control tables, numerical settings and local stability checks, finite-pattern details, field maps, and sensitivity results.",
+    "Supplement 1 provides the full homogeneous-control tables, numerical settings and local stability checks, selected finite-pattern details, field maps, and summarized sensitivity results.",
+    "DATA_AVAILABILITY"
+  ],
+  [
+    "main",
+    "word\\cite",
+    "word~\\cite",
+    "CITATION"
+  ],
+  [
+    "main",
+    "Connecting segments guide the eye.",
+    "Connecting segments are guides to the eye.",
+    "LANGUAGE"
+  ],
+  [
+    "main",
+    "connecting segments guide the eye.",
+    "Connecting segments are guides to the eye.",
+    "LANGUAGE"
+  ],
+  [
+    "main",
+    "Sample-to-sample plot segments only guide the eye.",
+    "Connecting segments are guides to the eye.",
+    "LANGUAGE"
+  ],
+  [
+    "main",
+    "Depth nm",
+    "Depth (nm)",
+    "TABLE"
+  ],
+  [
+    "main",
+    "Center CD nm",
+    "Center CD (nm)",
+    "TABLE"
+  ],
+  [
+    "main",
+    "Left-edge CD nm",
+    "Left-edge CD (nm)",
+    "TABLE"
+  ],
+  [
+    "main",
+    "Left peak shift nm",
+    "Left peak shift (nm)",
+    "TABLE"
+  ],
+  [
+    "main",
+    "$\\mathrm{CD}_{\\mathrm{top}}$~nm",
+    "$\\mathrm{CD}_{\\mathrm{top}}$ (nm)",
+    "TABLE"
+  ],
+  [
+    "main",
+    "Half-span & Ridges & Center CD & Left CD & Right CD",
+    "Half-span (nm) & Ridges & Center CD (nm) & Left CD (nm) & Right CD (nm)",
+    "TABLE"
+  ],
+  [
+    "supplement",
+    "The underlying numerical records are retained by the authors and are available upon reasonable request.",
+    "The underlying numerical records and simulation scripts are retained by the authors and are available from the corresponding author upon reasonable request.",
+    "DATA_AVAILABILITY"
+  ],
+  [
+    "supplement",
+    "The PR bulk and buffer remain at 1 and 4~nm during the local refinements.",
+    "Additional local stability calculations were performed for F3 and neighboring sampled controls as listed in Table~\\ref{tab:stability}. The extra digits in this table and the following stability comparisons are retained to resolve numerical changes and do not imply physical accuracy. The PR bulk and buffer remain at 1 and 4~nm during the local refinements.",
+    "PRECISION"
+  ],
+  [
+    "supplement",
+    "\\texttt{EED\\_nm} is a historical field name and denotes $d_{0.3}$, not chemically developed depth.",
+    "The historical CSV field \\texttt{EED\\_nm} denotes $d_{0.3}$, not chemically developed resist depth.",
+    "NOTATION"
+  ],
+  [
+    "supplement",
+    "lines guide the eye.",
+    "Connecting segments are guides to the eye.",
+    "LANGUAGE"
+  ],
+  [
+    "supplement",
+    "Depth nm",
+    "Depth (nm)",
+    "TABLE"
+  ],
+  [
+    "supplement",
+    "Center CD nm",
+    "Center CD (nm)",
+    "TABLE"
+  ],
+  [
+    "supplement",
+    "Left-edge CD nm",
+    "Left-edge CD (nm)",
+    "TABLE"
+  ],
+  [
+    "supplement",
+    "Left peak x nm",
+    "Left peak $x$ (nm)",
+    "TABLE"
+  ],
+  [
+    "supplement",
+    "Local step nm",
+    "Local step (nm)",
+    "TABLE"
+  ],
+  [
+    "supplement",
+    "Duration fs",
+    "Duration (fs)",
+    "TABLE"
+  ],
+  [
+    "supplement",
+    "Periodic x range nm",
+    "Periodic $x$ range (nm)",
+    "TABLE"
+  ],
+  [
+    "supplement",
+    "Finite x range nm",
+    "Finite $x$ range (nm)",
+    "TABLE"
+  ],
+  [
+    "supplement",
+    "y range nm",
+    "$y$ range (nm)",
+    "TABLE"
+  ],
+  [
+    "supplement",
+    "Maximum step nm",
+    "Maximum step (nm)",
+    "TABLE"
+  ],
+  [
+    "supplement",
+    "Al nm & C at10~nm & CD at10~nm & C at15~nm & CD at15~nm",
+    "Al (nm) & $C$ at 10~nm & CD at 10~nm (nm) & $C$ at 15~nm & CD at 15~nm (nm)",
+    "TABLE"
+  ],
+  [
+    "supplement",
+    " & T &",
+    " & $T$ &",
+    "TABLE"
+  ],
+  [
+    "supplement",
+    " & T \\",
+    " & $T$ \\",
+    "TABLE"
+  ],
+  [
+    "supplement",
+    "$\\mathrm{CD}_{\\mathrm{top}}$ & Pass",
+    "$\\mathrm{CD}_{\\mathrm{top}}$ (nm) & Pass",
+    "TABLE"
+  ]
+]

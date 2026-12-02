@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites testcount="1" failures="0" errors="2">
+    <testsuite name="11_meta_batch_2_1" tests="1">
+        <testcase name="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/11_meta_batch_2_1.lsf" failures="0" errors="2">
+            <error result="error" message="replace requires at least 4 arguments" buffer="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/12_meta_stage1_coarse_scan.lsf" file="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/12_meta_stage1_coarse_scan.lsf" line="17"/>
+            <error result="error" message="the argument list for the replace command is incorrect" buffer="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/12_meta_stage1_coarse_scan.lsf" file="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/12_meta_stage1_coarse_scan.lsf" line="17"/>
+        </testcase>
+    </testsuite>
+</testsuites>

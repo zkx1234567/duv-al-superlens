@@ -1,0 +1,26 @@
+# Raw field data (1291 FSP files, ~13.7 GB) are NOT stored in this repository.
+*.fsp
+# Historical archives duplicated by the unpacked folders
+*.zip
+# LaTeX build caches (build logs *.log are kept as evidence)
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+paper_latex_origin/*.out
+revision_v4_*/*.out
+# Ansys licensing client/debug logs (machine-specific, not research data)
+licdebug.*.out
+ansyscl.*.log
+# OS / editor / Python clutter
+~$*
+Thumbs.db
+desktop.ini
+__pycache__/
+# Lumerical engine logs: they record the solver's licensing session parameters (found by the Codex review)
+models/**/*.log
+results/meta_finite/meta_finite9_Al7_9_20260926_r01/interruption_audit_20260926/evidence/Al*_p0.log
+# Third-party viewer bundle used only for QA renders (licence not recorded) and regenerable QA page images
+**/qa/docx-preview.min.js
+paper_latex_origin/qa/**/*.png

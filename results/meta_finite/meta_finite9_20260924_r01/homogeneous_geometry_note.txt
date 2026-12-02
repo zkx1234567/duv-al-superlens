@@ -1,0 +1,1 @@
+Finite relief spans x +/-180 nm; outside remains homogeneous SiO2, including both TFSF sidewalls. Nine ridges centered on the existing aperture centers. Al/PR, mask, TFSF source, boundaries and monitors inherited unchanged. Both cases add identical matching-layer mesh at 0.1000000000000000 nm. Source amplitude=1; TFSF x span nm=1000.000000000000

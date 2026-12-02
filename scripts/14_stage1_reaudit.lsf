@@ -1,0 +1,39 @@
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/06_effective_exposure_depth.lsf");
+feval("scripts/07_harmonic_transfer.lsf"); feval("scripts/08_absorption_helpers.lsf"); feval("scripts/11_meta_metrics.lsf");
+p=duv_case("case_C_realistic_optimized"); stage=p.project_root+"/results/meta_stage1_coarse";
+aud=stage+"/audit_20260923"; write(aud+"/fsp_audit.csv","run_id,point_id,solved_data,geometry_ok,settings_ok,material_index_error,max_metric_delta,audit_pass","overwrite");
+countv=0; badv=0;
+for(oi=1:3){for(gi=1:3){
+ group="00_06"; depthids=1:4; if(gi==2){group="08_12";depthids=5:7;} if(gi==3){group="14_16";depthids=8:9;}
+ rid=p.meta_stage_id+"_o"+num2str(p.meta_offsets_nm(oi))+"_h"+group;
+ for(di=1:length(depthids)){for(fi=1:length(p.meta_fills)){
+  etch=p.meta_depths_nm(depthids(di)); fill=p.meta_fills(fi); offset=p.meta_offsets_nm(oi); tag="f"+num2str(fi)+"_h"+num2str(etch);
+  write(aud+"/progress.txt",rid+"/"+tag,"overwrite");
+  load(p.project_root+"/models/meta_stage1/"+rid+"/"+tag+".fsp");
+  solved=havedata("PR_field")&havedata("budget_PR_bottom")&havedata("E_before_Al")&havedata("E_after_Al");
+  met=duv_metrics(p); budget=duv_budget_vector(p); harm=duv_harmonics(p);
+  prior=pinch(readdata(stage+"/"+rid+"/"+tag+"_rank.txt"));
+  delta=max(abs([met.EED-prior(2),meta_average(met.z,met.C,20)-prior(3),duv_sample(met.z,met.C,0.5)-prior(6),duv_sample(met.z,met.CD,0.5)-prior(7),abs(budget(7))-prior(8),meta_average(met.z,met.C,30)-prior(9)]));
+  tol=p.grid_tolerance; geometryok=(abs(getnamed("Al_superlens","y min"))<tol)&(abs(getnamed("Al_superlens","y span")-p.t_Al)<tol)&(abs(getnamed("photoresist","y max"))<tol)&(abs(getnamed("photoresist","y span")-p.t_PR)<tol);
+  center=(getnamed("mask_left","x max")+getnamed("mask_right","x min"))/2;
+  geometryok=geometryok&(abs(center)<tol)&(abs(getnamed("mask_right","x min")-getnamed("mask_left","x max")-p.cd)<tol)&(abs(getnamed("mask_left","y min")-p.t_Al-p.t_spacer1)<tol);
+  if(etch==0){geometryok=geometryok&(abs(getnamed("spacer_1","y span")-p.t_spacer1)<tol)&(getnamednumber("meta_ridge_1")==0);}
+  else {
+   geometryok=geometryok&(getnamednumber("spacer_1")==0)&(abs(getnamed("meta_residual_SiO2","y min")-p.t_Al)<tol)&(abs(getnamed("meta_residual_SiO2","y span")-(p.t_spacer1-etch*p.nm))<tol);
+   piece=0; widthtotal=0;
+   for(rep=-2:2){
+    xc=center+offset*p.nm+rep*p.pitch; lo=max([-p.pitch/2,xc-fill*p.pitch/2]); hi=min([p.pitch/2,xc+fill*p.pitch/2]);
+    if(hi-lo>tol){piece=piece+1; ob="meta_ridge_"+num2str(piece); widthtotal=widthtotal+getnamed(ob,"x span"); geometryok=geometryok&(abs(getnamed(ob,"x min")-lo)<tol)&(abs(getnamed(ob,"x max")-hi)<tol)&(abs(getnamed(ob,"y max")-p.t_Al-p.t_spacer1)<tol)&(abs(getnamed(ob,"y span")-etch*p.nm)<tol);}
+   }
+   geometryok=geometryok&(abs(widthtotal-fill*p.pitch)<tol)&(getnamednumber("meta_ridge_"+num2str(piece+1))==0);
+  }
+  settingsok=(abs(getnamed("DUV_plane_wave","amplitude")-p.incident_amplitude)<1e-12)&(getnamed("DUV_plane_wave","polarization angle")==0)&(abs(getnamed("DUV_plane_wave","wavelength start")-p.lambda0)<tol)&(abs(getnamed("FDTD","simulation time")-p.meta_time_fs*1e-15)<1e-22);
+  frequency=c/p.lambda0;
+  nerror=max(abs([getfdtdindex("DUV_Al",frequency,frequency,frequency)-(p.n_Al+1i*p.k_Al),getfdtdindex("DUV_Cr",frequency,frequency,frequency)-(p.n_Cr+1i*p.k_Cr),getfdtdindex("DUV_spacer",frequency,frequency,frequency)-(p.n_spacer+1i*p.k_spacer),getfdtdindex("DUV_PR",frequency,frequency,frequency)-(p.n_PR+1i*p.k_PR)]));
+  passv=solved&geometryok&settingsok&(nerror<1e-8)&(delta<1e-9); countv=countv+1; if(passv==0){badv=badv+1;}
+  write(aud+"/fsp_audit.csv",rid+","+tag+","+num2str(solved)+","+num2str(geometryok)+","+num2str(settingsok)+","+num2str(nerror)+","+num2str(delta)+","+num2str(passv));
+ }}
+}}
+write(aud+"/summary.txt","models_reopened="+num2str(countv)+"; audit_failures="+num2str(badv)+"; computations performed in LSF; source FSP files read only","overwrite");
+write(aud+"/progress.txt","COMPLETE","overwrite");

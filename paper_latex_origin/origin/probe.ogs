@@ -1,0 +1,7 @@
+[Main]
+newbook name:="Probe" option:=lsname;
+col(1)={1,2,3};
+col(2)={1,4,9};
+plotxy (1,2) plot:=202;
+expGraph type:=png path:="E:\codex\2026-09-18\files-pasted-by-the-user-ansys\outputs\DUV_MetaSuperlens\paper_latex_origin\origin" filename:="probe" overwrite:=replace;
+save -di "E:\codex\2026-09-18\files-pasted-by-the-user-ansys\outputs\DUV_MetaSuperlens\paper_latex_origin\origin\probe.opju";

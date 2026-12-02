@@ -1,0 +1,26 @@
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/00_case_builder.lsf");
+feval("scripts/06_effective_exposure_depth.lsf"); feval("scripts/07_harmonic_transfer.lsf");
+feval("scripts/02_local_mesh_functions.lsf");
+base=duv_p2(duv_case("case_A_literature_simplified")); stage=base.project_root+"/results/"+base.run_id;
+out=stage+"/mesh_convergence_local.csv";
+write(out,"case,tag,mesh_nm,C_target_at_comparison_z,C_target_avg,EED_nm,CD_optical_at_comparison_z_nm,R,T,A_residual,H1_abs,simulation_time_max_fs,auto_shutoff,wall_s,nearest_interior_z_nm,comparison_z_nm,mesh_refinement","overwrite");
+for(ci=1:2) {
+ cn="case_A_literature_simplified"; if(ci==2){cn="case_B_same_geometry_real_material";}
+ for(mi=1:length(base.local_mesh_sweep_nm)) {
+  p=duv_p2(duv_case(cn)); p.mesh=base.local_mesh_sweep_nm(mi)*p.nm;
+  tag="mesh_"+num2str(base.local_mesh_sweep_nm(mi));
+  fsp=p.model_dir+"/"+tag+".fsp";
+  ready=0; if(fileexists(fsp)){load(fsp); ready=havedata("PR_field");}
+  wall=0;
+  if(ready==0){duv_p2_build(p); save(fsp); tstart=now; run; wall=(now-tstart)/1000; write(p.result_dir+"/"+tag+"_wall.txt",num2str(wall),"overwrite");}
+  else {wall=readdata(p.result_dir+"/"+tag+"_wall.txt");}
+  m=duv_metrics(p); harm=duv_harmonics(p);
+  duv_p2_row(out,p,tag,m,harm,wall);
+  duv_write_depth(p.result_dir+"/"+tag+"_depth.csv",m);
+  duv_p2_audit(p,tag);
+  write(stage+"/progress.txt",cn+" "+tag+" complete.");
+ }
+}
+write(stage+"/progress.txt","MESH SWEEP COMPLETE");
+

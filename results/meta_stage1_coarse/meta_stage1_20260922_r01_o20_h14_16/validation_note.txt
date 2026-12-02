@@ -1,0 +1,1 @@
+h0_gate=1; identical_PR_grid=1; A=reused solved Case C; B=fresh h0 builder. Shared Qref=2234.733322405644. Air trenches from spacer top; fixed mask; unchanged baseline overrides. Coarse screening only; relief corners not independently mesh converged. Missing CD exported NaN; fixed ranking penalty=1

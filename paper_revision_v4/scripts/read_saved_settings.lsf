@@ -1,0 +1,16 @@
+format long;
+v4root="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens";
+v4out=v4root+"/paper_revision_v4/source_data";
+files=cell(3);files{1}=v4root+"/models/p0_uniform_n_20260927_r01/F3.fsp";files{2}=v4root+"/models/meta_stage2/meta_final_mesh_20260924_r01_m3/g3.fsp";files{3}=v4root+"/models/meta_finite/meta_finite9_mesh1over14_20260925_r01/patterned_h16.fsp";
+tags=cell(3);tags{1}="periodic_F3";tags{2}="periodic_h16";tags{3}="finite_h16";
+write(v4out+"/saved_model_settings.txt","Read-only saved-model settings; SI coordinates","overwrite");
+for(ii=1:3){load(files{ii});write(v4out+"/saved_model_settings.txt",endl+tags{ii}+" "+files{ii});
+props=cell(10);props{1}="simulation time";props{2}="auto shutoff min";props{3}="dt stability factor";props{4}="pml layers";props{5}="pml profile";props{6}="min mesh step";props{7}="x min";props{8}="x max";props{9}="y min";props{10}="y max";
+for(jj=1:length(props)){write(v4out+"/saved_model_settings.txt","FDTD "+props{jj}+"="+num2str(getnamed("FDTD",props{jj}),"%.16g"));}
+write(v4out+"/saved_model_settings.txt","mesh refinement="+getnamed("FDTD","mesh refinement"));
+obs=cell(12);obs{1}="common_buffer_mesh";obs{2}="PR_bulk";obs{3}="PR_top_mesh";obs{4}="Al_interface_gridlocked";obs{5}="Al_interface_mesh";obs{6}="mask_left_edge_mesh";obs{7}="mask_right_edge_mesh";obs{8}="meta_matching_layer_mesh";obs{9}="meta_finite_matching_mesh";obs{10}="slit_left_1";obs{11}="slit_right_1";obs{12}="slit_right_9";
+for(jj=1:length(obs)){if(getnamednumber(obs{jj})>0){ob=obs{jj};write(v4out+"/saved_model_settings.txt",ob+" xmin,xmax,ymin,ymax,dx,dy="+num2str(getnamed(ob,"x min"))+","+num2str(getnamed(ob,"x max"))+","+num2str(getnamed(ob,"y min"))+","+num2str(getnamed(ob,"y max"))+","+num2str(getnamed(ob,"dx"))+","+num2str(getnamed(ob,"dy")));}}
+obs=cell(7);obs{1}="E_before_Al";obs{2}="E_after_Al";obs{3}="PR_top";obs{4}="R_monitor";obs{5}="T_monitor";obs{6}="PR_field";obs{7}="Al_nearfield";
+for(jj=1:length(obs)){if(getnamednumber(obs{jj})>0){ob=obs{jj};write(v4out+"/saved_model_settings.txt",ob+" xmin,xmax,ymin,ymax="+num2str(getnamed(ob,"x min"))+","+num2str(getnamed(ob,"x max"))+","+num2str(getnamed(ob,"y min"))+","+num2str(getnamed(ob,"y max")));}}
+}
+write(v4out+"/settings_status.txt","COMPLETE_READ_ONLY","overwrite");

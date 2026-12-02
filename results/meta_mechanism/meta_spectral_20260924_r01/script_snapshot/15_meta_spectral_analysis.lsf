@@ -1,0 +1,65 @@
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf");feval("scripts/06_effective_exposure_depth.lsf");feval("scripts/07_harmonic_transfer.lsf");feval("scripts/08_absorption_helpers.lsf");feval("scripts/11_meta_metrics.lsf");
+function spectral_contrast(xx,vv,period){bright=duv_sample(xx,vv,0);dark=(duv_sample(xx,vv,-period/2)+duv_sample(xx,vv,period/2))/2;return (bright-dark)/(bright+dark);}
+p=duv_case("case_C_realistic_optimized");stage=p.project_root+"/results/meta_mechanism/"+p.meta_spectral_run_id;
+write(stage+"/input_spectrum.csv","geometry,order,input_Ex_real,input_Ex_imag,input_Ex_amplitude,input_phase,original_plane_H_amplitude,original_plane_H_phase,input_valid","overwrite");
+write(stage+"/depth_spectrum.csv","geometry,depth_nm,order,Ex_real,Ex_imag,Ey_real,Ey_imag,Ez_real,Ez_imag,H_Ex_amplitude,H_Ex_phase,H_phase_valid,Ex_relative_to_order0","overwrite");
+write(stage+"/reconstruction.csv","geometry,depth_nm,C_existing,C_interpolated_complex_field,C_modes_minus1_to1,C_modes_minus3_to3,relative_L2_intensity_error_modes3,Ex1_over_Ex0","overwrite");
+write(stage+"/phase_depth.csv","geometry,order,depth_nm,unwrapped_delta_phi_from_top_rad,valid_chain","overwrite");
+write(stage+"/phase_statistics.csv","geometry,order,sigma_phi_population_rad,max_abs_delta_phi_rad,all_depths_valid","overwrite");
+summary=matrix(3,6);
+for(gi=1:length(p.meta_spectral_geometry_ids)){
+ gid=p.meta_spectral_geometry_ids(gi);write(stage+"/progress.txt","g"+num2str(gid)+" PROCESSING","overwrite");
+ load(p.project_root+"/models/meta_stage2/"+p.meta_final_mesh_run_id+"_m3/g"+num2str(gid)+".fsp");
+ met=duv_metrics(p);harm=duv_harmonics(p);xx=pinch(getdata("PR_field","x"));yy=pinch(getdata("PR_field","y"));
+ fx=pinch(getdata("PR_field","Ex"));fy=pinch(getdata("PR_field","Ey"));fz=pinch(getdata("PR_field","Ez"));
+ for(jm=1:length(p.meta_spectral_orders)){
+  order=p.meta_spectral_orders(jm);hi=find(harm.order,order);
+  write(stage+"/input_spectrum.csv",num2str(gid)+","+num2str(order)+","+num2str(real(harm.input(hi)))+","+num2str(imag(harm.input(hi)))+","+num2str(abs(harm.input(hi)))+","+num2str(angle(harm.input(hi)))+","+duv_value(abs(harm.H(hi)),harm.valid(hi))+","+duv_value(angle(harm.H(hi)),harm.valid(hi))+","+num2str(harm.valid(hi)));
+ }
+ phasevals=matrix(length(p.meta_probe_depths_nm),4);phasevalid=matrix(length(p.meta_probe_depths_nm),4);
+ for(jd=1:length(p.meta_probe_depths_nm)){
+  depth=p.meta_probe_depths_nm(jd);vx=meta_slice(fx,yy,-depth*p.nm);vy=meta_slice(fy,yy,-depth*p.nm);vz=meta_slice(fz,yy,-depth*p.nm);
+  coeff=matrix(length(p.meta_spectral_orders),3);r1=matrix(length(xx),3);r3=matrix(length(xx),3);
+  for(jm=1:length(p.meta_spectral_orders)){
+   order=p.meta_spectral_orders(jm);basis=exp(-1i*2*pi*order*xx/p.pitch);
+   coeff(jm,1)=meta_integral(xx,vx*basis)/p.pitch;coeff(jm,2)=meta_integral(xx,vy*basis)/p.pitch;coeff(jm,3)=meta_integral(xx,vz*basis)/p.pitch;
+   wave=exp(1i*2*pi*order*xx/p.pitch);
+   for(comp=1:3){r3(1:length(xx),comp)=r3(1:length(xx),comp)+coeff(jm,comp)*wave;if(abs(order)<=1){r1(1:length(xx),comp)=r1(1:length(xx),comp)+coeff(jm,comp)*wave;}}
+  }
+  zero=find(p.meta_spectral_orders,0);first=find(p.meta_spectral_orders,1);
+  for(jm=1:length(p.meta_spectral_orders)){
+   order=p.meta_spectral_orders(jm);hi=find(harm.order,order);hv=0;validh=harm.valid(hi)&(abs(coeff(jm,1))>p.harmonic_absolute_floor);
+   if(validh){hv=coeff(jm,1)/harm.input(hi);}
+   relative=0;validzero=abs(coeff(zero,1))>p.harmonic_absolute_floor;if(validzero){relative=abs(coeff(jm,1)/coeff(zero,1));}
+   line=num2str(gid)+","+num2str(depth)+","+num2str(order);
+   for(comp=1:3){line=line+","+num2str(real(coeff(jm,comp)))+","+num2str(imag(coeff(jm,comp)));}
+   write(stage+"/depth_spectrum.csv",line+","+duv_value(abs(hv),validh)+","+duv_value(angle(hv),validh)+","+num2str(validh)+","+duv_value(relative,validzero));
+   if((order>=0)&(order<=3)){phasevals(jd,order+1)=angle(hv);phasevalid(jd,order+1)=validh;}
+  }
+  exact=(abs(vx)^2+abs(vy)^2+abs(vz)^2)/p.incident_amplitude^2;
+  intensity1=(abs(r1(1:length(xx),1))^2+abs(r1(1:length(xx),2))^2+abs(r1(1:length(xx),3))^2)/p.incident_amplitude^2;
+  intensity3=(abs(r3(1:length(xx),1))^2+abs(r3(1:length(xx),2))^2+abs(r3(1:length(xx),3))^2)/p.incident_amplitude^2;
+  relativeerror=sqrt(meta_integral(xx,(intensity3-exact)^2)/meta_integral(xx,exact^2));
+  ratio=abs(coeff(first,1)/coeff(zero,1));
+  write(stage+"/reconstruction.csv",num2str(gid)+","+num2str(depth)+","+num2str(duv_sample(met.z,met.C,depth))+","+num2str(spectral_contrast(xx,exact,p.pitch))+","+num2str(spectral_contrast(xx,intensity1,p.pitch))+","+num2str(spectral_contrast(xx,intensity3,p.pitch))+","+num2str(relativeerror)+","+num2str(ratio));
+ }
+ for(order=0:3){
+  chain=1;delta=matrix(length(p.meta_probe_depths_nm));
+  for(jd=1:length(p.meta_probe_depths_nm)){
+   chain=chain&phasevalid(jd,order+1);
+   if(jd>1){increment=phasevals(jd,order+1)-phasevals(jd-1,order+1);if(increment>pi){increment=increment-2*pi;}if(increment<(-pi)){increment=increment+2*pi;}delta(jd)=delta(jd-1)+increment;}
+   write(stage+"/phase_depth.csv",num2str(gid)+","+num2str(order)+","+num2str(p.meta_probe_depths_nm(jd))+","+duv_value(delta(jd),chain)+","+num2str(chain));
+  }
+  average=sum(delta)/length(delta);sigma=sqrt(sum((delta-average)^2)/length(delta));
+  write(stage+"/phase_statistics.csv",num2str(gid)+","+num2str(order)+","+duv_value(sigma,chain)+","+duv_value(max(abs(delta)),chain)+","+num2str(chain));
+ }
+ iz=find(harm.order,0);io=find(harm.order,1);
+ summary(gi,1)=gid;summary(gi,2)=abs(harm.input(iz));summary(gi,3)=abs(harm.input(io));summary(gi,4)=abs(harm.input(io)/harm.input(iz));summary(gi,5)=abs(harm.H(io));summary(gi,6)=met.EED;
+}
+write(stage+"/summary_numeric.txt",num2str(summary,"%.16g"),"overwrite");
+report=stage+"/spectral_report.md";
+write(report,"# Absolute harmonic spectrum and PR phase evolution"+endl+endl+"Read-only LSF postprocessing of the three finest-grid TM models. g1 homogeneous; g3 fill 0.65/h16; g2 fill 0.65/h17. Identical source amplitude; no per-structure intensity renormalization."+endl+endl+"|Geometry|Input Ex0 amplitude|Input Ex1 amplitude|Input Ex1/Ex0|Original-plane H1|Contrast EED nm|"+endl+"|---|---:|---:|---:|---:|---:|","overwrite");
+for(gi=1:3){line="|"+num2str(summary(gi,1));for(jj=2:6){line=line+"|"+num2str(summary(gi,jj));}write(report,line+"|");}
+write(report,endl+"## Interpretation limits"+endl+"H1 is a total-field ratio across the existing Al-adjacent planes. An unchanged H1 does not mean unchanged incident modal content. Examine absolute input amplitudes and Ex1/Ex0 together with phase and reconstructed contrast. Do not describe an increase in input modal ratio as increased intrinsic Al transfer."+endl+"At h16 a 1 nm homogeneous SiO2 residual remains, whereas h17 fully etches the trench and the input monitor can cross different materials. These cases do not have identical input-plane modal environments."+endl+"phase_statistics.csv uses population sigma about the mean of unwrapped phase changes from PR depth 0.5 nm, and maximum absolute phase change, on the common nine depth probes. Invalid input/output modes remain NaN. Sparse-probe unwrapping cannot exclude unsampled phase excursions."+endl+"Reconstruction uses vector Ex/Ey/Ez harmonics -1..1 and -3..3. It compares with intensity formed from the same linearly interpolated complex fields. C_existing retains the original intensity-based depth interpolation and can differ slightly; it is not redefined. Reconstruction error is relative spatial L2 intensity error. These data alone do not establish a unique SPP mechanism or a continuous H(kx). No new solves were launched.");
+write(stage+"/progress.txt","COMPLETE","overwrite");

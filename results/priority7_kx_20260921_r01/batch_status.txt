@@ -1,0 +1,1 @@
+FINALIZED_DATASET_WITH_LIMITATIONS: 24 pairs; 48 solved FSP (44 new, 4 reused); 6 figures reviewed. New-period mesh/time convergence remains pending. See validation_note.md.

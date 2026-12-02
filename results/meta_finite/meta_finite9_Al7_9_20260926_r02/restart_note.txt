@@ -1,0 +1,1 @@
+Fresh restart from nominal solved reference; interrupted r01 files retained. No checkpoint resume. Same geometry, materials, mesh and 50 fs simulation time.

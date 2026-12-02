@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites testcount="1" failures="0" errors="1">
+    <testsuite name="_p6_helper_probe" tests="1">
+        <testcase name="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/_p6_helper_probe.lsf" failures="0" errors="1">
+            <error result="error" message="Error opening file results/priority6_case_C_20260920_r01/helper_probe.txt" buffer="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/_p6_helper_probe.lsf" file="E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/_p6_helper_probe.lsf" line="4"/>
+        </testcase>
+    </testsuite>
+</testsuites>

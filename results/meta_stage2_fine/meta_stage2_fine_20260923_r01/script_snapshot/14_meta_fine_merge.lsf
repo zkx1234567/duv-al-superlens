@@ -1,0 +1,51 @@
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf");feval("scripts/06_effective_exposure_depth.lsf");
+feval("scripts/07_harmonic_transfer.lsf");feval("scripts/08_absorption_helpers.lsf");feval("scripts/11_meta_metrics.lsf");feval("scripts/14_meta_fine_helpers.lsf");
+p=duv_case("case_C_realistic_optimized");plan=meta_fine_plan(p);stage=p.project_root+"/results/meta_stage2_fine/"+p.meta2_fine_run_id;
+for(oi=1:max(plan(1:size(plan,1),1))){
+ if(replacestring(read(stage+"/o"+num2str(oi)+"/progress.txt"),endl,"")!="COMPLETE"){write(stage+"/merge_failure.txt","Incomplete batch","overwrite");break;}
+}
+header=meta_header()+",EED_ratio_original_Case_C,mesh_nm";write(stage+"/meta_stage2_all.csv",header,"overwrite");
+values=matrix(size(plan,1),9);failedv=0;validv=0;
+for(ii=1:size(plan,1)){
+ prefix=stage+"/o"+num2str(plan(ii,1))+"/f"+num2str(plan(ii,2))+"_h"+num2str(plan(ii,5));
+ record=replacestring(read(prefix+"_row.csv"),endl,"");write(stage+"/meta_stage2_all.csv",record);
+ rv=pinch(readdata(prefix+"_rank.txt"));for(jj=1:9){values(ii,jj)=rv(jj);}
+ if(rv(1)==1){validv=validv+1;}
+ if(fileexists(prefix+"_error.txt")){failedv=failedv+1;}
+}
+shortids=matrix(5,3);
+for(criterion=1:3){
+ label="EED";if(criterion==2){label="Cavg20";}if(criterion==3){label="FOM";}
+ outfile=stage+"/shortlist_"+label+".csv";write(outfile,header,"overwrite");used=matrix(size(plan,1));
+ for(place=1:5){
+  bestid=0;bestvalue=-1e100;
+  for(ii=1:size(plan,1)){
+   if((used(ii)==0)&(values(ii,1)==1)){
+    if(values(ii,criterion+1)>bestvalue){bestid=ii;bestvalue=values(ii,criterion+1);}
+   }
+  }
+  if(bestid>0){
+   used(bestid)=1;shortids(place,criterion)=bestid;prefix=stage+"/o"+num2str(plan(bestid,1))+"/f"+num2str(plan(bestid,2))+"_h"+num2str(plan(bestid,5));
+   write(outfile,replacestring(read(prefix+"_row.csv"),endl,""));
+  }
+ }
+}
+write(stage+"/top_candidates.csv",header,"overwrite");taken=matrix(size(plan,1));uniquev=0;
+for(place=1:5){for(criterion=1:3){
+ idx=shortids(place,criterion);
+ if(idx>0){if((taken(idx)==0)&(uniquev<10)){
+  uniquev=uniquev+1;taken(idx)=1;prefix=stage+"/o"+num2str(plan(idx,1))+"/f"+num2str(plan(idx,2))+"_h"+num2str(plan(idx,5));write(stage+"/top_candidates.csv",replacestring(read(prefix+"_row.csv"),endl,""));
+ }}
+}}
+report=stage+"/meta_stage2_fine_report.md";
+write(report,"# Stage 2 local fine scan"+endl+endl+"All modeling, extraction, plan deduplication and ranking used Lumerical FDTD / LSF. Five coarse shortlist neighborhoods were merged into "+num2str(size(plan,1))+" unique points. Fill step="+num2str(p.meta2_fill_step)+", etch step nm="+num2str(p.meta2_etch_step_nm)+", offset step nm="+num2str(p.meta2_offset_step_nm)+". Etch depth is capped at the existing 17 nm spacer thickness."+endl+endl+"Feasible points="+num2str(validv)+"; point-error files="+num2str(failedv)+"; unique candidates="+num2str(uniquev)+". Invalid tradeoffs are retained. Failed points remain NaN."+endl,"overwrite");
+write(report,"## Comparison basis"+endl+"The 0.10 nm grid includes the matched SiO2-layer override verified in preliminary mesh checks. Each offset batch has a saved homogeneous control A and freshly solved h=0 control B. All use the original Case C Q_reference and the unchanged exposure threshold. Ratios and FOM use the same-mesh homogeneous control; the separate EED_ratio_original_Case_C column preserves comparison with the archived original. Materials, source amplitude, Al and PR thicknesses remain fixed."+endl);
+if(validv>0){
+ idx=shortids(1,1);
+ write(report,"## Best feasible EED"+endl+"- fill="+num2str(plan(idx,4))+"; h_nm="+num2str(plan(idx,5))+"; offset_nm="+num2str(plan(idx,6))+endl+"- EED_nm="+num2str(values(idx,2))+"; matched-baseline ratio="+num2str(values(idx,5))+endl+"- C_top="+num2str(values(idx,6))+"; Cavg20="+num2str(values(idx,3))+"; Cavg30="+num2str(values(idx,9))+endl+"- CD_top_nm="+num2str(values(idx,7))+"; energy_error="+num2str(values(idx,8))+endl);
+ if(abs(plan(idx,5)-p.t_spacer1/p.nm)<1e-8){write(report,"The best point lies at the maximum etch-depth boundary. It is not an interior local optimum; do not claim otherwise.");}
+ if(abs(plan(idx,6))>=p.meta2_offset_radius_nm){write(report,"The best point lies on the scanned offset boundary; investigate adjacent offsets before claiming a local optimum.");}
+}
+write(report,endl+"## Next validation"+endl+"Confirm the selected final candidates with the finer mesh, examine near-tied candidates and boundary optima, and check mesh-dependent CD/H/energy metrics. Preliminary mesh checks apply to the original three coarse geometries and do not certify every fine point. This is not a chemically calibrated resist result. Full H(kx), finite masks, roughness and alternative materials have not been dispatched. Any failed points limit claims about scan coverage.");
+write(stage+"/merge_complete.txt","COMPLETE","overwrite");

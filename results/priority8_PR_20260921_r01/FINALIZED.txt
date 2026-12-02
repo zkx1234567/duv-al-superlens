@@ -1,0 +1,1 @@
+2026-09-21: Case C PR absorption and normalized threshold postprocessing sealed. Three reused solved FSP, no new solves. Scope and limitations in validation_note.md.

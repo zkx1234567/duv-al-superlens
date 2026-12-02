@@ -1,0 +1,1 @@
+valid_mid=21; mixed_mid=-1; passed=1

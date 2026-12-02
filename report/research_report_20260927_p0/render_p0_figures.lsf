@@ -1,0 +1,17 @@
+d=readdata("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/report/research_report_20260927_p0/source_data/P01_uniform_depth.txt");
+plot(d(1:size(d,1),1),d(1:size(d,1),2:7),"Uniform index n","Contrast-decay depth (nm)","Uniform-index control at 193 nm");
+legend("Uniform C=0.3","Uniform C=0.4","Uniform C=0.5","h16 C=0.3","h16 C=0.4","h16 C=0.5");
+exportfigure("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/report/research_report_20260927_p0/figures/P01_uniform_depth.jpg",1800,1100);
+d=readdata("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/report/research_report_20260927_p0/source_data/P02_transmission.txt");
+plot(d(1:size(d,1),1),d(1:size(d,1),2:4),"Uniform index n","Transmission","Transmission trade-off");
+legend("Uniform control","Patterned h16","Original silica");
+exportfigure("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/report/research_report_20260927_p0/figures/P02_transmission.jpg",1800,1100);
+d=readdata("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/report/research_report_20260927_p0/source_data/P03_edge_width.txt");
+plot(d(1:size(d,1),1),d(1:size(d,1),2:4),"Matching-layer half-span (nm)","Left edge shared-threshold CD (nm)","Finite nine-line termination control");
+legend("Depth 0.5 nm","Depth 5 nm","Depth 10 nm");
+exportfigure("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/report/research_report_20260927_p0/figures/P03_edge_width.jpg",1800,1100);
+d=readdata("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/report/research_report_20260927_p0/source_data/P04_edge_peak.txt");
+plot(d(1:size(d,1),1),d(1:size(d,1),2:4),"Matching-layer half-span (nm)","Left edge peak position (nm)","Finite nine-line termination control");
+legend("Depth 0.5 nm","Depth 5 nm","Depth 10 nm");
+exportfigure("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/report/research_report_20260927_p0/figures/P04_edge_peak.jpg",1800,1100);
+write("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/report/research_report_20260927_p0/figure_status.txt","COMPLETE_PLOT_ONLY","overwrite");

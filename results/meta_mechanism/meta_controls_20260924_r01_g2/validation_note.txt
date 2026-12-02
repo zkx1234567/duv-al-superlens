@@ -1,0 +1,1 @@
+Source amplitude and original Qref shared. NoAl means SiO2 replacement at fixed geometry, not gap collapse. Al absorption is zero for noAl; replacement-slot flux residual is recorded separately and retained in the energy-error diagnostic. TM harmonics use Ex; TE uses Ez. No source-independent transfer function or unique SPP mechanism is claimed.

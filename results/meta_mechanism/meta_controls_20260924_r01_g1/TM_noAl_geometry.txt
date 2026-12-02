@@ -1,0 +1,1 @@
+fill=0.5000000000000000; etch_nm=0; ridge_minus_opening_nm=0; polarization=TM; include_Al=0; noAl replaces the fixed 8nm metal slot by configured lossless SiO2; mesh_nominal_nm=0.07500000000000000; conformal variant 0; fixed 50fs

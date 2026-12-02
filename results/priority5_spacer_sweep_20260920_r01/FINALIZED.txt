@@ -1,0 +1,9 @@
+FINALIZED: 2026-09-20
+run_id: priority5_spacer_sweep_20260920_r01
+scope: realistic Case B lower/upper spacer sweep and final candidate convergence
+models: 44 solved FSP with 44 successful engine logs
+candidate: Al=8 nm, upper spacer=17 nm, lower spacer=0 nm
+final mesh: 0.10 nm; C_target=0.8766029286; EED=9.730000174 nm
+convergence: 0.125 to 0.10 nm delta_C=0.0018251467, pass
+limitation: full-depth CD and full FOM remain invalid
+next: Priority 6 Case C TM/TE/no-Al and time-convergence controls

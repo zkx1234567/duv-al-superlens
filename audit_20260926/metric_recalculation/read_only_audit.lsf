@@ -1,0 +1,52 @@
+# Independent saved-field audit. No run, switchtolayout or save commands.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+format long;
+function audit_interp(ax,v,pos){
+ if(pos<=ax(1)){return v(1);} if(pos>=ax(length(ax))){return v(length(ax));}
+ for(ai=2:length(ax)){if(ax(ai)>=pos){return v(ai-1)+(v(ai)-v(ai-1))*(pos-ax(ai-1))/(ax(ai)-ax(ai-1));}}
+ return 0;
+}
+function audit_cross(zz,cv,th){
+ if(cv(1)<th){return 0;}
+ for(aj=2:length(zz)){if(cv(aj)<th){return zz(aj-1)+(th-cv(aj-1))*(zz(aj)-zz(aj-1))/(cv(aj)-cv(aj-1));}}
+ return -1;
+}
+auditroot=pwd+"/audit_20260926/metric_recalculation";
+root=pwd;
+write(auditroot+"/status.txt","STARTED","overwrite");
+write(auditroot+"/thresholds.csv","geometry,threshold,first_interior_depth_nm,C_first,C_at_0p5,first_crossing_nm","overwrite");
+write(auditroot+"/materials.csv","geometry,material,n_fit,k_fit","overwrite");
+write(auditroot+"/configuration.csv","geometry,object,property,value","overwrite");
+write(auditroot+"/harmonics.csv","geometry,order,input_amplitude,output_amplitude,H_amplitude","overwrite");
+files=cell(5);tags=cell(5);
+for(ag=1:3){files{ag}=root+"/models/meta_stage2/meta_final_mesh_20260924_r01_m3/g"+num2str(ag)+".fsp";tags{ag}="g"+num2str(ag);}
+files{4}=root+"/models/meta_finite/meta_finite9_mesh1over14_20260925_r01/homogeneous.fsp";tags{4}="finite_uniform";
+files{5}=root+"/models/meta_finite/meta_finite9_mesh1over14_20260925_r01/patterned_h16.fsp";tags{5}="finite_h16";
+for(ag=1:5){
+ load(files{ag});write(auditroot+"/status.txt","READING "+tags{ag},"overwrite");
+ ax=pinch(getdata("PR_field","x"));ay=pinch(getdata("PR_field","y"));ae=pinch(getelectric("PR_field"));
+ ids=find((ay<-1e-15)&(ay>-60e-9+1e-15));zz=matrix(length(ids));cv=matrix(length(ids));
+ for(aj=1:length(ids)){
+  ak=ids(length(ids)-aj+1);zz(aj)=-ay(ak)/1e-9;vv=ae(1:length(ax),ak);
+  bright=audit_interp(ax,vv,0);dark=(audit_interp(ax,vv,-20e-9)+audit_interp(ax,vv,20e-9))/2;
+  cv(aj)=(bright-dark)/(bright+dark);
+ }
+ write(auditroot+"/"+tags{ag}+"_depth.csv","depth_nm,contrast","overwrite");
+ for(aj=1:length(zz)){write(auditroot+"/"+tags{ag}+"_depth.csv",num2str(zz(aj))+","+num2str(cv(aj)));}
+ thresholds=[0.3,1/3,0.4,0.5];
+ for(at=1:4){write(auditroot+"/thresholds.csv",tags{ag}+","+num2str(thresholds(at))+","+num2str(zz(1))+","+num2str(cv(1))+","+num2str(audit_interp(zz,cv,0.5))+","+num2str(audit_cross(zz,cv,thresholds(at))));}
+ mats=cell(4);mats{1}="DUV_Al";mats{2}="DUV_Cr";mats{3}="DUV_spacer";mats{4}="DUV_PR";
+ af=c/193e-9;
+ for(am=1:4){nn=getfdtdindex(mats{am},af,af,af);write(auditroot+"/materials.csv",tags{ag}+","+mats{am}+","+num2str(real(nn))+","+num2str(imag(nn)));}
+ props=cell(8);props{1}="x min";props{2}="x max";props{3}="y min";props{4}="y max";props{5}="simulation time";props{6}="auto shutoff min";props{7}="x min bc";props{8}="y min bc";
+ for(ap=1:6){write(auditroot+"/configuration.csv",tags{ag}+",FDTD,"+props{ap}+","+num2str(getnamed("FDTD",props{ap})));}
+ if(ag<=3){
+  hx=pinch(getdata("E_before_Al","x"));hi=pinch(getdata("E_before_Al","Ex"));ho=pinch(getdata("E_after_Al","Ex"));
+  for(ao=0:1){phase=exp(-1i*2*pi*ao*hx/40e-9);vin=hi*phase;vout=ho*phase;tin=0;tout=0;
+   for(ak=2:length(hx)){tin=tin+(vin(ak-1)+vin(ak))*(hx(ak)-hx(ak-1))/2;tout=tout+(vout(ak-1)+vout(ak))*(hx(ak)-hx(ak-1))/2;}
+   tin=tin/40e-9;tout=tout/40e-9;write(auditroot+"/harmonics.csv",tags{ag}+","+num2str(ao)+","+num2str(abs(tin))+","+num2str(abs(tout))+","+num2str(abs(tout/tin)));
+  }
+ }
+}
+write(auditroot+"/status.txt","COMPLETE_SAVED_FIELD_POSTPROCESS_ONLY","overwrite");
+

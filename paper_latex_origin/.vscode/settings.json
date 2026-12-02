@@ -1,0 +1,6 @@
+{
+  "latex-workshop.latex.tools": [{"name":"duv-xelatex","command":"D:/texlive/2026/bin/windows/xelatex.exe","args":["-synctex=1","-interaction=nonstopmode","-file-line-error","-halt-on-error","%DOC%"]}],
+  "latex-workshop.latex.recipes": [{"name":"DUV XeLaTeX twice","tools":["duv-xelatex","duv-xelatex"]}],
+  "latex-workshop.latex.recipe.default":"first",
+  "latex-workshop.view.pdf.viewer":"tab"
+}

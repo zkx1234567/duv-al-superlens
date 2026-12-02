@@ -1,0 +1,74 @@
+# All merging and ranking performed within Lumerical LSF.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/06_effective_exposure_depth.lsf");
+feval("scripts/07_harmonic_transfer.lsf"); feval("scripts/08_absorption_helpers.lsf");
+feval("scripts/11_meta_metrics.lsf");
+function meta_run_name(p,oi,gi){
+ group="00_06"; if(gi==2){group="08_12";} if(gi==3){group="14_16";}
+ return p.meta_stage_id+"_o"+num2str(p.meta_offsets_nm(oi))+"_h"+group;
+}
+function meta_record_path(p,rv){
+ return p.project_root+"/results/meta_stage1_coarse/"+meta_run_name(p,rv(10),rv(11))+"/f"+num2str(rv(12))+"_h"+num2str(rv(13));
+}
+p=duv_case("case_C_realistic_optimized"); stage=p.project_root+"/results/meta_stage1_coarse";
+if(fileexists(stage+"/STOP_H0_FAILED.txt")){error("Global h0 stop");}
+# Check every independent batch completed before replacing any merged output.
+for(oi=1:3){for(gi=1:3){
+ path=stage+"/"+meta_run_name(p,oi,gi)+"/progress.txt";
+ if(fileexists(path)==0){error("Missing batch status: "+path);}
+ if(replacestring(read(path),endl,"")!="COMPLETE"){error("Incomplete batch: "+path);}
+}}
+write(stage+"/meta_stage1_all.csv",meta_header(),"overwrite");
+ranks=matrix(243,13); countv=0; eligible=0;
+for(oi=1:3){for(gi=1:3){
+ depthids=1:4; if(gi==2){depthids=5:7;} if(gi==3){depthids=8:9;}
+ for(di=1:length(depthids)){for(fi=1:length(p.meta_fills)){
+  countv=countv+1; etch=p.meta_depths_nm(depthids(di));
+  prefix=stage+"/"+meta_run_name(p,oi,gi)+"/f"+num2str(fi)+"_h"+num2str(etch);
+  if((fileexists(prefix+"_row.csv")==0)|(fileexists(prefix+"_rank.txt")==0)){error("Missing point "+prefix);}
+  write(stage+"/meta_stage1_all.csv",replacestring(read(prefix+"_row.csv"),endl,""));
+  rv=pinch(readdata(prefix+"_rank.txt"));
+  for(jj=1:9){ranks(countv,jj)=rv(jj);}
+  ranks(countv,10)=oi; ranks(countv,11)=gi; ranks(countv,12)=fi; ranks(countv,13)=etch;
+  if((rv(1)==1)&(etch>0)){eligible=eligible+1;}
+ }}
+}}
+# Three independent rankings among feasible patterned points; homogeneous controls excluded.
+topids=matrix(5,3);
+for(criterion=1:3){
+ used=matrix(countv); label="A_EED"; if(criterion==2){label="B_Cavg20";} if(criterion==3){label="C_balanced_FOM";}
+ target=stage+"/shortlist_"+label+".csv"; write(target,meta_header(),"overwrite");
+ for(place=1:5){
+  bestid=0; bestvalue=-1e100;
+  for(ii=1:countv){
+   if((used(ii)==0)&(ranks(ii,1)==1)&(ranks(ii,13)>0)){
+    if(ranks(ii,criterion+1)>bestvalue){bestvalue=ranks(ii,criterion+1); bestid=ii;}
+   }
+  }
+  if(bestid>0){used(bestid)=1; topids(place,criterion)=bestid; write(target,replacestring(read(meta_record_path(p,pinch(ranks(bestid,1:13)))+"_row.csv"),endl,""));}
+ }
+}
+# Round-robin union balances all three rankings; identical (fill,h,offset) deduplicated.
+write(stage+"/top_candidates.csv",meta_header(),"overwrite"); selected=matrix(countv); uniquev=0;
+for(place=1:5){for(criterion=1:3){
+ idx=topids(place,criterion);
+ if(idx>0){if((selected(idx)==0)&(uniquev<10)){
+  selected(idx)=1; uniquev=uniquev+1;
+  write(stage+"/top_candidates.csv",replacestring(read(meta_record_path(p,pinch(ranks(idx,1:13)))+"_row.csv"),endl,""));
+ }}
+}}
+report=stage+"/meta_stage1_report.md";
+write(report,"# 193 nm SiO2 relief / Al superlens: Stage 1 coarse scan"+endl+endl+"All simulation, extraction, integration and ranking used Lumerical FDTD / LSF. No later-stage simulations run."+endl+endl+"243 requested combinations; "+num2str(eligible)+" feasible patterned points; "+num2str(uniquev)+" unique shortlisted points. h=0 rows reuse each batch's solved builder control and are explicitly flagged. Failed points remain NaN. See per-point status and solver logs."+endl,"overwrite");
+write(report,"## Controls and definitions"+endl+"Control A in each batch is an independent saved copy of the solved Case C. Control B is the same homogeneous structure through the relief builder. Each must pass C/EED/CD/R/T/H1 and PR-grid equivalence before its patterned solves."+endl+"Air trenches are etched from the upper SiO2 surface; the Cr mask stays fixed. Maximum SiO2 thickness 17 nm; Al 8 nm; PR 60 nm; direct Al/PR contact. Source and existing mesh/monitor settings retained."+endl+"EED retains the existing contiguous-from-top C >= 0.3 definition. Cavg20/30 are signed trapezoidal depth averages over 0.5–20/30 nm. Q_reference is derived once from homogeneous Case C and shared, with the existing dose threshold. This is an optical exposure proxy, not a chemically calibrated resist model."+endl+"FOM: 0.40 EED_ratio + 0.25 Cavg20_ratio + 0.20 Cavg30_ratio - 0.10 CD_penalty - 0.05 energy_penalty. CD variation uses valid optical CD samples at 0.5–20 nm divided by mask CD; if any are undefined, raw variation is NaN and the fixed configured penalty is used. Energy penalty is absolute budget error divided by configured tolerance. Components are exported."+endl);
+if(eligible>0){
+ idx=topids(1,1); rv=pinch(ranks(idx,1:13));
+ write(report,"## Best feasible EED point"+endl+"- run: "+meta_run_name(p,rv(10),rv(11))+endl+"- fill: "+num2str(p.meta_fills(rv(12)))+"; etch: "+num2str(rv(13))+" nm; offset: "+num2str(p.meta_offsets_nm(rv(10)))+" nm"+endl+"- EED: "+num2str(rv(2))+" nm; baseline ratio: "+num2str(rv(5))+endl+"- C_top: "+num2str(rv(6))+"; C_avg20: "+num2str(rv(3))+"; C_avg30: "+num2str(rv(9))+endl+"- CD_optical_top: "+num2str(rv(7))+" nm; absolute energy error: "+num2str(rv(8))+endl);
+ decision="Weak improvement (<10%); this coarse scan does not yet justify fine-scan advancement.";
+ if(rv(5)>=1.1){decision="Moderate improvement (10–30%); a local fine scan is worth considering, followed by mesh convergence.";}
+ if(rv(5)>1.3){decision="Meaningful improvement (>30%); a local fine scan is justified for candidate verification.";}
+ if(rv(5)>1.5){decision="Strong preliminary improvement (>50%); verify with fine scan and mesh convergence before publication claims.";}
+ write(report,"## Recommendation"+endl+decision+endl+"These improvement bands are internal project screening criteria, not industry standards. This report does not authorize or run Stage 2."+endl);
+} else {write(report,"## Recommendation"+endl+"No patterned point passed the constraints. Do not claim an improvement or advance automatically. Review failed/invalid points and scan coverage first."+endl);}
+write(report,"## Limitations and files"+endl+"Relief corners have not received a new mesh convergence study; the Case C mesh was intentionally retained for this coarse comparison. Harmonic ratios are mask-excited total-field quantities, not a source-independent transfer function. Summary H1_top is evaluated at PR depth 0.5 nm; original input/output-plane H1 is retained separately. Full complex harmonics and depth data are in each point's CSV files."+endl+"Shortlists A/B/C contain up to five feasible structures each; top_candidates.csv is their deduplicated round-robin union, capped at ten. No h=0 homogeneous duplicate is shortlisted. All source FSP files remain separate."+endl);
+write(stage+"/merge_status.txt","COMPLETE","overwrite");
+

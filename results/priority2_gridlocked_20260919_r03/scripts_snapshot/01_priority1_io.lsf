@@ -1,0 +1,125 @@
+function duv_write_settings(p,tag) {
+    file=p.result_dir+"/"+tag+"_settings.csv";
+    write(file,"setting,value,unit","overwrite");
+    write(file,"case,"+p.case_name+",text");
+    write(file,"case_label,"+p.case_label+",text");
+    write(file,"material_profile,"+p.material_profile+",text");
+    write(file,"period,"+num2str(p.pitch/p.nm)+",nm");
+    write(file,"mask_CD,"+num2str(p.cd/p.nm)+",nm");
+    write(file,"mask_thickness,"+num2str(p.t_mask/p.nm)+",nm");
+    write(file,"Al_requested_thickness,"+num2str(p.t_Al/p.nm)+",nm");
+    write(file,"upper_spacer,"+num2str(p.t_spacer1/p.nm)+",nm");
+    write(file,"lower_spacer,"+num2str(p.t_spacer2/p.nm)+",nm");
+    write(file,"PR_thickness,"+num2str(p.t_PR/p.nm)+",nm");
+    write(file,"mesh_refinement,"+p.mesh_refinement+",text");
+    write(file,"active_mesh_dx_dy,"+num2str(p.mesh/p.nm)+",nm");
+    write(file,"active_mesh_ymin,"+num2str(getnamed("active_mesh","y min")/p.nm)+",nm");
+    write(file,"active_mesh_ymax,"+num2str(getnamed("active_mesh","y max")/p.nm)+",nm");
+    write(file,"buffer_mesh_dx_dy,"+num2str(p.buffer_mesh/p.nm)+",nm");
+    write(file,"solver_min_mesh_step,"+num2str(getnamed("FDTD","min mesh step")/p.nm)+",nm");
+    write(file,"simulation_time_max,"+num2str(p.simulation_time/1e-15)+",fs");
+    write(file,"auto_shutoff_min,"+num2str(p.auto_shutoff)+",dimensionless");
+    write(file,"dt_stability_factor,"+num2str(p.dt_stability)+",dimensionless");
+    write(file,"source_distance_from_mask_top,"+num2str(p.source_distance/p.nm)+",nm");
+    write(file,"source_amplitude,"+num2str(p.incident_amplitude)+",V_per_m_CWnormalized");
+    write(file,"PML_buffer_nominal,"+num2str(p.pml_buffer/p.nm)+",nm");
+    write(file,"flux_monitor_distance,"+num2str(p.flux_monitor_distance/p.nm)+",nm");
+    write(file,"harmonic_monitor_interface_offset,"+num2str(p.interface_monitor_offset/p.nm)+",nm");
+    write(file,"PR_name,"+p.PR_name+",text");
+    write(file,"C_target_sampling,aperture_center_and_mean_of_both_period_edges,text");
+    write(file,"EED_threshold,"+num2str(p.contrast_threshold)+",dimensionless");
+    write(file,"CD_optical_threshold_local_max_fraction,"+num2str(p.cd_threshold_fraction)+",dimensionless");
+    write(file,"periodic_sidelobe,not_applicable,text");
+    write(file,"mesh_convergence,pending_priority2,text");
+}
+function duv_grid_audit(p,tag) {
+    g=struct;
+    g.x=pinch(getresult("FDTD","x"));
+    g.y=pinch(getresult("FDTD","y"));
+    names=cell(8);
+    names{1}="FDTD"; names{2}="substrate"; names{3}="photoresist";
+    names{4}="spacer_2"; names{5}="Al_superlens"; names{6}="spacer_1";
+    names{7}="mask_left"; names{8}="mask_right";
+    if (p.include_Al==0) {names{5}="no_lens_fill";}
+    g.geometry=matrix(37);
+    geom_file=p.result_dir+"/"+tag+"_actual_geometry.csv";
+    write(geom_file,"object,xmin_nm,xmax_nm,ymin_nm,ymax_nm,material","overwrite");
+    for (obj=1:8) {
+        ob=names{obj}; off=4*(obj-1);
+        g.geometry(off+1)=getnamed(ob,"x min");
+        g.geometry(off+2)=getnamed(ob,"x max");
+        g.geometry(off+3)=getnamed(ob,"y min");
+        g.geometry(off+4)=getnamed(ob,"y max");
+        mat="not_applicable";
+        if (obj>1) {mat=getnamed(ob,"material");}
+        write(geom_file,ob+","+num2str(g.geometry(off+1)/p.nm)+","+num2str(g.geometry(off+2)/p.nm)+","+num2str(g.geometry(off+3)/p.nm)+","+num2str(g.geometry(off+4)/p.nm)+","+mat);
+    }
+    g.geometry(33)=getnamed("DUV_plane_wave","y");
+    g.geometry(34)=getnamed("R_monitor","y");
+    g.geometry(35)=getnamed("T_monitor","y");
+    g.geometry(36)=getnamed("E_before_Al","y");
+    g.geometry(37)=getnamed("E_after_Al","y");
+    f=p.result_dir+"/"+tag+"_grid_x.csv";
+    write(f,"x_nm","overwrite");
+    for (j=1:length(g.x)) {write(f,num2str(g.x(j)/p.nm));}
+    f=p.result_dir+"/"+tag+"_grid_y.csv";
+    write(f,"solver_y_nm","overwrite");
+    for (j=1:length(g.y)) {write(f,num2str(g.y(j)/p.nm));}
+    yb=p.t_spacer2; yt=yb+p.t_Al;
+    ib=find(g.y,yb); it=find(g.y,yt);
+    f=p.result_dir+"/"+tag+"_Al_grid_audit.csv";
+    write(f,"requested_lens_slot_nm,CAD_lens_slot_nm,nearest_grid_boundary_span_nm,bottom_grid_offset_nm,top_grid_offset_nm,effective_material_tensor_thickness_status,Al_present","overwrite");
+    actual=p.t_Al;
+    if (p.include_Al==1) {actual=getnamed("Al_superlens","y span");}
+    write(f,num2str(p.t_Al/p.nm)+","+num2str(actual/p.nm)+","+num2str((g.y(it)-g.y(ib))/p.nm)+","+num2str((g.y(ib)-yb)/p.nm)+","+num2str((g.y(it)-yt)/p.nm)+",pending_priority2_index_tensor_audit,"+num2str(p.include_Al));
+    return g;
+}
+function duv_compare_grid(stage,p,tag,g,reference) {
+    if ((length(g.x)!=length(reference.x))|(length(g.y)!=length(reference.y))) {error("Grid size differs from A TM. Comparison not valid.");}
+    dx=max(abs(g.x-reference.x)); dy=max(abs(g.y-reference.y));
+    dg=max(abs(g.geometry-reference.geometry));
+    file=stage+"/grid_identity.csv";
+    if ((p.case_name=="case_A_literature_simplified")&(tag=="TM")) {write(file,"case,control,nx,ny,max_delta_x_nm,max_delta_y_nm,max_delta_geometry_nm,passed","overwrite");}
+    pass=(dx<=p.grid_tolerance)&(dy<=p.grid_tolerance)&(dg<=p.grid_tolerance);
+    write(file,p.case_name+","+tag+","+num2str(length(g.x))+","+num2str(length(g.y))+","+num2str(dx/p.nm)+","+num2str(dy/p.nm)+","+num2str(dg/p.nm)+","+num2str(pass));
+    if (pass==0) {error("Actual A/B/control grids differ; stopping rather than attributing grid changes to materials.");}
+}
+function duv_write_profile(p,tag,m) {
+    f=p.result_dir+"/"+tag+"_top_profile.csv";
+    write(f,"x_nm,z_sample_nm,mask_clear_region,I_norm","overwrite");
+    for (j=1:length(m.x)) {
+        write(f,num2str(m.x(j)/p.nm)+","+num2str(m.z(1))+","+num2str(abs(m.x(j))<p.cd/2)+","+num2str(m.I(j,1)));
+    }
+    sx=sum(abs(getdata("PR_field","Ex"))^2);
+    sy=sum(abs(getdata("PR_field","Ey"))^2);
+    sz=sum(abs(getdata("PR_field","Ez"))^2);
+    ss=sx+sy+sz;
+    write(p.result_dir+"/"+tag+"_polarization_check.csv","Ex_fraction,Ey_fraction,Ez_fraction","overwrite");
+    write(p.result_dir+"/"+tag+"_polarization_check.csv",num2str(sx/ss)+","+num2str(sy/ss)+","+num2str(sz/ss));
+}
+function duv_summary_row(file,p,tag,m,harm,wall) {
+    j=harm.first; ny=length(m.z);
+    row=p.case_name+","+p.polarization+","+tag+","+p.material_profile+","+num2str(p.pitch/p.nm)+","+num2str(p.cd/p.nm)+","+num2str(p.t_Al*p.include_Al/p.nm)+","+num2str(p.t_Al/p.nm)+","+num2str(p.include_Al)+","+num2str(p.t_spacer1/p.nm)+","+num2str(p.t_spacer2/p.nm)+","+num2str(p.t_PR/p.nm)+","+num2str(p.mesh/p.nm);
+    row=row+","+num2str(m.C_top)+","+num2str(m.C_avg)+","+num2str(m.EED)+","+duv_value(m.CD(1),m.CD(1)>=0)+","+duv_value(m.CD(ny),m.CD(ny)>=0);
+    row=row+",NaN,NaN,"+duv_value(abs(harm.H(j)),harm.valid(j))+","+num2str(m.R)+","+num2str(m.T)+",NaN,NaN,NaN,NaN,"+num2str(m.A_residual);
+    row=row+","+num2str(m.z(1))+","+num2str(m.z(ny))+","+duv_value(wall,wall>=0)+",not_tested,not_tested,pending_priority3";
+    write(file,row);
+}
+function duv_delta(file,key,a,b,valid,unit) {
+    write(file,key+","+duv_value(a,valid)+","+duv_value(b,valid)+","+duv_value(b-a,valid)+","+unit+",B_minus_A");
+}
+function duv_material_comparison(stage,a,b,ha,hb) {
+    f=stage+"/material_only_comparison.csv";
+    write(f,"metric,Case_A,Case_B,delta_material,unit,direction","overwrite");
+    duv_delta(f,"C_target_top",a.C_top,b.C_top,1,"dimensionless");
+    duv_delta(f,"C_target_avg",a.C_avg,b.C_avg,1,"dimensionless");
+    duv_delta(f,"EED",a.EED,b.EED,1,"nm");
+    # Undefined CD in either case makes only the difference undefined.
+    write(f,"CD_optical_top,"+duv_value(a.CD(1),a.CD(1)>=0)+","+duv_value(b.CD(1),b.CD(1)>=0)+","+duv_value(b.CD(1)-a.CD(1),(a.CD(1)>=0)&(b.CD(1)>=0))+",nm,B_minus_A");
+    duv_delta(f,"H1_abs",abs(ha.H(ha.first)),abs(hb.H(hb.first)),ha.valid(ha.first)&hb.valid(hb.first),"dimensionless");
+    duv_delta(f,"R",a.R,b.R,1,"fraction");
+    duv_delta(f,"T",a.T,b.T,1,"fraction");
+    duv_delta(f,"A_residual",a.A_residual,b.A_residual,1,"fraction");
+}
+
+

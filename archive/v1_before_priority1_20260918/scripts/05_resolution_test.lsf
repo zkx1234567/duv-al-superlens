@@ -1,0 +1,25 @@
+feval("scripts/00_parameters.lsf");
+p=duv_parameters();
+if (duv_check(p)==0) {break;}
+pitches=[120,100,80,70,60,50,40,30];
+write(p.result_dir+"/resolution_test.csv","polarization,pitch_nm,mask_CD_nm,contrast_top,DOF_nm,CD_top_nm,sidelobe_top,resolved_top","overwrite");
+for (pol=1:2) {
+    if (pol==1) {p.polarization="TM";} else {p.polarization="TE";}
+    min_resolved_pitch=-1;
+    for (q=1:length(pitches)) {
+        p.pitch=pitches(q)*p.nm; p.cd=p.pitch/2;
+        duv_build(p);
+        save(p.model_dir+"/05_"+p.polarization+"_P"+num2str(pitches(q))+".fsp");
+        run;
+        m=duv_metrics(p);
+        resolved=0;
+        if ((m.contrast_top>=p.contrast_threshold) & (m.cd_top_nm>0)) {resolved=1;}
+        if (resolved==1) {min_resolved_pitch=pitches(q);}
+        write(p.result_dir+"/resolution_test.csv",p.polarization+","+num2str(pitches(q))+","+num2str(p.cd/p.nm)+","+num2str(m.contrast_top)+","+num2str(m.dof_nm)+","+num2str(m.cd_top_nm)+","+num2str(m.sidelobe_top)+","+num2str(resolved));
+        duv_log("periodic resolution "+p.polarization,p,m);
+    }
+    if (min_resolved_pitch>0) {
+        ?p.polarization+" minimum tested resolved pitch = "+num2str(min_resolved_pitch)+" nm; mask CD = "+num2str(min_resolved_pitch/2)+" nm";
+    } else { ?p.polarization+" has no resolved pitch in the tested grid"; }
+}
+?"The smallest resolved pitch in the CSV is only a tested-grid bound, not an interpolated physical limit.";

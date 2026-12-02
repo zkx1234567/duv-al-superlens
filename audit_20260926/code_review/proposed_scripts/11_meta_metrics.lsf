@@ -1,0 +1,103 @@
+function meta_slice(xz,zaxis,pos) {
+ if((pos<zaxis(1))|(pos>zaxis(length(zaxis)))){error("Depth outside monitor samples.");}
+ for(jj=1:length(zaxis)-1){
+  if((pos>=zaxis(jj))&(pos<=zaxis(jj+1))){return pinch(xz(1:size(xz,1),jj))+(pinch(xz(1:size(xz,1),jj+1))-pinch(xz(1:size(xz,1),jj)))*(pos-zaxis(jj))/(zaxis(jj+1)-zaxis(jj));}
+ }
+ error("No interpolation bracket.");
+}
+function meta_integral(xx,vv) {
+ ss=0; for(jj=1:length(xx)-1){ss=ss+0.5*(vv(jj)+vv(jj+1))*(xx(jj+1)-xx(jj));} return ss;
+}
+function meta_average(zaxis,cv,last) {
+ first=0.5; total=0; previous=first; previous_c=duv_sample(zaxis,cv,first);
+ for(jj=1:length(zaxis)){
+  if((zaxis(jj)>first)&(zaxis(jj)<last)){total=total+0.5*(previous_c+cv(jj))*(zaxis(jj)-previous); previous=zaxis(jj); previous_c=cv(jj);}
+ }
+ total=total+0.5*(previous_c+duv_sample(zaxis,cv,last))*(last-previous);
+ return total/(last-first);
+}
+function meta_width(xx,vv,threshold,nm) {
+ ic=find(xx,0); left=ic; right=ic; nn=length(xx);
+ if((threshold<=0)|(vv(ic)<threshold)){return -1;}
+ for(0;(left>1)&(vv(left)>=threshold);0){left=left-1;}
+ for(0;(right<nn)&(vv(right)>=threshold);0){right=right+1;}
+ if((vv(left)>=threshold)|(vv(right)>=threshold)){return -1;}
+ xl=xx(left)+(threshold-vv(left))*(xx(left+1)-xx(left))/(vv(left+1)-vv(left));
+ xr=xx(right-1)+(threshold-vv(right-1))*(xx(right)-xx(right-1))/(vv(right)-vv(right-1));
+ return (xr-xl)/nm;
+}
+# Preserve valid interpolation; never interpolate the -1 invalid-CD sentinel.
+function meta_valid_cd_sample(zaxis,cdvalues,pos) {
+ if(pos<=zaxis(1)){return cdvalues(1);}
+ if(pos>=zaxis(length(zaxis))){return cdvalues(length(zaxis));}
+ for(ij=2:length(zaxis)){
+  if(pos<=zaxis(ij)){
+   if((cdvalues(ij-1)<0)|(cdvalues(ij)<0)){return -1;}
+   return cdvalues(ij-1)+(cdvalues(ij)-cdvalues(ij-1))*(pos-zaxis(ij-1))/(zaxis(ij)-zaxis(ij-1));
+  }
+ }
+ return -1;
+}
+function meta_measure(p,qreference,prefix) {
+ mm=duv_metrics(p); hh=duv_harmonics(p); bb=duv_budget_vector(p);
+ out=struct; out.Ctop=duv_sample(mm.z,mm.C,0.5); out.EED=mm.EED;
+ out.Cavg20=meta_average(mm.z,mm.C,20); out.Cavg30=meta_average(mm.z,mm.C,30); out.Cavg=mm.C_avg;
+ out.CDtop=meta_valid_cd_sample(mm.z,mm.CD,0.5); out.R=bb(1); out.T=bb(2);
+ out.H1=abs(hh.H(hh.first)); out.Hphase=angle(hh.H(hh.first)); out.budget=bb;
+ frequency=c/p.lambda0; indexfit=getfdtdindex("DUV_PR",frequency,frequency,frequency);
+ qfactor=0.5*2*pi*frequency*eps0*imag(indexfit^2)*p.incident_amplitude^2;
+ topv=meta_slice(mm.I,mm.z,0.5);
+ if(qreference<=0){qreference=qfactor*max(topv);} out.qref=qreference;
+ xx=pinch(getdata("PR_field","x")); yy=pinch(getdata("PR_field","y")); exfield=pinch(getdata("PR_field","Ex"));
+ depthfile=prefix+"_depth.csv"; harmfile=prefix+"_harmonics_depth.csv";
+ write(depthfile,"depth_nm,C_target,CD_optical_nm,CD_resist_nm,I_bright,I_dark,Qabs_bright,Qabs_dark,H1_amp,H1_phase,H1_valid","overwrite");
+ write(harmfile,"depth_nm,order,input_real,input_imag,output_real,output_imag,H_amp,H_phase,input_valid","overwrite");
+ probes=matrix(length(p.meta_probe_depths_nm),11);
+ for(jd=1:length(p.meta_probe_depths_nm)){
+  depth=p.meta_probe_depths_nm(jd); vv=meta_slice(mm.I,mm.z,depth);
+  co=meta_width(mm.x,vv,p.cd_threshold_fraction*max(vv),p.nm);
+  cr=meta_width(mm.x,vv*qfactor/qreference,p.dose_threshold,p.nm);
+  ivb=duv_sample(mm.x,vv,0); ivd=(duv_sample(mm.x,vv,-p.pitch/2)+duv_sample(mm.x,vv,p.pitch/2))/2;
+  ev=meta_slice(exfield,yy,-depth*p.nm); amp1=0; phase1=0; valid1=0;
+  for(jm=0:3){
+   indx=find(hh.order,jm); eo=meta_integral(xx,ev*exp(-1i*2*pi*jm*xx/p.pitch))/p.pitch;
+   hv=0; ok=hh.valid(indx); if(ok){hv=eo/hh.input(indx);}
+   write(harmfile,num2str(depth)+","+num2str(jm)+","+num2str(real(hh.input(indx)))+","+num2str(imag(hh.input(indx)))+","+num2str(real(eo))+","+num2str(imag(eo))+","+duv_value(abs(hv),ok)+","+duv_value(angle(hv),ok)+","+num2str(ok));
+   if(jm==1){amp1=abs(hv); phase1=angle(hv); valid1=ok;}
+  }
+  probes(jd,1)=depth; probes(jd,2)=duv_sample(mm.z,mm.C,depth); probes(jd,3)=co; probes(jd,4)=cr;
+  probes(jd,5)=ivb; probes(jd,6)=ivd; probes(jd,7)=qfactor*ivb; probes(jd,8)=qfactor*ivd;
+  probes(jd,9)=amp1; probes(jd,10)=phase1; probes(jd,11)=valid1;
+  write(depthfile,num2str(depth)+","+num2str(probes(jd,2))+","+duv_value(co,co>=0)+","+duv_value(cr,cr>=0)+","+num2str(ivb)+","+num2str(ivd)+","+num2str(qfactor*ivb)+","+num2str(qfactor*ivd)+","+duv_value(amp1,valid1)+","+duv_value(phase1,valid1)+","+num2str(valid1));
+ }
+ out.probes=probes; out.energy_error=abs(bb(7));
+ ids=find((mm.z>=0.5)&(mm.z<=20)); out.CDvariation=-1; out.CDpenalty=p.meta_CD_missing_penalty;
+ if((length(ids)>1)&(min(mm.CD(ids))>=0)){out.CDvariation=max(mm.CD(ids))-min(mm.CD(ids)); out.CDpenalty=out.CDvariation/(p.cd/p.nm);}
+ out.numeric_valid=1; check=[out.Ctop,out.EED,out.Cavg20,out.Cavg30,out.H1,out.R,out.T,out.energy_error,qreference];
+ for(jv=1:length(check)){if((check(jv)!=check(jv))|(abs(check(jv))>1e100)){out.numeric_valid=0;}}
+ out.valid=out.numeric_valid&(out.energy_error<=p.meta_energy_tol)&(out.Ctop>=p.meta_C_top_min)&(out.CDtop>=p.meta_CD_top_min_nm)&(out.CDtop<=p.meta_CD_top_max_nm)&hh.valid(hh.first);
+ out.status="success"; if(out.valid==0){out.status="invalid";}
+ duv_write_depth(prefix+"_full_C_depth.csv",mm);
+ return out;
+}
+function meta_gate(p,aa,bb) {
+ pass=(abs(aa.Ctop-bb.Ctop)<=p.meta_gate_C_tol)&(abs(aa.EED-bb.EED)<=p.meta_gate_EED_tol_nm)&(abs(aa.R-bb.R)<=p.meta_gate_RT_tol)&(abs(aa.T-bb.T)<=p.meta_gate_RT_tol)&(abs(aa.H1-bb.H1)/aa.H1<=p.meta_gate_H_rel_tol)&(abs(aa.CDtop-bb.CDtop)<=p.meta_gate_CD_tol_nm)&aa.numeric_valid&bb.numeric_valid;
+ return pass;
+}
+function meta_fom(p,mm,baseline) {
+ return p.meta_w_EED*mm.EED/baseline.EED+p.meta_w_C20*mm.Cavg20/baseline.Cavg20+p.meta_w_C30*mm.Cavg30/baseline.Cavg30-p.meta_w_CD*mm.CDpenalty-p.meta_w_energy*mm.energy_error/p.meta_energy_tol;
+}
+function meta_header() {
+ return "run_id,point_id,p_meta_nm,fill_factor,w_meta_nm,h_nm,offset_nm,C_top,C_5,C_10,C_15,C_20,C_30,C_avg20,C_avg30,EED_nm,CD_opt_top,CD_opt_10,CD_opt_20,CD_resist_top,CD_resist_10,CD_resist_20,H1_amp_top,H1_phase_top,H1_amp_10,H1_phase_10,H1_amp_20,H1_phase_20,R,T,A_Al,A_PR,A_Cr,energy_error,FOM_stage1,valid_tradeoff,status,CDvariation_0p5_20_nm,normalized_CD_penalty,Q_reference,fabrication_risk,preferred_top,invalid_tradeoff,reused_h0,EED_ratio,Cavg20_ratio,Cavg30_ratio,energy_penalty,H1_original_planes_amp,H1_original_planes_phase";
+}
+function meta_row(p,tag,fill,etch,offset,mm,baseline,reused) {
+ pp=mm.probes; row=p.run_id+","+tag+","+num2str(p.meta_period_nm)+","+num2str(fill)+","+num2str(fill*p.meta_period_nm)+","+num2str(etch)+","+num2str(offset);
+ for(jj=1:6){row=row+","+num2str(pp(jj,2));}
+ row=row+","+num2str(mm.Cavg20)+","+num2str(mm.Cavg30)+","+num2str(mm.EED)+","+duv_value(mm.CDtop,mm.CDtop>=0);
+ row=row+","+duv_value(pp(3,3),pp(3,3)>=0)+","+duv_value(pp(5,3),pp(5,3)>=0);
+ for(jj=[1,3,5]){row=row+","+duv_value(pp(jj,4),pp(jj,4)>=0);}
+ for(jj=[1,3,5]){row=row+","+duv_value(pp(jj,9),pp(jj,11))+","+duv_value(pp(jj,10),pp(jj,11));}
+ feature=min([fill,1-fill])*p.meta_period_nm; risk="normal"; if(feature<5){risk="below_preferred";} if(feature<3){risk="high";}
+ row=row+","+num2str(mm.R)+","+num2str(mm.T)+","+num2str(mm.budget(4))+","+num2str(mm.budget(5))+","+num2str(mm.budget(3))+","+num2str(mm.energy_error)+","+num2str(meta_fom(p,mm,baseline))+","+num2str(mm.valid)+","+mm.status+","+duv_value(mm.CDvariation,mm.CDvariation>=0)+","+num2str(mm.CDpenalty)+","+num2str(mm.qref)+","+risk+","+num2str(mm.Ctop>=p.meta_C_top_preferred)+","+num2str(mm.Ctop<p.meta_C_invalid_tradeoff)+","+num2str(reused)+","+num2str(mm.EED/baseline.EED)+","+num2str(mm.Cavg20/baseline.Cavg20)+","+num2str(mm.Cavg30/baseline.Cavg30)+","+num2str(mm.energy_error/p.meta_energy_tol)+","+num2str(mm.H1)+","+num2str(mm.Hphase);
+ return row;
+}

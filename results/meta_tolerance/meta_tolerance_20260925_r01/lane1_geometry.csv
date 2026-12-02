@@ -1,0 +1,14 @@
+id,parameter,delta_nm,width_nm,etch_nm,Al_nm,spacer_nm,offset_nm,status
+point1,width,-3,23.00000000000000,16,8,17,0,SOLVED
+point3,width,-1,25.00000000000000,16,8,17,0,SOLVED
+point5,width,2,28,16,8,17,0,SOLVED
+point7,etch,-2,26,14,8,17,0,SOLVED
+point9,etch,-0.5000000000000000,26,15.50000000000000,8,17,0,SOLVED
+point11,etch,1,26,17,8,17,0,SOLVED
+point13,offset,-5,26,16,8,17,-5,SOLVED
+point15,offset,-1,26,16,8,17,-1,SOLVED
+point17,offset,2,26,16,8,17,2,SOLVED
+point19,Al,-1,26,16,7,17,0,SOLVED
+point21,Al,0.5000000000000000,26,16,8.500000000000000,17,0,SOLVED
+point23,spacer,-2,26,16,8,15.00000000000000,0,GEOMETRY_INFEASIBLE
+point25,spacer,1,26,16,8,18.00000000000000,0,SOLVED

@@ -1,0 +1,39 @@
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf");feval("scripts/00_case_builder.lsf");feval("scripts/02_local_mesh_functions.lsf");
+feval("scripts/06_effective_exposure_depth.lsf");feval("scripts/07_harmonic_transfer.lsf");feval("scripts/08_absorption_helpers.lsf");
+feval("scripts/11_meta_builder.lsf");feval("scripts/11_meta_metrics.lsf");feval("scripts/14_meta_fine_helpers.lsf");
+base=duv_p2(duv_case("case_C_realistic_optimized"));
+base.run_id=base.meta_tolerance_run_id;
+base.mesh=base.meta2_mesh_levels_nm(3)*base.nm;base.mesh_refinement="conformal variant 0";base.simulation_time=base.meta_time_fs*1e-15;base.auto_shutoff=0;
+stage=base.project_root+"/results/meta_tolerance/"+base.meta_tolerance_run_id;
+models=base.project_root+"/models/meta_tolerance/"+base.meta_tolerance_run_id;
+lane=num2str(tolerance_lane);base.result_dir=stage+"/lane"+lane;base.model_dir=models;statusfile=stage+"/lane"+lane+"_progress.txt";
+load(base.meta_baseline_fsp);original=meta_measure(base,0,stage+"/lane"+lane+"_original");
+load(base.project_root+"/models/meta_stage2/"+base.meta_final_mesh_run_id+"_m3/g3.fsp");
+reference=meta_measure(base,original.qref,stage+"/lane"+lane+"_nominal_h16");
+write(stage+"/lane"+lane+"_metrics.csv","parameter,delta_nm,"+meta_header(),"overwrite");
+write(stage+"/lane"+lane+"_geometry.csv","id,parameter,delta_nm,width_nm,etch_nm,Al_nm,spacer_nm,offset_nm,status","overwrite");
+groups=cell(5);groups{1}=base.meta_tolerance_dw_nm;groups{2}=base.meta_tolerance_dh_nm;groups{3}=base.meta_tolerance_offset_nm;groups{4}=base.meta_tolerance_dAl_nm;groups{5}=base.meta_tolerance_dspacer_nm;
+labels=cell(5);labels{1}="width";labels{2}="etch";labels{3}="offset";labels{4}="Al";labels{5}="spacer";
+point=0;
+for(tg=1:5){deltas=groups{tg};for(ti=1:length(deltas)){
+ point=point+1;
+ if(mod(point,2)==mod(tolerance_lane,2)){
+ p=base;delta=deltas(ti);fill=p.meta_finite_fill;etch=p.meta_finite_etch_nm;offset=0;
+ if(tg==1){fill=fill+delta/(p.pitch/p.nm);}if(tg==2){etch=etch+delta;}if(tg==3){offset=delta;}
+ if(tg==4){p.t_Al=p.t_Al+delta*p.nm;}if(tg==5){p.t_spacer1=p.t_spacer1+delta*p.nm;}
+ tag="point"+num2str(point);prefix=stage+"/"+tag;fsp=models+"/"+tag+".fsp";
+ geom=tag+","+labels{tg}+","+num2str(delta)+","+num2str(fill*p.pitch/p.nm)+","+num2str(etch)+","+num2str(p.t_Al/p.nm)+","+num2str(p.t_spacer1/p.nm)+","+num2str(offset);
+ if((etch<0)|(etch>p.t_spacer1/p.nm)){
+ write(stage+"/lane"+lane+"_geometry.csv",geom+",GEOMETRY_INFEASIBLE");
+ }else{
+ write(statusfile,tag+" RUNNING","overwrite");ready=0;if(fileexists(fsp)){load(fsp);ready=havedata("budget_PR_bottom");}
+ if(ready==0){relative=meta_fine_build(p,fill,etch,offset);save(fsp);run;save(fsp);}
+ measured=meta_measure(p,original.qref,prefix);
+ if(measured.numeric_valid==0){write(statusfile,tag+" NUMERIC_FAILED","overwrite");break;}
+ write(stage+"/lane"+lane+"_metrics.csv",labels{tg}+","+num2str(delta)+","+meta_row(p,tag,fill,etch,offset,measured,reference,0));
+ write(stage+"/lane"+lane+"_geometry.csv",geom+",SOLVED");
+ }
+ }
+}}
+write(statusfile,"COMPLETE","overwrite");

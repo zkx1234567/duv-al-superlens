@@ -1,0 +1,3 @@
+fine_offset_id=7; fine_error="";
+try {feval("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/scripts/14_meta_stage2_fine_scan.lsf");} catch(fine_error);
+write("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/results/meta_stage2_fine/meta_stage2_fine_20260923_r01/o7/driver_error.txt",fine_error,"overwrite");

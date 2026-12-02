@@ -1,0 +1,196 @@
+Saved FSP property audit; SI coordinates
+
+models/meta_stage2/meta_final_mesh_20260924_r01_m3/g1.fsp
+FDTD
+x min=-2.000000000000000e-08
+x max=2.000000000000000e-08
+y min=-2.300000000000000e-07
+y max=2.350000000000000e-07
+DUV_plane_wave
+x min=-2.000000000000000e-08
+x max=2.000000000000000e-08
+y min=1.400000000000000e-07
+y max=1.400000000000000e-07
+Al_superlens
+x min=-2.000000000000002e-08
+x max=2.000000000000000e-08
+y min=0
+y max=8.000000000000000e-09
+mask_right
+x min=1.000000000000001e-08
+x max=2.000000000000000e-08
+y min=2.499999999999997e-08
+y max=6.500000000000000e-08
+E_before_Al
+y=8.125000000000000e-09
+E_after_Al
+y=-1.250000000000000e-10
+photoresist
+y=-3.000000000000000e-08
+x min bc=Periodic; y min bc=PML
+amplitude=1; polarization angle=0; wavelength start=1.930000000000000e-07; wavelength stop=1.930000000000000e-07
+pml layers
+8
+pml profile
+1
+mesh refinement
+PROPERTY_TYPE_OR_AVAILABILITY mesh refinement
+
+models/meta_stage2/meta_final_mesh_20260924_r01_m3/g3.fsp
+FDTD
+x min=-2.000000000000000e-08
+x max=2.000000000000000e-08
+y min=-2.300000000000000e-07
+y max=2.350000000000000e-07
+DUV_plane_wave
+x min=-2.000000000000000e-08
+x max=2.000000000000000e-08
+y min=1.400000000000000e-07
+y max=1.400000000000000e-07
+Al_superlens
+x min=-2.000000000000002e-08
+x max=2.000000000000000e-08
+y min=0
+y max=8.000000000000000e-09
+mask_right
+x min=1.000000000000001e-08
+x max=2.000000000000000e-08
+y min=2.499999999999997e-08
+y max=6.500000000000000e-08
+E_before_Al
+y=8.125000000000000e-09
+E_after_Al
+y=-1.250000000000000e-10
+photoresist
+y=-3.000000000000000e-08
+x min bc=Periodic; y min bc=PML
+amplitude=1; polarization angle=0; wavelength start=1.930000000000000e-07; wavelength stop=1.930000000000000e-07
+pml layers
+8
+pml profile
+1
+mesh refinement
+PROPERTY_TYPE_OR_AVAILABILITY mesh refinement
+
+models/meta_finite/meta_finite9_mesh1over14_20260925_r01/patterned_h16.fsp
+FDTD
+x min=-6.000000000000001e-07
+x max=6.000000000000001e-07
+y min=-2.300000000000000e-07
+y max=2.350000000000000e-07
+finite_TFSF
+x min=-5.000000000000001e-07
+x max=5.000000000000001e-07
+y min=-1.050000000000000e-07
+y max=1.400000000000000e-07
+Al_superlens
+x min=-6.000000000000001e-07
+x max=6.000000000000001e-07
+y min=0
+y max=8.000000000000000e-09
+finite_meta_residual
+x min=-1.800000000000000e-07
+x max=1.800000000000000e-07
+y min=8.000000000000019e-09
+y max=8.999999999999998e-09
+finite_meta_ridge_9
+x min=1.470000000000000e-07
+x max=1.730000000000000e-07
+y min=8.999999999999988e-09
+y max=2.500000000000000e-08
+outer_SiO2_right
+x min=1.800000000000000e-07
+x max=6.000000000000001e-07
+y min=8.000000000000019e-09
+y max=2.500000000000000e-08
+mask_right
+x min=1.700000000000000e-07
+x max=6.000000000000001e-07
+y min=2.499999999999997e-08
+y max=6.500000000000000e-08
+E_before_Al
+y=8.125000000000000e-09
+E_after_Al
+y=-1.250000000000000e-10
+photoresist
+y=-3.000000000000000e-08
+x min bc=PML; y min bc=PML
+amplitude=1; polarization angle=0; wavelength start=1.930000000000000e-07; wavelength stop=1.930000000000000e-07
+pml layers
+8
+pml profile
+1
+mesh refinement
+PROPERTY_TYPE_OR_AVAILABILITY mesh refinement
+
+models/meta_mechanism/meta_controls_20260924_r01_g2/TM_noAl.fsp
+FDTD
+x min=-2.000000000000000e-08
+x max=2.000000000000000e-08
+y min=-2.300000000000000e-07
+y max=2.350000000000000e-07
+DUV_plane_wave
+x min=-2.000000000000000e-08
+x max=2.000000000000000e-08
+y min=1.400000000000000e-07
+y max=1.400000000000000e-07
+no_lens_fill
+x min=-2.000000000000002e-08
+x max=2.000000000000000e-08
+y min=0
+y max=8.000000000000000e-09
+mask_right
+x min=1.000000000000001e-08
+x max=2.000000000000000e-08
+y min=2.499999999999997e-08
+y max=6.500000000000000e-08
+E_before_Al
+y=8.125000000000000e-09
+E_after_Al
+y=-1.250000000000000e-10
+photoresist
+y=-3.000000000000000e-08
+x min bc=Periodic; y min bc=PML
+amplitude=1; polarization angle=0; wavelength start=1.930000000000000e-07; wavelength stop=1.930000000000000e-07
+pml layers
+8
+pml profile
+1
+mesh refinement
+PROPERTY_TYPE_OR_AVAILABILITY mesh refinement
+
+models/meta_mechanism/meta_controls_20260924_r01_g2/TE_Al.fsp
+FDTD
+x min=-2.000000000000000e-08
+x max=2.000000000000000e-08
+y min=-2.300000000000000e-07
+y max=2.350000000000000e-07
+DUV_plane_wave
+x min=-2.000000000000000e-08
+x max=2.000000000000000e-08
+y min=1.400000000000000e-07
+y max=1.400000000000000e-07
+Al_superlens
+x min=-2.000000000000002e-08
+x max=2.000000000000000e-08
+y min=0
+y max=8.000000000000000e-09
+mask_right
+x min=1.000000000000001e-08
+x max=2.000000000000000e-08
+y min=2.499999999999997e-08
+y max=6.500000000000000e-08
+E_before_Al
+y=8.125000000000000e-09
+E_after_Al
+y=-1.250000000000000e-10
+photoresist
+y=-3.000000000000000e-08
+x min bc=Periodic; y min bc=PML
+amplitude=1; polarization angle=90; wavelength start=1.930000000000000e-07; wavelength stop=1.930000000000000e-07
+pml layers
+8
+pml profile
+1
+mesh refinement
+PROPERTY_TYPE_OR_AVAILABILITY mesh refinement

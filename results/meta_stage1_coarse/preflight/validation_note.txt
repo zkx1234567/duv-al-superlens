@@ -1,0 +1,1 @@
+h0_gate=1; PR_grid_identical=1; A=solved baseline copy; B=fresh builder solve; source amplitude=1; common Qref=2234.733322405644

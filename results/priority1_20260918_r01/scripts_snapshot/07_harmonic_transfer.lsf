@@ -1,0 +1,52 @@
+# Discrete mask-excited harmonics, NOT a continuous transfer function.
+# Fourier projection uses trapezoidal integration over one complete period.
+function duv_harmonics(p) {
+    x=pinch(getdata("E_before_Al","x"));
+    xo=pinch(getdata("E_after_Al","x"));
+    if (length(x)!=length(xo)) {error("Unequal harmonic grids.");}
+    if (max(abs(x-xo))>p.grid_tolerance) {error("Harmonic x grids differ.");}
+    comp="Ex";
+    if (p.polarization=="TE") {comp="Ez";}
+    vi=pinch(getdata("E_before_Al",comp));
+    vo=pinch(getdata("E_after_Al",comp));
+    if (abs(x(length(x))-x(1)-p.pitch)>p.grid_tolerance) {error("Harmonic monitor must cover a full period.");}
+    harm=struct; harm.order=p.harmonic_orders;
+    nn=length(harm.order);
+    harm.input=matrix(nn); harm.output=matrix(nn); harm.H=matrix(nn);
+    harm.valid=matrix(nn); harm.kx=2*pi*harm.order/p.pitch;
+    for (q=1:nn) {
+        fi=vi*exp(-1i*harm.kx(q)*x);
+        fo=vo*exp(-1i*harm.kx(q)*x);
+        ai=0; ao=0;
+        for (j=1:length(x)-1) {
+            ai=ai+0.5*(fi(j)+fi(j+1))*(x(j+1)-x(j));
+            ao=ao+0.5*(fo(j)+fo(j+1))*(x(j+1)-x(j));
+        }
+        harm.input(q)=ai/p.pitch; harm.output(q)=ao/p.pitch;
+    }
+    amp_floor=max([p.harmonic_absolute_floor,p.input_spectrum_floor*max(abs(harm.input))]);
+    for (q=1:nn) {
+        if (abs(harm.input(q))>amp_floor) {harm.valid(q)=1; harm.H(q)=harm.output(q)/harm.input(q);}
+    }
+    harm.first=find(harm.order,1);
+    return harm;
+}
+function duv_write_harmonics(file,p,harm,hno,has_control) {
+    write(file,"harmonic_order,kx,kx_over_k0,H_abs,H_phase,input_amplitude,output_amplitude,noAl_amplitude,valid_input,H_noAl,relative_gain,control_valid,classification","overwrite");
+    for (q=1:length(harm.order)) {
+        control="NaN"; hn="NaN"; gain="NaN"; cv=0;
+        if (has_control==1) {
+            control=num2str(abs(hno.output(q)));
+            hn=duv_value(abs(hno.H(q)),hno.valid(q));
+            if ((hno.valid(q)==1)&(harm.valid(q)==1)&(abs(hno.H(q))>p.H_control_min)) {
+                cv=1; gain=num2str(abs(harm.H(q))/abs(hno.H(q)));
+            }
+        }
+        wave_class="evanescent_vacuum_reference";
+        if (abs(harm.kx(q))<=2*pi/p.lambda0) {wave_class="propagating_vacuum_reference";}
+        write(file,num2str(harm.order(q))+","+num2str(harm.kx(q))+","+num2str(harm.kx(q)*p.lambda0/(2*pi))+","+duv_value(abs(harm.H(q)),harm.valid(q))+","+duv_value(angle(harm.H(q)),harm.valid(q))+","+num2str(abs(harm.input(q)))+","+num2str(abs(harm.output(q)))+","+control+","+num2str(harm.valid(q))+","+hn+","+gain+","+num2str(cv)+","+wave_class);
+    }
+}
+
+
+

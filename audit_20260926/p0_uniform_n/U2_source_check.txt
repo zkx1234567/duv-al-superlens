@@ -1,0 +1,1 @@
+source amplitude=1; polarization angle=0; wavelength start=1.930000000000000e-07; wavelength stop=1.930000000000000e-07; simulation time=5.000000000000000e-14; coordinates_equal_reference=1

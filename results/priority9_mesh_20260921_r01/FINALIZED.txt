@@ -1,0 +1,1 @@
+2026-09-21: Dataset sealed after initial finite-mask, source/background, time, domain and representative 9-line mesh checks. See priority9_mesh_20260921_r01/validation_note.md for final scope. Earlier preliminary notes are retained as historical assessments.

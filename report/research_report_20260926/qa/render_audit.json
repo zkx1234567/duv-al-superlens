@@ -1,0 +1,192 @@
+{
+  "renderer": "docx-preview 0.3.6 in local headless Chrome; not Microsoft Word/LibreOffice",
+  "documents": [
+    {
+      "file": "193nm_Al_superlens_研究报告_v1.docx",
+      "count": 15,
+      "dimensions": [
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 859
+        },
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 875
+        },
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 771
+        },
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 967
+        },
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 847
+        },
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 697
+        },
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 535
+        },
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 165
+        },
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 607
+        },
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 417
+        },
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 945
+        },
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 1064
+        },
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 633
+        },
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 629
+        },
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 1359
+        }
+      ]
+    },
+    {
+      "file": "193nm_Al_superlens_论文图表初稿_v1.docx",
+      "count": 10,
+      "dimensions": [
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 245
+        },
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 186
+        },
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 163
+        },
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 164
+        },
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 169
+        },
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 164
+        },
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 180
+        },
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 158
+        },
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 169
+        },
+        {
+          "height": 1056,
+          "scrollHeight": 1056,
+          "width": 816,
+          "scrollWidth": 816,
+          "textLength": 159
+        }
+      ]
+    }
+  ]
+}

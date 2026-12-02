@@ -1,0 +1,1 @@
+Uniform and patterned cases share matching-layer override. Original Case C is re-extracted for the common Qref and baseline ratios. Local nominal settings are snapped by the existing grid-lock rule; actual axes exported. Compare same-grid baseline ratios and contrast/CD/harmonic changes. No fine scan automatically launched.

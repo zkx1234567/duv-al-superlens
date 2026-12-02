@@ -1,0 +1,19 @@
+# Read-only review of all thirteen newly solved uniform cases. No solver calls.
+feval("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/audit_20260926/p0_protocol/scripts/00_p0_config.lsf");
+feval(audit+"/p0_protocol/scripts/04_analysis_helpers.lsf");
+load(uniformref);refx=pinch(getresult("FDTD","x"))/p.nm;refy=pinch(getresult("FDTD","y"))/p.nm;refy=refy(find((refy>=-60-1e-8)&(refy<=65+1e-8)));
+fp=readdata(uniformout+"/fine_parameters.txt");
+write(uniformout+"/final_model_review.csv","tag,material,n_fit,k_fit,source_amplitude,source_angle,lambda_nm,x_grid_max_nearest_nm,y_roi_max_nearest_nm,C03_independent_nm,C04_independent_nm,C05_independent_nm","overwrite");
+for(ui=1:13){tag="U"+num2str(ui);expected=0;if(ui<=7){expected=coarsen(ui);}else{tag="F"+num2str(ui-7);expected=fp(ui-7,2);}
+ load(uniformmodels+"/"+tag+".fsp");
+ material=getnamed("spacer_1","material");nf=getfdtdindex(material,c/p.lambda0,c/p.lambda0,c/p.lambda0);
+ if((abs(real(nf)-expected)>1e-10)|(abs(imag(nf))>1e-10)){write(uniformout+"/final_model_review_status.txt","FAILED_MATERIAL "+tag,"overwrite");break;}
+ gx=pinch(getresult("FDTD","x"))/p.nm;gy=pinch(getresult("FDTD","y"))/p.nm;gy=gy(find((gy>=-60-1e-8)&(gy<=65+1e-8)));dx=0;dy=0;
+ for(j=1:length(refx)){dx=max([dx,min(abs(gx-refx(j)))]);}for(j=1:length(gx)){dx=max([dx,min(abs(refx-gx(j)))]);}
+ for(j=1:length(refy)){dy=max([dy,min(abs(gy-refy(j)))]);}for(j=1:length(gy)){dy=max([dy,min(abs(refy-gy(j)))]);}
+ xx=pinch(getdata("PR_field","x"));yy=pinch(getdata("PR_field","y"));raw=pinch(getelectric("PR_field"));inside=find((yy<-p.grid_tolerance)&(yy>-p.t_PR+p.grid_tolerance));zz=matrix(length(inside));cv=matrix(length(inside));
+ for(j=1:length(inside)){iy=inside(length(inside)-j+1);zz(j)=-yy(iy)/p.nm;vv=raw(1:length(xx),iy);ib=p0_interp(xx,vv,0);idark=(p0_interp(xx,vv,-p.pitch/2)+p0_interp(xx,vv,p.pitch/2))/2;cv(j)=(ib-idark)/(ib+idark);}
+ row=tag+","+material+","+num2str(real(nf))+","+num2str(imag(nf))+","+num2str(getnamed("DUV_plane_wave","amplitude"))+","+num2str(getnamed("DUV_plane_wave","polarization angle"))+","+num2str(getnamed("DUV_plane_wave","wavelength start")/p.nm)+","+num2str(dx)+","+num2str(dy);
+ thresholds=[0.3,0.4,0.5];for(j=1:3){row=row+","+num2str(p0_cross(zz,cv,thresholds(j),p.t_PR/p.nm));}write(uniformout+"/final_model_review.csv",row);
+}
+write(uniformout+"/final_model_review_status.txt","COMPLETE_READ_ONLY","overwrite");

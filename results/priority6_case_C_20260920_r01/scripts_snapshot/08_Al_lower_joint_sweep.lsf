@@ -1,0 +1,31 @@
+# Priority 6 local Al x lower-spacer interaction check around the sequential optimum.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/00_case_builder.lsf");
+feval("scripts/02_local_mesh_functions.lsf"); feval("scripts/06_effective_exposure_depth.lsf");
+feval("scripts/08_absorption_helpers.lsf");
+p0=duv_p2(duv_case("case_C_realistic_optimized")); p0.run_id="priority6_case_C_20260920_r01";
+p0.t_spacer1=17*p0.nm; p0.mesh=0.25*p0.nm; p0.mesh_refinement="conformal variant 0";
+p0.simulation_time=50e-15; p0.auto_shutoff=0; p0.absorption_flux_offset=0.5*p0.nm;
+p0.model_dir=p0.project_root+"/models/"+p0.run_id+"/"+p0.case_name;
+p0.result_dir=p0.project_root+"/results/"+p0.run_id+"/"+p0.case_name;
+stage=p0.project_root+"/results/"+p0.run_id; avals=[8,9,10]; lvals=[0,1,2]; vals=matrix(3,3,7);
+out=stage+"/Al_lower_joint_coarse.csv";
+write(out,"Al_nm,upper_spacer_nm,lower_spacer_nm,mesh_target_nm,time_window_fs,C_target_at_0p5nm,C_target_avg,EED_nm,CD_optical_at_0p5nm,CD_top_valid,CD_full_depth_valid,H1_abs,R,T,A_Cr,A_Al,A_PR,energy_error,wall_s","overwrite");
+for(ai=1:3){
+ for(li=1:3){
+  p=p0; p.t_Al=avals(ai)*p.nm; p.t_spacer2=lvals(li)*p.nm;
+  tag="joint_Al_"+num2str(avals(ai))+"nm_lower_"+num2str(lvals(li))+"nm_mesh_0p25nm"; fsp=p.model_dir+"/"+tag+".fsp"; ready=0;
+  if(fileexists(fsp)){load(fsp); ready=havedata("budget_PR_bottom");}
+  wall=0; if(ready==0){duv_p2_build_gridlocked(p); duv_add_budget_monitors(p); save(fsp); ts=now; run; wall=(now-ts)/1000; save(fsp); write(p.result_dir+"/"+tag+"_wall_s.txt",num2str(wall),"overwrite");} else {wall=readdata(p.result_dir+"/"+tag+"_wall_s.txt");}
+  m=duv_metrics(p); b=duv_budget_vector(p); ct=duv_sample(m.z,m.C,p.compare_depth_nm); cdv=duv_sample(m.z,m.CD,p.compare_depth_nm);
+  xh=pinch(getdata("E_before_Al","x")); hv=pinch(getdata("E_before_Al","Ex")); ho=pinch(getdata("E_after_Al","Ex")); hf=hv*exp(-1i*2*pi*xh/p.pitch); hfo=ho*exp(-1i*2*pi*xh/p.pitch); hai=0; hao=0;
+  for(hj=1:length(xh)-1){hai=hai+0.5*(hf(hj)+hf(hj+1))*(xh(hj+1)-xh(hj)); hao=hao+0.5*(hfo(hj)+hfo(hj+1))*(xh(hj+1)-xh(hj));} h1=abs(hao/hai);
+  write(out,num2str(avals(ai))+",17,"+num2str(lvals(li))+",0.25,50,"+num2str(ct)+","+num2str(m.C_avg)+","+num2str(m.EED)+","+duv_value(cdv,cdv>=0)+","+num2str(cdv>=0)+","+num2str(min(m.CD)>=0)+","+num2str(h1)+","+num2str(b(1))+","+num2str(b(2))+","+num2str(b(3))+","+num2str(b(4))+","+num2str(b(5))+","+num2str(b(7))+","+num2str(wall));
+  vals(ai,li,1)=ct; vals(ai,li,2)=m.C_avg; vals(ai,li,3)=m.EED; vals(ai,li,4)=h1; vals(ai,li,5)=b(2); vals(ai,li,6)=b(4); vals(ai,li,7)=b(7);
+  write(stage+"/progress_joint.txt",tag+" COMPLETE ("+num2str((ai-1)*3+li)+"/9)","overwrite");
+ }
+}
+best=max(vals(1:3,1:3,1)); bf=stage+"/Al_lower_joint_best.csv"; write(bf,"Al_nm,lower_spacer_nm,C_target_at_0p5nm,C_target_avg,EED_nm,H1_abs,T,A_Al,energy_error","overwrite");
+for(ai=1:3){for(li=1:3){if(vals(ai,li,1)==best){write(bf,num2str(avals(ai))+","+num2str(lvals(li))+","+num2str(vals(ai,li,1))+","+num2str(vals(ai,li,2))+","+num2str(vals(ai,li,3))+","+num2str(vals(ai,li,4))+","+num2str(vals(ai,li,5))+","+num2str(vals(ai,li,6))+","+num2str(vals(ai,li,7)));}}}
+plot(lvals,vals(1,1:3,1),vals(2,1:3,1),vals(3,1:3,1),"Lower spacer (nm)","C_target at 0.5 nm","Local Al x lower-spacer interaction"); legend("Al 8 nm","Al 9 nm","Al 10 nm"); exportfigure(stage+"/Al_lower_joint_C.jpg",1200,800);
+write(stage+"/progress_joint.txt","PRIORITY 6 AL X LOWER JOINT SWEEP COMPLETE","overwrite");

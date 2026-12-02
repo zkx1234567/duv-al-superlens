@@ -1,0 +1,2 @@
+probe_build.fsp is an unsolved geometry-build diagnostic created while validating the batch driver.
+It has no corresponding engine log or scientific result and is excluded from model_sha256.csv and all model counts.

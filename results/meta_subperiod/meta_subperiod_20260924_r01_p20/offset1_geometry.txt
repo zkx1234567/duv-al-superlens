@@ -1,0 +1,1 @@
+mask_pitch_nm=40; meta_period_nm=20; periods_per_cell=2; ridge_center_minus_opening_nm=0; clipped_ridge_pieces=3; total_ridge_width_nm=26.00000000000003; geometry_ok=1

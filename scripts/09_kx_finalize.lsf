@@ -1,0 +1,41 @@
+# Read-only FSP postprocessing, all science and figures in Lumerical.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/02_local_mesh_functions.lsf");
+feval("scripts/06_effective_exposure_depth.lsf"); feval("scripts/07_harmonic_transfer.lsf");
+base=duv_p2(duv_case("case_C_realistic_optimized")); stage=base.project_root+"/results/"+base.kx_run_id;
+for(mi7=1:2){
+ mode_name="fixed_duty_cycle"; if(mi7==2){mode_name="fixed_CD";}
+ vals=matrix(length(base.kx_periods_nm),13);
+ for(ii7=1:length(base.kx_periods_nm)){
+  p=base; p.pitch=p.kx_periods_nm(ii7)*p.nm; p.cd=p.kx_duty_cycle*p.pitch; if(mi7==2){p.cd=p.kx_fixed_CD_nm*p.nm;}
+  p.mesh=p.kx_mesh_nm*p.nm; p.simulation_time=p.kx_time_fs*1e-15; p.auto_shutoff=0;
+  for(ci7=1:2){
+   control="Al"; p.include_Al=1; if(ci7==2){control="noAl"; p.include_Al=0;}
+   fsp=base.project_root+"/models/"+base.kx_run_id+"/"+mode_name+"/P_"+num2str(p.kx_periods_nm(ii7))+"nm_"+control+".fsp";
+   if(fileexists(fsp)==0){error("Incomplete scan: missing "+fsp);}
+   load(fsp); if(havedata("PR_field")==0){error("Incomplete scan: unsolved "+fsp);}
+   harm=duv_harmonics(p); met=duv_metrics(p); idx7=harm.first;
+   if(harm.valid(idx7)==0){error("Invalid input at "+fsp+"; inspect exported harmonics before plotting.");}
+   if(ci7==1){hav=abs(harm.H(idx7)); phasea=angle(harm.H(idx7)); ca=duv_sample(met.z,met.C,p.compare_depth_nm); ea=met.EED;}
+   else {hnv=abs(harm.H(idx7)); phasen=angle(harm.H(idx7)); cn=duv_sample(met.z,met.C,p.compare_depth_nm); en=met.EED;}
+  }
+  vals(ii7,1)=p.kx_periods_nm(ii7); vals(ii7,2)=p.cd/p.nm; vals(ii7,3)=p.lambda0/p.pitch;
+  vals(ii7,4)=hav; vals(ii7,5)=hnv; vals(ii7,6)=phasea; vals(ii7,7)=phasen;
+  vals(ii7,8)=ca; vals(ii7,9)=cn; vals(ii7,10)=ea; vals(ii7,11)=en;
+  vals(ii7,12)=0; vals(ii7,13)=0; if(hnv>p.H_control_min){vals(ii7,12)=hav/hnv; vals(ii7,13)=1;}
+ }
+ numeric=stage+"/"+mode_name+"/transfer_numeric.csv";
+ write(numeric,"period_nm,CD_nm,kx_over_k0,H_Al,H_noAl,phase_Al_rad,phase_noAl_rad,C_Al,C_noAl,EED_Al_nm,EED_noAl_nm,relative_gain,gain_valid","overwrite");
+ for(ii7=1:length(base.kx_periods_nm)){
+  line7=num2str(vals(ii7,1)); for(jj7=2:11){line7=line7+","+num2str(vals(ii7,jj7));}
+  line7=line7+","+duv_value(vals(ii7,12),vals(ii7,13))+","+num2str(vals(ii7,13)); write(numeric,line7);
+ }
+ plot(vals(1:length(base.kx_periods_nm),3),vals(1:length(base.kx_periods_nm),4),vals(1:length(base.kx_periods_nm),5),"kx / k0 (vacuum)","|Eout(m=1) / Ein(m=1)|",mode_name+": sampled total-field transfer");
+ legend("Al 8 nm","no Al"); exportfigure(stage+"/"+mode_name+"/H_kx.jpg",1200,800);
+ plot(vals(1:length(base.kx_periods_nm),1),vals(1:length(base.kx_periods_nm),8),vals(1:length(base.kx_periods_nm),9),"Period (nm)","C_target at PR depth 0.5 nm",mode_name+": imaging contrast");
+ legend("Al 8 nm","no Al"); exportfigure(stage+"/"+mode_name+"/contrast_period.jpg",1200,800);
+ plot(vals(1:length(base.kx_periods_nm),1),vals(1:length(base.kx_periods_nm),10),vals(1:length(base.kx_periods_nm),11),"Period (nm)","Effective exposure depth (nm)",mode_name+": EED");
+ legend("Al 8 nm","no Al"); exportfigure(stage+"/"+mode_name+"/EED_period.jpg",1200,800);
+}
+write(stage+"/postprocess_status.txt","COMPLETE","overwrite");
+

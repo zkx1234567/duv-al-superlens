@@ -1,0 +1,29 @@
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf");
+p=duv_case("case_C_realistic_optimized");
+stage=p.project_root+"/results/meta_finite/"+p.meta_finite_Al_retry_run_id;
+models=p.project_root+"/models/meta_finite/"+p.meta_finite_Al_retry_run_id;
+tag="Al7";if(finite_meta_case==2){tag="Al9";}
+fsp=models+"/"+tag+".fsp";ready=0;
+if(fileexists(fsp)){load(fsp);ready=havedata("PR_field");}
+if(ready==0){
+ load(p.project_root+"/models/meta_finite/"+p.meta_finite_aligned_run_id+"/patterned_h16.fsp");switchtolayout;
+ delta=p.meta_finite_Al_nm(finite_meta_case)*p.nm-getnamed("Al_superlens","y span");
+ setnamed("Al_superlens","y max",getnamed("Al_superlens","y max")+delta);
+ names=cell(7);names{1}="outer_SiO2_left";names{2}="outer_SiO2_right";names{3}="finite_meta_residual";names{4}="mask_left";names{5}="mask_right";names{6}="meta_finite_matching_mesh";names{7}="E_before_Al";
+ for(ni=1:length(names)){setnamed(names{ni},"y",getnamed(names{ni},"y")+delta);}
+ for(ri=1:p.meta_finite_nlines){
+ ob="finite_meta_ridge_"+num2str(ri);setnamed(ob,"y",getnamed(ob,"y")+delta);
+ ob="slit_left_"+num2str(ri);setnamed(ob,"y",getnamed(ob,"y")+delta);
+ ob="slit_right_"+num2str(ri);setnamed(ob,"y",getnamed(ob,"y")+delta);
+ }
+ for(ri=1:p.meta_finite_nlines-1){ob="mask_bar_"+num2str(ri);setnamed(ob,"y",getnamed(ob,"y")+delta);}
+ names=cell(5);names{1}="FDTD";names{2}="common_buffer_mesh";names{3}="finite_TFSF";names{4}="Al_interface_mesh";names{5}="Al_nearfield";
+ for(ni=1:length(names)){setnamed(names{ni},"y max",getnamed(names{ni},"y max")+delta);}
+ geometryok=(abs(getnamed("Al_superlens","y min"))<p.grid_tolerance)&(abs(getnamed("Al_superlens","y span")-p.meta_finite_Al_nm(finite_meta_case)*p.nm)<p.grid_tolerance)&(abs(getnamed("outer_SiO2_left","y span")-p.t_spacer1)<p.grid_tolerance)&(abs(getnamed("finite_meta_residual","y min")-getnamed("Al_superlens","y max"))<p.grid_tolerance)&(abs(getnamed("mask_left","y min")-getnamed("finite_meta_ridge_5","y max"))<p.grid_tolerance);
+ if(geometryok==0){write(stage+"/"+tag+"_progress.txt","GEOMETRY_FAILED","overwrite");break;}
+ write(stage+"/"+tag+"_geometry_note.txt","Al thickness nm="+num2str(getnamed("Al_superlens","y span")/p.nm)+". Al bottom/PR fixed at zero. Entire matching layer and mask translated by delta nm="+num2str(delta/p.nm)+". Top TFSF/FDTD bounds and upper mesh/monitor positions track the stack; bottom bounds and PR monitors fixed. 1/14 nm overrides, 50 fs, original source amplitude. geometry_ok="+num2str(geometryok),"overwrite");
+ save(fsp);write(stage+"/"+tag+"_progress.txt","SOLVER_RUNNING","overwrite");run;save(fsp);
+}
+if(havedata("PR_field")==0){write(stage+"/"+tag+"_progress.txt","FAILED_NO_PR_FIELD","overwrite");break;}
+write(stage+"/"+tag+"_progress.txt","COMPLETE","overwrite");

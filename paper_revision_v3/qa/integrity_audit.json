@@ -1,0 +1,85 @@
+{
+  "checked_at": "2026-09-27T12:13:56.576Z",
+  "sources": [
+    {
+      "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\193nm_Al_superlens_研究报告_P0修订版_v2.docx",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\report\\research_report_20260927_p0\\193nm_Al_superlens_论文图表初稿_P0修订版_v2.docx",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\audit_20260926\\audit_report.md",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\audit_20260926\\revision_plan.md",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\audit_20260926\\patched_text_suggestions.md",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\audit_20260926\\p0_decision_report.md",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\audit_20260926\\p0_completion_audit.csv",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\audit_20260926\\p0_exact_numerical_table.csv",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\audit_20260926\\p0_uniform_n\\uniform_n_results.csv",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\audit_20260926\\p0_uniform_n\\multimetric_comparison.csv",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\audit_20260926\\p0_termination\\termination_results.csv",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\results\\meta_finite\\meta_finite9_mesh1over14_20260925_r01\\finite_summary.csv",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\results\\meta_finite\\meta_finite9_Al7_9_20260926_r02\\finite_summary.csv",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\results\\meta_tolerance\\meta_tolerance_20260925_r01\\tolerance_metrics.csv",
+      "unchanged": true
+    },
+    {
+      "path": "E:\\codex\\2026-09-18\\files-pasted-by-the-user-ansys\\outputs\\DUV_MetaSuperlens\\results\\meta_stage2_fine\\meta_stage2_fine_20260923_r01\\meta_stage2_all.csv",
+      "unchanged": true
+    }
+  ],
+  "counts": {
+    "uniform_n_results.csv": {
+      "rows": 15,
+      "uniqueRows": 15
+    },
+    "termination_results.csv": {
+      "rows": 216,
+      "uniqueRows": 216
+    },
+    "meta_stage2_all.csv": {
+      "rows": 649,
+      "uniqueRows": 649
+    },
+    "tolerance_metrics.csv": {
+      "rows": 24,
+      "uniqueRows": 24
+    }
+  },
+  "display_cells": 195,
+  "no_solve_or_save": true
+}

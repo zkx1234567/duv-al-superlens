@@ -1,0 +1,62 @@
+[
+  {
+    "plot": "P01_uniform_depth",
+    "points": 13,
+    "max_abs_difference": 0.0
+  },
+  {
+    "plot": "P02_transmission",
+    "points": 13,
+    "max_abs_difference": 0.0
+  },
+  {
+    "plot": "Fig02_finite_contrast",
+    "points": 6,
+    "max_abs_difference": 0.0
+  },
+  {
+    "plot": "Fig04_center_edge_CD",
+    "points": 3,
+    "max_abs_difference": 0.0
+  },
+  {
+    "plot": "P03_edge_width",
+    "points": 4,
+    "max_abs_difference": 0.0
+  },
+  {
+    "plot": "P04_edge_peak",
+    "points": 4,
+    "max_abs_difference": 0.0
+  },
+  {
+    "plot": "Fig07_width_tolerance",
+    "points": 6,
+    "max_abs_difference": 0.0
+  },
+  {
+    "plot": "Fig07_offset_tolerance",
+    "points": 6,
+    "max_abs_difference": 0.0
+  },
+  {
+    "plot": "Fig07_Al_tolerance",
+    "points": 4,
+    "max_abs_difference": 0.0
+  },
+  {
+    "plot": "Fig05_offset_contrast",
+    "points": 6,
+    "max_abs_difference": 0.0
+  },
+  {
+    "plot": "Fig06_Al_contrast",
+    "points": 6,
+    "max_abs_difference": 0.0
+  },
+  {
+    "plot": "Finite_F3_comparison",
+    "points": 6,
+    "max_abs_difference": 0.0
+  }
+]

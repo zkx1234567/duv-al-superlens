@@ -1,0 +1,37 @@
+# Reusable layer-flux absorption helpers. No solver launch in this file.
+function duv_add_budget_plane(name,ypos,pitch) {
+ adddftmonitor; set("name",name); set("monitor type","linear x");
+ set("x",0); set("x span",pitch); set("y",ypos);
+ set("override global monitor settings",1); set("frequency points",1);
+}
+function duv_add_budget_monitors(p) {
+ off=p.absorption_flux_offset;
+ y_Al_bot=p.t_spacer2; y_Al_top=y_Al_bot+p.t_Al;
+ y_mask_bot=y_Al_top+p.t_spacer1; y_mask_top=y_mask_bot+p.t_mask;
+ duv_add_budget_plane("budget_mask_top",y_mask_top+off,p.pitch);
+ # At a zero spacer, use one shared interface flux for the two adjacent lossy
+ # layers. Offsetting the planes would put them inside different absorbers.
+ mask_bottom_y=y_mask_bot-off; Al_top_y=y_Al_top+off;
+ if (p.t_spacer1==0) {mask_bottom_y=y_mask_bot; Al_top_y=y_Al_top;}
+ Al_bottom_y=y_Al_bot-off; PR_top_y=off;
+ if (p.t_spacer2==0) {Al_bottom_y=y_Al_bot; PR_top_y=0;}
+ duv_add_budget_plane("budget_mask_bottom",mask_bottom_y,p.pitch);
+ duv_add_budget_plane("budget_Al_top",Al_top_y,p.pitch);
+ duv_add_budget_plane("budget_Al_bottom",Al_bottom_y,p.pitch);
+ duv_add_budget_plane("budget_PR_top",PR_top_y,p.pitch);
+ duv_add_budget_plane("budget_PR_bottom",-p.t_PR-off,p.pitch);
+}
+function duv_downward_flux(name) { return -transmission(name); }
+function duv_budget_vector(p) {
+ q=matrix(16);
+ q(1)=1+transmission("R_monitor"); q(2)=-transmission("T_monitor");
+ q(8)=duv_downward_flux("budget_mask_top"); q(9)=duv_downward_flux("budget_mask_bottom");
+ q(10)=duv_downward_flux("budget_Al_top"); q(11)=duv_downward_flux("budget_Al_bottom");
+ q(12)=duv_downward_flux("budget_PR_top"); q(13)=duv_downward_flux("budget_PR_bottom");
+ q(14)=q(8)-q(9); q(15)=q(10)-q(11); q(16)=q(12)-q(13);
+ q(3)=0; q(4)=q(15);
+ if(p.mask_material=="DUV_Cr") {q(3)=q(14);} else {q(4)=q(4)+q(14);}
+ q(5)=q(16); q(6)=0;
+ q(7)=1-(q(1)+q(2)+q(3)+q(4)+q(5)+q(6));
+ return q;
+}

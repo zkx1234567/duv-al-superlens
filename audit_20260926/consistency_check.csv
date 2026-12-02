@@ -1,0 +1,149 @@
+item,report_section,reported_value,raw_value,raw_source,absolute_difference,relative_difference,status,scientific_impact,notes
+homogeneous z=10 center_CD_nm,表5,未定义,NaN,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,,,MATCH,定义内无有界线宽,Word未定义对应原始NaN
+homogeneous z=15 center_CD_nm,表5,未定义,NaN,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,,,MATCH,定义内无有界线宽,Word未定义对应原始NaN
+patterned_h16 z=15 center_CD_nm,表5,未定义,NaN,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,,,MATCH,定义内无有界线宽,Word未定义对应原始NaN
+homogeneous z=20 center_CD_nm,表5,未定义,NaN,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,,,MATCH,定义内无有界线宽,Word未定义对应原始NaN
+patterned_h16 z=20 center_CD_nm,表5,未定义,NaN,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,,,MATCH,定义内无有界线宽,Word未定义对应原始NaN
+nominal_h16 z=15 center_CD_nm,表7,未定义,NaN,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,,,MATCH,定义内无有界线宽,Word未定义对应原始NaN
+Al9 z=10 center_CD_nm,表7,未定义,NaN,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,,,MATCH,定义内无有界线宽,Word未定义对应原始NaN
+Al9 z=15 center_CD_nm,表7,未定义,NaN,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,,,MATCH,定义内无有界线宽,Word未定义对应原始NaN
+g1 C_top,表1,0.87652,0.8765158917164211,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,4.108283578885263e-06,4.687061144824532e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g1 EED_nm,表1,9.67676,9.676763605962702,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,3.605962701769272e-06,3.726413962977583e-07,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g1 CD_opt_top,表1,21.9752,21.97520195142404,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,1.951424039248195e-06,8.880118797368952e-08,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g1 C_avg20,表1,0.34919,0.3491869603247190,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,3.039675280980259e-06,8.705007993865454e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g2 C_top,表1,0.91688,0.9168832830250713,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,3.283025071243451e-06,3.580635760324665e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g2 EED_nm,表1,13.80145,13.80144762119225,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,2.378807751668433e-06,1.723592928046005e-07,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g2 CD_opt_top,表1,21.7260,21.72600122944806,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,1.229448059802962e-06,5.658878717803497e-08,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g2 C_avg20,表1,0.54791,0.5479061812342755,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,3.818765724528106e-06,6.969743827174065e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g3 C_top,表1,0.91623,0.9162291068361252,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,8.931638747489146e-07,9.748259120834325e-07,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g3 EED_nm,表1,13.78565,13.78564790255947,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,2.097440530590688e-06,1.521466778649753e-07,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g3 CD_opt_top,表1,21.8163,21.81625533574710,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,4.466425289706422e-05,2.047292361117513e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g3 C_avg20,表1,0.54742,0.5474231534530540,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,3.153453054016708e-06,5.760540149106321e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g4 C_top,表1,0.89703,0.8970349268315392,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,4.926831539187049e-06,5.492351960686024e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g4 EED_nm,表1,13.77437,13.77437400148653,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,4.001486530569309e-06,2.905022420719424e-07,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g4 CD_opt_top,表1,22.2178,22.21781138355482,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,1.138355482055431e-05,5.123616644337969e-07,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g4 C_avg20,表1,0.54445,0.5444470301003757,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,2.969899624338801e-06,5.454891771181601e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g5 C_top,表1,0.94155,0.9415468707409773,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,3.129259022682795e-06,3.323529735933523e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g5 EED_nm,表1,13.73739,13.73739318485780,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,3.184857799709562e-06,2.318385851560330e-07,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g5 CD_opt_top,表1,21.1540,21.15395913210967,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,4.086789033053151e-05,1.931926315792962e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g5 C_avg20,表1,0.54740,0.5474009473125504,results/meta_final_validation/meta_final_mesh_20260924_r01_m3/metrics.csv,9.473125504033675e-07,1.730564324110457e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+homogeneous z=0.5 center_contrast,表5,0.8769,0.8768861533643661,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,1.384663563386290e-05,1.579068797099515e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+patterned_h16 z=0.5 center_contrast,表5,0.9204,0.9204461734115159,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,4.617341151591514e-05,5.016416260907393e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+homogeneous z=0.5 center_CD_nm,表5,21.826,21.82612016873199,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,0.0001201687319891676,5.505730338703110e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+patterned_h16 z=0.5 center_CD_nm,表5,21.441,21.44100129012538,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,1.290125382524820e-06,6.017094841176964e-08,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+homogeneous z=5 center_contrast,表5,0.6279,0.6278574215742245,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,4.257842577548576e-05,6.781543756977347e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+patterned_h16 z=5 center_contrast,表5,0.9230,0.9229593636663511,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,4.063633364892461e-05,4.402830205600969e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+homogeneous z=5 center_CD_nm,表5,24.306,24.30579615364049,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,0.0002038463595113171,8.386738629040353e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+patterned_h16 z=5 center_CD_nm,表5,20.769,20.76918464368101,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,0.0001846436810133412,8.890271052095378e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+homogeneous z=10 center_contrast,表5,0.2782,0.2782247657325965,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,2.476573259652115e-05,8.901340084269725e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+patterned_h16 z=10 center_contrast,表5,0.5677,0.5676939470910569,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,6.052908943066093e-06,1.066227493543316e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+patterned_h16 z=10 center_CD_nm,表5,24.794,24.79405718592475,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,5.718592474934781e-05,2.306436752989804e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+homogeneous z=15 center_contrast,表5,0.0858,0.08577926833400973,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,2.073166599027287e-05,0.0002416862068530047,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+patterned_h16 z=15 center_contrast,表5,0.2512,0.2512379381935690,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,3.793819356900929e-05,0.0001510050346766474,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+homogeneous z=20 center_contrast,表5,0.0079,0.007881967854150435,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,1.803214584956622e-05,0.002287772061905959,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+patterned_h16 z=20 center_contrast,表5,0.0870,0.08696057809509040,results/meta_finite/meta_finite9_mesh1over14_20260925_r01/finite_summary.csv,3.942190490958952e-05,0.0004533307594446085,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point1 EED_nm,表6,13.555,13.55506056109125,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,6.056109124941145e-05,4.467784631169216e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point1 C_top,表6,0.9563,0.9563003101406293,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,3.101406292893572e-07,3.243130071177633e-07,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point1 CD_resist_top,表6,22.224,22.22364582474792,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0003541752520810348,1.593686539436435e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point2 EED_nm,表6,13.672,13.67212926705673,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0001292670567298870,9.454786025272493e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point2 C_top,表6,0.9420,0.9420364457046938,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,3.644570469385489e-05,3.868821090737263e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point2 CD_resist_top,表6,23.060,23.05973786033232,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0002621396676794063,1.136785115542630e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point3 EED_nm,表6,13.746,13.74649764451895,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0004976445189495138,3.620154979242558e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point3 C_top,表6,0.9285,0.9285020613174786,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,2.061317478596614e-06,2.220046206113695e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point3 CD_resist_top,表6,23.784,23.78423041271924,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0002304127192402916,9.687625592336693e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point4 EED_nm,表6,13.794,13.79410909772950,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0001090977294992967,7.909008746150497e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point4 C_top,表6,0.9056,0.9056338140546675,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,3.381405466751364e-05,3.733744714778560e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point4 CD_resist_top,表6,24.910,24.90952626107534,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0004737389246614043,1.901838355720512e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point5 EED_nm,表6,13.774,13.77437400148653,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0003740014865307728,2.715197703288807e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point5 C_top,表6,0.8970,0.8970349268315392,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,3.492683153916154e-05,3.893586581129935e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point5 CD_resist_top,表6,25.311,25.31052411606082,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0004758839391811875,1.880182081568255e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point6 EED_nm,表6,13.728,13.72752325164860,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0004767483513994364,3.472937853827212e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point6 C_top,表6,0.8907,0.8906684369042417,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,3.156309575835792e-05,3.543753707952643e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point6 CD_resist_top,表6,25.602,25.60239113337751,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0003911333775086234,1.527722061080099e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point7 EED_nm,表6,13.526,13.52571526762930,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0002847323706998139,2.105118768700208e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point7 C_top,表6,0.9196,0.9196457416436138,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,4.574164361381694e-05,4.973833025319764e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point7 CD_resist_top,表6,24.064,24.06427921485412,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0002792148541210793,1.160287626436485e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point8 EED_nm,表6,13.706,13.70618134936922,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0001813493692210955,1.323121040051330e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point8 C_top,表6,0.9166,0.9165821406205416,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,1.785937945841809e-05,1.948475610306676e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point8 CD_resist_top,表6,24.299,24.29873351617621,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0002664838237897982,1.096698408632672e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point9 EED_nm,表6,13.758,13.75756717891503,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0004328210849688929,3.146058306240644e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point9 C_top,表6,0.9160,0.9160358905459984,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,3.589054599839603e-05,3.918028362076911e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point9 CD_resist_top,表6,24.368,24.36773247235504,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0002675276449579655,1.097876650039035e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point10 EED_nm,表6,13.795,13.79450284942193,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0004971505780702046,3.603976043914030e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point10 C_top,表6,0.9170,0.9169926655898946,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,7.334410105475087e-06,7.998330172855762e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point10 CD_resist_top,表6,24.402,24.40221317138235,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0002131713823487758,8.735739699166799e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point11 EED_nm,表6,13.801,13.80144762119225,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0004476211922490592,3.243291606322026e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point11 C_top,表6,0.9169,0.9168832830250713,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,1.671697492877655e-05,1.823239144858468e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point11 CD_resist_top,表6,24.436,24.43590637590836,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,9.362409164026531e-05,3.831414730438252e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point13 EED_nm,表6,10.673,10.67345277441758,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0004527744175799597,4.242061375538961e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point13 C_top,表6,0.6753,0.6753215748453264,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,2.157484532638865e-05,3.194751379197397e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point13 CD_resist_top,表6,22.576,22.57633691012142,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0003369101214190096,1.492315262481603e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point14 EED_nm,表6,13.398,13.39847148613656,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0004714861365595624,3.518954658726636e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point14 C_top,表6,0.8837,0.8836544048711593,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,4.559512884072525e-05,5.159837215701224e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point14 CD_resist_top,表6,23.983,23.98329483487214,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0002948348721396599,1.229334310275687e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point15 EED_nm,表6,13.696,13.69634782299682,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0003478229968205682,2.539530985308045e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point15 C_top,表6,0.9082,0.9082196887953867,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,1.968879538671864e-05,2.167845030185680e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point15 CD_resist_top,表6,24.298,24.29765177558117,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0003482244188290906,1.433160792842754e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point16 EED_nm,表6,13.696,13.69635031602261,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0003503160226099311,2.557732640644534e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point16 C_top,表6,0.9082,0.9082194339981360,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,1.943399813597591e-05,2.139791047018687e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point16 CD_resist_top,表6,24.298,24.29766020148469,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0003397985153092975,1.398482456712167e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point17 EED_nm,表6,13.398,13.39846961299106,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0004696129910595204,3.504974856264084e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point17 C_top,表6,0.8837,0.8836557668899720,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,4.423311002799135e-05,5.005694715677560e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point17 CD_resist_top,表6,23.983,23.98332463856386,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0003246385638604465,1.353601173952529e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point18 EED_nm,表6,10.673,10.67346302640375,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0004630264037501775,4.338108471493780e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point18 C_top,表6,0.6753,0.6753217791813372,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,2.177918133716705e-05,3.225007990053126e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point18 CD_resist_top,表6,22.576,22.57631238876359,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0003123887635894107,1.383701457572358e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point19 EED_nm,表6,15.650,15.64966221939909,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0003377806009101647,2.158389083257381e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point19 C_top,表6,0.8192,0.8192349665323408,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,3.496653234080771e-05,4.268193347363347e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point19 CD_resist_top,表6,24.206,24.20628131331092,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0002813133109214050,1.162150052212738e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point20 EED_nm,表6,15.429,15.42878860015907,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0002113998409303264,1.370164867824729e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point20 C_top,表6,0.8975,0.8975202239782282,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,2.022397822820654e-05,2.253317272179610e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point20 CD_resist_top,表6,25.077,25.07696035730142,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,3.964269858158787e-05,1.580841458324732e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point21 EED_nm,表6,11.576,11.57588382603450,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0001161739655000105,1.003586138612862e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point21 C_top,表6,0.8870,0.8869983866051594,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,1.613394840616067e-06,1.818937739888198e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point21 CD_resist_top,表6,22.287,22.28661865735434,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0003813426456602542,1.711083460094182e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point22 EED_nm,表6,9.497,9.496707328299292,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0002926717007074586,3.081822894924060e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point22 C_top,表6,0.8301,0.8300771534921044,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,2.284650789552423e-05,2.752335466577992e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point22 CD_resist_top,表6,18.755,18.75535196040230,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0003519604023018985,1.876586496723621e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point24 EED_nm,表6,13.378,13.37843445474817,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0004344547481700545,3.247425919972730e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point24 C_top,表6,0.8903,0.8903180976143263,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,1.809761432636225e-05,2.032713293693137e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point24 CD_resist_top,表6,25.306,25.30566299240075,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0003370075992492616,1.331747756818165e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point25 EED_nm,表6,13.992,13.99162713970141,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,0.0003728602985901830,2.664881610032241e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point25 C_top,表6,0.9390,0.9390400537803218,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,4.005378032190254e-05,4.265396365219655e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point25 CD_resist_top,表6,23.304,23.30400760119034,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,7.601190340267294e-06,3.261752429174043e-07,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point26 EED_nm,表6,13.962,13.96202965542729,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,2.965542729072013e-05,2.124005465007198e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point26 C_top,表6,0.9579,0.9579218547057284,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,2.185470572846349e-05,2.281470625302437e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+point26 CD_resist_top,表6,21.931,21.93104049951274,results/meta_tolerance/meta_tolerance_20260925_r01/tolerance_metrics.csv,4.049951273898955e-05,1.846675388698013e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+Al7 z=0.5000000000000000 center_contrast,表7,0.81547,0.8154694921537475,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,5.078462524954475e-07,6.227654834200698e-07,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+Al7 z=10 center_contrast,表7,0.63196,0.6319564174912745,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,3.582508725452627e-06,5.668917390971967e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+Al7 z=10 center_CD_nm,表7,23.367,23.36742815371129,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,0.0004281537112902356,1.832267156119339e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+Al7 z=15 center_contrast,表7,0.33589,0.3358865258089310,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,3.474191068997268e-06,1.034334753568996e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+Al7 z=15 center_CD_nm,表7,37.079,37.07907868187981,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,7.868187980619723e-05,2.122002018476482e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+nominal_h16 z=0.5000000000000000 center_contrast,表7,0.92045,0.9204461734115159,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,3.826588484079352e-06,4.157319129152975e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+nominal_h16 z=10 center_contrast,表7,0.56769,0.5676939470910569,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,3.947091056888397e-06,6.952850346764911e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+nominal_h16 z=10 center_CD_nm,表7,24.794,24.79405718592475,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,5.718592474934781e-05,2.306436752989804e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+nominal_h16 z=15 center_contrast,表7,0.25124,0.2512379381935690,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,2.061806431030710e-06,8.206588725633345e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+Al9 z=0.5000000000000000 center_contrast,表7,0.83174,0.8317404137186295,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,4.137186294661532e-07,4.974131623789422e-07,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+Al9 z=10 center_contrast,表7,0.27485,0.2748533414064114,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,3.341406411394576e-06,1.215705217297618e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+Al9 z=15 center_contrast,表7,0.07659,0.07659026231642814,results/meta_finite/meta_finite9_Al7_9_20260926_r02/finite_summary.csv,2.623164281345680e-07,3.424931841215313e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+TM_Al g1 C,表2,0.87652,0.8765158917164211,results/meta_mechanism/meta_controls_20260924_r01_g1/metrics.csv,4.108283578885263e-06,4.687061144824532e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+TM_Al g1 EED,表2,9.677,9.676763605962702,results/meta_mechanism/meta_controls_20260924_r01_g1/metrics.csv,0.0002363940372980267,2.442903918334469e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+TM_noAl g1 C,表2,0.04749,0.04749002603629732,results/meta_mechanism/meta_controls_20260924_r01_g1/metrics.csv,2.603629731950940e-08,5.482476952025565e-07,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+TM_noAl g1 EED,表2,0,0,results/meta_mechanism/meta_controls_20260924_r01_g1/metrics.csv,0,0,MATCH,见报告,比较实际DOCX表格与原始CSV
+TE_Al g1 C,表2,0.00010,0.0001042589521974549,results/meta_mechanism/meta_controls_20260924_r01_g1/metrics.csv,4.258952197454889e-06,0.04084975062274658,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+TE_Al g1 EED,表2,0,0,results/meta_mechanism/meta_controls_20260924_r01_g1/metrics.csv,0,0,MATCH,见报告,比较实际DOCX表格与原始CSV
+TM_Al g2 C,表2,0.91623,0.9162291068361252,results/meta_mechanism/meta_controls_20260924_r01_g2/metrics.csv,8.931638747489146e-07,9.748259120834325e-07,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+TM_Al g2 EED,表2,13.786,13.78564790255947,results/meta_mechanism/meta_controls_20260924_r01_g2/metrics.csv,0.0003520974405297750,2.554086996987671e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+TM_noAl g2 C,表2,0.01103,0.01103343271664931,results/meta_mechanism/meta_controls_20260924_r01_g2/metrics.csv,3.432716649310469e-06,0.0003111195524970704,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+TM_noAl g2 EED,表2,0,0,results/meta_mechanism/meta_controls_20260924_r01_g2/metrics.csv,0,0,MATCH,见报告,比较实际DOCX表格与原始CSV
+TE_Al g2 C,表2,0.00941,0.009411958238424859,results/meta_mechanism/meta_controls_20260924_r01_g2/metrics.csv,1.958238424859537e-06,0.0002080585543680928,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+TE_Al g2 EED,表2,0,0,results/meta_mechanism/meta_controls_20260924_r01_g2/metrics.csv,0,0,MATCH,见报告,比较实际DOCX表格与原始CSV
+g1 Ex0,表3,0.44210,0.4421034345866313,audit_20260926/metric_recalculation/harmonics.csv,3.434586631323455e-06,7.768739988493437e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g1 Ex1,表3,0.17961,0.1796069709819817,audit_20260926/metric_recalculation/harmonics.csv,3.029018018296803e-06,1.686470186394200e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g1 H1,表3,1.112919,1.112918779051500,audit_20260926/metric_recalculation/harmonics.csv,2.209484999404765e-07,1.985306601877837e-07,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g3 Ex0,表3,0.39115,0.3911502808103845,audit_20260926/metric_recalculation/harmonics.csv,2.808103845008958e-07,7.179091982731377e-07,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g3 Ex1,表3,0.22858,0.2285848204259535,audit_20260926/metric_recalculation/harmonics.csv,4.820425953483420e-06,2.108812800649168e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g3 H1,表3,1.112919,1.112919192174841,audit_20260926/metric_recalculation/harmonics.csv,1.921748409294821e-07,1.726763652569766e-07,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g2 Ex0,表3,0.39050,0.3905004729275087,audit_20260926/metric_recalculation/harmonics.csv,4.729275087100859e-07,1.211080501809991e-06,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g2 Ex1,表3,0.22979,0.2297854078222913,audit_20260926/metric_recalculation/harmonics.csv,4.592177708706568e-06,1.998463589236272e-05,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV
+g2 H1,表3,1.115858,1.115857948922712,audit_20260926/metric_recalculation/harmonics.csv,5.107728795472610e-08,4.577400555692406e-08,ROUNDING_ONLY,见报告,比较实际DOCX表格与原始CSV

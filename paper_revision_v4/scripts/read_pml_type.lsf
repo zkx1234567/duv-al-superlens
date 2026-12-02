@@ -1,0 +1,3 @@
+load("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/models/p0_uniform_n_20260927_r01/F3.fsp");
+a=getnamed("FDTD","pml type");write("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens/paper_revision_v4/source_data/pml_type.txt",a,"overwrite");
+

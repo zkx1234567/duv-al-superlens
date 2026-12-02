@@ -1,0 +1,30 @@
+# Priority 4 post-processing from solved FSP files; no solver launch.
+cd("E:/codex/2026-09-18/files-pasted-by-the-user-ansys/outputs/DUV_MetaSuperlens");
+feval("scripts/00_parameters.lsf"); feval("scripts/06_effective_exposure_depth.lsf");
+feval("scripts/07_harmonic_transfer.lsf"); feval("scripts/08_absorption_helpers.lsf");
+p=duv_p2(duv_case("case_B_same_geometry_real_material")); p.run_id="priority4_Al_sweep_20260920_r01";
+root=p.project_root; stage=root+"/results/"+p.run_id; modeldir=root+"/models/"+p.run_id+"/"+p.case_name;
+crossfile=stage+"/coarse_refined_mesh_crosscheck.csv";
+write(crossfile,"Al_nm,coarse_mesh_nm,refined_mesh_nm,C_coarse,C_refined,delta_C,H1_coarse,H1_refined,delta_H1,T_coarse,T_refined,delta_T,contrast_mesh_pass","overwrite");
+checks=[8,10];
+for(ii=1:2){
+ tt=checks(ii); load(modeldir+"/Al_"+num2str(tt)+"nm.fsp"); mc=duv_metrics(p); hc=duv_harmonics(p); cc=duv_sample(mc.z,mc.C,p.compare_depth_nm);
+ load(modeldir+"/Al_refined_"+num2str(tt)+"nm.fsp"); mr=duv_metrics(p); hr=duv_harmonics(p); cr=duv_sample(mr.z,mr.C,p.compare_depth_nm);
+ dc=abs(cr-cc); dh=abs(abs(hr.H(hr.first))-abs(hc.H(hc.first))); dt=abs(mr.T-mc.T);
+ write(crossfile,num2str(tt)+",0.25,0.125,"+num2str(cc)+","+num2str(cr)+","+num2str(dc)+","+num2str(abs(hc.H(hc.first)))+","+num2str(abs(hr.H(hr.first)))+","+num2str(dh)+","+num2str(mc.T)+","+num2str(mr.T)+","+num2str(dt)+","+num2str(dc<0.005));
+}
+tvals=8:2:50; nr=length(tvals); q=matrix(nr,8);
+for(ii=1:nr){
+ tt=tvals(ii); load(modeldir+"/Al_"+num2str(tt)+"nm.fsp"); m=duv_metrics(p); harm=duv_harmonics(p); b=duv_budget_vector(p);
+ q(ii,1)=duv_sample(m.z,m.C,p.compare_depth_nm); q(ii,2)=m.C_avg; q(ii,3)=m.EED; q(ii,4)=abs(harm.H(harm.first)); q(ii,5)=m.T; q(ii,6)=b(4); q(ii,7)=min(m.CD)>=0; q(ii,8)=b(7);
+}
+ic=find(q(1:nr,1),max(q(1:nr,1))); ic=ic(1); ih=find(q(1:nr,4),max(q(1:nr,4))); ih=ih(1); it=find(q(1:nr,5),max(q(1:nr,5))); it=it(1);
+sumfile=stage+"/Al_sweep_summary.csv";
+write(sumfile,"metric,Al_nm,value,C_target_top_0p5nm,C_target_avg,EED_nm,H1_abs,T,A_Al,energy_error","overwrite");
+write(sumfile,"max_signed_contrast,"+num2str(tvals(ic))+","+num2str(q(ic,1))+","+num2str(q(ic,1))+","+num2str(q(ic,2))+","+num2str(q(ic,3))+","+num2str(q(ic,4))+","+num2str(q(ic,5))+","+num2str(q(ic,6))+","+num2str(q(ic,8)));
+write(sumfile,"max_H1,"+num2str(tvals(ih))+","+num2str(q(ih,4))+","+num2str(q(ih,1))+","+num2str(q(ih,2))+","+num2str(q(ih,3))+","+num2str(q(ih,4))+","+num2str(q(ih,5))+","+num2str(q(ih,6))+","+num2str(q(ih,8)));
+write(sumfile,"max_transmission,"+num2str(tvals(it))+","+num2str(q(it,5))+","+num2str(q(it,1))+","+num2str(q(it,2))+","+num2str(q(it,3))+","+num2str(q(it,4))+","+num2str(q(it,5))+","+num2str(q(it,6))+","+num2str(q(it,8)));
+countfile=stage+"/Al_sweep_acceptance.csv";
+write(countfile,"tested_count,positive_C_count,EED_positive_count,CD_valid_count,C_ge_0p3_count","overwrite");
+write(countfile,num2str(nr)+","+num2str(sum(q(1:nr,1)>0))+","+num2str(sum(q(1:nr,3)>0))+","+num2str(sum(q(1:nr,7)))+","+num2str(sum(q(1:nr,1)>=p.contrast_threshold)));
+write(stage+"/progress.txt","PRIORITY 4 FINALIZED BY LSF","overwrite");
