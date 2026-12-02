@@ -6,7 +6,7 @@ Private working repository for the paper
 
 Two-dimensional FDTD study (Ansys Lumerical 2025 R1), 193 nm normal-incidence TM, 20 nm half-pitch.
 
-- Latest manuscript: [`revision_v4_3/main_v4_3.pdf`](revision_v4_3/main_v4_3.pdf) · supplement: [`revision_v4_3/supplement_v4_3.pdf`](revision_v4_3/supplement_v4_3.pdf)
+- Latest manuscript: [`revision_v4_4/main_v4_4.pdf`](revision_v4_4/main_v4_4.pdf) · supplement: [`revision_v4_4/supplement_v4_4.pdf`](revision_v4_4/supplement_v4_4.pdf)
 - Project status, verified / open items, file map: [`docs/HANDOFF.md`](docs/HANDOFF.md)
 - Rules for anyone (human or AI agent) working here: [`AGENTS.md`](AGENTS.md)
 - Chinese review notes for the supervisor: [`deliverables/review_package_20261112/README_中文.md`](deliverables/review_package_20261112/README_中文.md)

@@ -1,0 +1,85 @@
+{
+ "source": "E:/Claude/duv-al-superlens/revision_v4_4/supplement_v4_4.tex",
+ "model": "gemini-4-neon-high",
+ "batches": 1,
+ "accepted": [
+  {
+   "line": 21,
+   "old": "The refractive-index column gives only the index of the homogeneous upper layer. For h16 the ridge index is 1.5607, and a homogeneous-index entry is not applicable. All 13 new homogeneous controls completed successfully, and cases that fail the performance screen remain in the tables. The control family is discrete and does not establish a continuous optimum. The historical CSV field \\texttt{EED\\_nm} denotes $d_{0.3}$, not a chemically developed resist depth.",
+   "new": "The refractive-index column lists only the index of the homogeneous upper layer; for h16, the ridge index is 1.5607, so a homogeneous-index entry is not applicable. All 13 new homogeneous controls completed successfully, and cases failing the performance screen are retained in the tables. This control family is discrete and does not establish a continuous optimum. The historical CSV field \\texttt{EED\\_nm} denotes $d_{0.3}$, not a chemically developed resist depth."
+  },
+  {
+   "line": 71,
+   "old": "The periodic source is at $y=140$~nm, and the reflection and transmission monitors are at $y=110$ and $-105$~nm, respectively. The pre-Al and post-Al monitors lie at $y=8.125$ and $-0.125$~nm; the latter is inside the resist. The requested PR field monitor spans $y=-59.875$ to $-0.125$~nm and $x=\\pm20$~nm (periodic) or $\\pm400$~nm (finite). Extraction uses the saved mesh coordinates rather than the requested positions. The pre-Al fields have already interacted with the mask and the matching layer. The h17 pre-Al monitor may intersect a material environment different from that of h16, and the two are not assumed to be equivalent.",
+   "new": "The periodic source is positioned at $y=140$~nm, and the reflection and transmission monitors are located at $y=110$ and $-105$~nm, respectively. The pre-Al and post-Al monitors lie at $y=8.125$ and $-0.125$~nm, with the latter inside the resist. The requested PR field monitor spans $y=-59.875$ to $-0.125$~nm and $x=\\pm20$~nm (periodic) or $\\pm400$~nm (finite); extraction uses the saved mesh coordinates rather than the requested positions. The pre-Al fields have already interacted with the mask and matching layer. Moreover, the h17 pre-Al monitor may intersect a material environment different from that of h16, and the two are not assumed to be equivalent."
+  },
+  {
+   "line": 73,
+   "old": "The minimum mesh-step limits are 0.0375~nm (periodic) and $1/28$~nm (finite); these limits are not the spacing of all cells. The matching-layer override expands with the patterned region. The full saved settings are retained with the numerical records.",
+   "new": "The minimum mesh-step limits are 0.0375~nm (periodic) and $1/28$~nm (finite); these limits do not represent the spacing of all cells. The matching-layer override expands with the patterned region, and the full saved settings are retained with the numerical records."
+  },
+  {
+   "line": 105,
+   "old": "Additional local stability calculations were performed for F3 and the neighboring sampled controls, as listed in Table~\\ref{tab:stability}. The extra digits in this table and in the following comparisons are retained to resolve numerical changes; they do not imply physical accuracy. The PR bulk and buffer steps remain at 1 and 4~nm during the local refinements. For local steps from $1/16$ to $1/12$~nm, the F3 $d_{0.3}$ spans 11.382087--11.406849~nm, and its 50 and 100~fs values are 11.392215012 and 11.392215570~nm. The tested differences between principal-interface and actual-grid coordinates are below $10^{-12}$~nm. The $d_{0.3}$ ordering F3, U6, F2 is preserved on the second grid, whereas F2 slightly exceeds F3 under $d_{0.5}$. These checks support local stability but prove neither full-domain convergence nor continuous-index optimality. Finite F3 has no separate mesh/time series.",
+   "new": "Additional local stability calculations were performed for F3 and the neighboring sampled controls, as listed in Table~\\ref{tab:stability}. The extra digits in this table and in the following comparisons are retained to resolve numerical changes and do not imply physical accuracy. During these local refinements, the PR bulk and buffer steps remain at 1 and 4~nm. For local steps from $1/16$ to $1/12$~nm, $d_{0.3}$ for F3 spans 11.382087--11.406849~nm, and its values at 50 and 100~fs are 11.392215012 and 11.392215570~nm. The tested differences between principal-interface and actual-grid coordinates are below $10^{-12}$~nm. On the second grid, the $d_{0.3}$ ordering (F3, U6, F2) is preserved, whereas F2 slightly exceeds F3 under $d_{0.5}$. These checks support local stability but prove neither full-domain convergence nor continuous-index optimality. Finite F3 has no separate mesh/time series."
+  },
+  {
+   "line": 107,
+   "old": "The 13 homogeneous-control FSP files were checked for materials, source settings, observation grids, and threshold depths. The observation coordinates for matching-layer half-spans of 260 and 340~nm are identical to those at 180~nm; the 420~nm case differs laterally by at most approximately $3.10\\times10^{-12}$~nm and has identical vertical coordinates. Energy closure is diagnostic: absorption inferred from flux differences is not independent volume-absorption validation.",
+   "new": "The 13 homogeneous-control FSP files were checked for materials, source settings, observation grids, and threshold depths. The observation coordinates for matching-layer half-spans of 260 and 340~nm are identical to those at 180~nm, whereas the 420~nm case differs laterally by at most approximately $3.10\\times10^{-12}$~nm while retaining identical vertical coordinates. Energy closure is diagnostic: absorption inferred from flux differences does not provide independent volume-absorption validation."
+  },
+  {
+   "line": 129,
+   "old": "At 0.5~nm, h16 has a larger inward left-peak displacement (+2.929~nm) than F3 (+1.571~nm); at 10~nm, h16 has higher central contrast and a central CD closer to 20~nm. At 15~nm, both central CDs are invalid. The finite $d_{0.3}$ is 11.382~nm for F3 and 14.027~nm for h16, distinct from the periodic series. F3 changes the entire 17~nm upper layer, including the TFSF reference background, whereas h16 keeps exterior SiO$_2$. These are therefore complete-structure comparisons.",
+   "new": "At 0.5~nm, h16 exhibits a larger inward left-peak displacement (+2.929~nm) than F3 (+1.571~nm), whereas at 10~nm, h16 shows higher central contrast and a central CD closer to 20~nm. At 15~nm, both central CDs are invalid. The finite $d_{0.3}$ values are 11.382~nm for F3 and 14.027~nm for h16, distinct from those of the periodic series. Because F3 modifies the entire 17~nm upper layer, including the TFSF reference background, whereas h16 retains exterior SiO$_2$, these are complete-structure comparisons."
+  },
+  {
+   "line": 134,
+   "old": "\\caption{Saved finite-pattern intensity maps for (a) homogeneous SiO$_2$ and (b) h16. Both use the same incident normalization and shared color range, 0--0.684. Color represents $|E|^2/|E_{\\mathrm{inc}}|^2$; coordinates are $x$ and resist depth in nm. The maps are not separately normalized. F3 is included in the quantitative comparison in the main manuscript, but no F3 field map is presented here.}\\label{fig:fields}",
+   "new": "\\caption{Saved finite-pattern intensity maps for (a) homogeneous SiO$_2$ and (b) h16. Both maps use the same incident normalization and a shared color range of 0--0.684 without separate normalization; color represents $|E|^2/|E_{\\mathrm{inc}}|^2$, and the coordinates are $x$ and resist depth in nm. F3 is included in the quantitative comparison in the main manuscript, but no F3 field map is presented here.}\\label{fig:fields}"
+  },
+  {
+   "line": 136,
+   "old": "\\fig{Fig04_center_edge_CD_v42.pdf}{Finite h16 central and edge CDs under the common central threshold. Valid plotted depths are 0.5, 5, and 10~nm. The two edge curves nearly coincide; different symbols distinguish them. Deeper NaNs are neither set to zero nor interpolated. A local half-peak threshold is not used.}{fig:edge}",
+   "new": "\\fig{Fig04_center_edge_CD_v42.pdf}{Finite h16 central and edge CDs under the common central threshold. Valid plotted depths are 0.5, 5, and 10~nm. The two edge curves nearly coincide and are distinguished by different symbols. Deeper NaN entries are neither set to zero nor interpolated, and a local half-peak threshold is not used.}{fig:edge}"
+  },
+  {
+   "line": 139,
+   "old": "The periodic single-parameter variations cover ridge width, relief depth, lateral offset, Al thickness, and total upper-layer thickness. Of 26 conditions, 24 are geometrically feasible and were solved, including the two $\\pm5$~nm offset cases that fail screening. No combined-error or roughness distribution is modeled. Three plotted subsets are shown in Fig.~\\ref{fig:tolerance}; the underlying records for all 24 feasible conditions are available upon reasonable request.",
+   "new": "The periodic single-parameter variations cover ridge width, relief depth, lateral offset, Al thickness, and total upper-layer thickness. Of the 26 conditions, 24 are geometrically feasible and were solved, including the two $\\pm5$~nm offset cases that fail screening. No combined-error or roughness distribution is modeled. Three subsets are plotted in Fig.~\\ref{fig:tolerance}, and the underlying records for all 24 feasible conditions are available upon reasonable request."
+  },
+  {
+   "line": 142,
+   "old": "\\caption{Periodic sensitivity of $d_{0.3}$ to (a) ridge-width error relative to 26~nm, (b) lateral offset, and (c) Al-thickness error relative to 8~nm. Markers are single-parameter calculations. Connecting segments are guides to the eye. The $\\pm5$~nm offsets fail screening despite having nonzero depth. These samples do not define a complete manufacturing window.}\\label{fig:tolerance}",
+   "new": "\\caption{Periodic sensitivity of $d_{0.3}$ to (a) ridge-width error relative to 26~nm, (b) lateral offset, and (c) Al-thickness error relative to 8~nm. Markers denote single-parameter calculations, and connecting segments serve as guides to the eye. The $\\pm5$~nm offsets fail screening despite yielding nonzero depth, and these samples do not define a complete manufacturing window.}\\label{fig:tolerance}"
+  },
+  {
+   "line": 147,
+   "old": "\\caption{Finite central contrast for (a) nominal h16 and $\\pm2$~nm ridge offsets, with mask, residual layer, and exterior termination fixed; and (b) Al thicknesses of 7, 8, and 9~nm within h16. Positive/negative offset curves nearly coincide. Central contrast does not certify edge validity. Thickness controls are not paired with homogeneous layers at the same thickness.}\\label{fig:finite-sensitivity}",
+   "new": "\\caption{Finite central contrast for (a) nominal h16 and $\\pm2$~nm ridge offsets, with the mask, residual layer, and exterior termination fixed, and (b) Al thicknesses of 7, 8, and 9~nm within h16. The positive and negative offset curves nearly coincide. Central contrast does not certify edge validity, and the thickness controls are not paired with homogeneous layers of the same thickness.}\\label{fig:finite-sensitivity}"
+  },
+  {
+   "line": 161,
+   "old": "For the finite $\\pm2$~nm offsets, a shallow edge can have a ratio of mask-center intensity to the common threshold of approximately 0.978 while its local-peak ratio is approximately 1.073. The mask-centered bounded CD is then invalid even though a local peak remains. Periodic offset screening therefore cannot establish finite-edge robustness.",
+   "new": "For the finite $\\pm2$~nm offsets, a shallow edge can have a mask-center intensity equal to approximately 0.978 of the common threshold while its local-peak ratio is approximately 1.073. The mask-centered bounded CD is then invalid even though a local peak persists. Periodic offset screening therefore cannot establish finite-edge robustness."
+  },
+  {
+   "line": 163,
+   "old": "The absorbed-power-density reference is $Q_{\\mathrm{ref}}=2234.73$~W~m$^{-3}$, with a nominal threshold of $0.5Q_{\\mathrm{ref}}$ and historical sensitivity levels of 0.3--0.7. In the absence of an exposure time, a physical calibration of the incident intensity, or development kinetics, this quantity is neither an energy density nor a dose. At the nominal level, the last-valid/next-invalid sample depths are 5/6~nm for SiO$_2$ and 6/7~nm for h16; at $0.3Q_{\\mathrm{ref}}$ both are 11/12~nm. These optical thresholds must not be equated with contrast-decay depths or developed profiles.",
+   "new": "The absorbed-power-density reference is $Q_{\\mathrm{ref}}=2234.73$~W~m$^{-3}$, with a nominal threshold of $0.5Q_{\\mathrm{ref}}$ and historical sensitivity levels of 0.3--0.7. In the absence of an exposure time, a physical calibration of the incident intensity, or development kinetics, this quantity is neither an energy density nor a dose. At the nominal level, the last-valid/next-invalid sample depths are 5/6~nm for SiO$_2$ and 6/7~nm for h16, whereas at $0.3Q_{\\mathrm{ref}}$ both are 11/12~nm. These optical thresholds must not be equated with contrast-decay depths or developed profiles."
+  }
+ ],
+ "rejected": [],
+ "unchanged": [
+  17,
+  21,
+  44,
+  73,
+  87,
+  109,
+  110,
+  148,
+  165
+ ],
+ "missing": []
+}

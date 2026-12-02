@@ -15,8 +15,10 @@ Update the **Log** at the bottom whenever you finish a piece of work.
 
 | What | Path |
 |---|---|
-| Latest manuscript (language-polished, built 2026-11-12) | `revision_v4_3/main_v4_3.tex`, `.pdf` (10 pp) |
-| Latest supplement | `revision_v4_3/supplement_v4_3.tex`, `.pdf` (8 pp) |
+| Latest manuscript (errors 1–2 fixed, Antigravity polish, built 2026-12-02) | `revision_v4_4/main_v4_4.tex`, `.pdf` (10 pp) |
+| Latest supplement | `revision_v4_4/supplement_v4_4.tex`, `.pdf` (8 pp) |
+| Previous polished version, frozen | `revision_v4_3/` |
+| Polish/check tools | `tools/` (`make_v44.py`, `agy_polish.py`, `check_invariants.py`, `finalize_v44.py`) |
 | Previous version, frozen | `revision_v4_2/` (PDFs: `论文初稿.pdf`, `附加数据图表.pdf`) |
 | Figures used by v4_3 | `revision_v4_3/figures/` (same files as v4_2) |
 | Figure script | `revision_v4_2/plotting/figures_v42.py` |
@@ -39,7 +41,7 @@ Update the **Log** at the bottom whenever you finish a piece of work.
 - Derived numbers in the text (42.5 %, 21.0 %, harmonic ratios, finite d₀.₃, termination increments, absorbed-power thresholds) recomputed and consistent.
 - v4_3 changes vs v4_2: language polish (29 + 10 paragraphs) and LaTeX format fixes only; numbers, citations, labels, figures unchanged (checked by script).
 
-## Errors found in the manuscript (fix in a new `revision_v4_4/`, not in v4_3)
+## Errors found in the manuscript (1 and 2 fixed in `revision_v4_4/` on 2026-12-02; v4_3 and older keep them)
 
 1. **"Two etch-depth settings are infeasible"** (main_v4_3.tex, Sensitivity limits; same in supplement). The records show one etch case (+2 nm, etch 18 nm > 17 nm layer; `results/meta_tolerance/meta_tolerance_20260925_r01/lane2_geometry.csv`, point12) and one **upper-layer thickness** case (−2 nm, layer 15 nm < 16 nm etch; `lane1_geometry.csv`, point23). Both are infeasible because the etch exceeds the layer, but only one is an etch-depth setting.
 2. **"The largest observed h16/h17 depth change over the tested local refinements is 0.069 nm."** 0.069 nm is the change between the two finest meshes (0.10 → 0.075 nm). The coarser step (0.15 → 0.10 nm) changed d₀.₃ by 0.104 nm (`results/meta_final_validation/mesh_comparison.csv`). Suggested wording: "the change between the two finest local meshes is 0.069 nm". The conclusion (h16/h17 unresolved) is unaffected.
@@ -77,3 +79,10 @@ Tasks that need no new simulation: points 1 (wording), 4 (wording), 5 (a discuss
 - 2026-11-13 Claude: novelty/rigor assessment (see reviewer-risk list).
 - 2026-12-02 Claude: created this private GitHub repository; added `AGENTS.md`, `CLAUDE.md`, this file.
 - 2026-12-02 Codex (read-only review before first push, gpt-6.2-astra): found licensing parameters in 1,229 engine logs, the infeasible-case misclassification, the FSP size error, an over-stated verification scope, and QA clutter. Claude verified each point against the files, excluded the logs/QA files, and recorded the manuscript errors above.
+- 2026-12-02 Claude (claim): creating `revision_v4_4/` (main_v4_4.tex, supplement_v4_4.tex, figures copied from v4_3) and `tools/`. Fixes errors 1–2 above, then Antigravity (gemini-4-neon-high) polishes the language; Claude checks invariants and builds in VSCode. Other agents: do not edit `revision_v4_4/` until this entry is closed.
+- 2026-12-02 Claude (closed): `revision_v4_4/` done.
+  - Fixes: errors 1–2 above (`tools/make_v44.py`).
+  - Polish: Antigravity `gemini-4-neon-high`, tool-free JSON batches (`tools/agy_polish.py`); 29 main + 13 supplement paragraphs accepted, 0 rejected; per-paragraph old/new in `revision_v4_4/evidence/*_polish_log.json`. Claude read every change: hedges intact; 2 wordings adjusted by hand; one `PML\@.` spacing fix (`tools/finalize_v44.py`); 2 supplement sentences shortened by hand so section 3 does not spill onto a new page.
+  - Checks: `tools/check_invariants.py` PASS for both files against the corrected pre-polish text (preamble, tables, equations, bibliography byte-identical; numbers, cites, refs, labels, figures, sections unchanged). chktex: no body warnings.
+  - Build: VSCode + LaTeX Workshop (XeLaTeX via latexmk), 22:08 / 22:10. Main 10 pp, supplement 8 pp; no undefined references, no overfull boxes, one underfull (badness 1009, as in v4_3); all fonts embedded, no Type 3; fdb_latexmk source MD5 = current tex.
+  - Not done: Fig. S1 relabel, reference expansion, comparison-fairness / manufacturability paragraphs (need the author's decisions).
